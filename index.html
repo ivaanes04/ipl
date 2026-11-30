@@ -843,7 +843,7 @@ html.embed .wrap { padding-top: 4px; }
     <nav class="nav" aria-label="Sections">
       <a href="#home" data-nav="home">Home</a>
       <a href="#races" data-nav="races">Races</a>
-      <a href="#standings" data-nav="standings">Standings</a>
+      <a href="#s2standings" data-nav="standings">Standings</a>
       <a href="#riders" data-nav="riders">Riders</a>
       <a href="#squads" data-nav="squads">Teams</a>
       <a href="#teams" data-nav="teams">Managers</a>
@@ -895,7 +895,7 @@ const S = {};
 // site version and time of the last data/content update: tools/stamp.py bumps both before each publish.
 // The footer says whether you are looking at the live site (iplmulti.pages.dev) or the preview (Claude artifact).
 const PREVIEW = !/pages\.dev$|github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-const SITE = { version: '1.23.1', updated: '2026-11-30T21:49' };
+const SITE = { version: '1.24.1', updated: '2026-11-30T22:09' };
 const UI = { round: null, timer: null, race: {}, q: '', rankDiv: 0, nat: '' };
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -1194,11 +1194,11 @@ function route() {
   const m = hash.match(/^([a-z0-9]+?)(?:-(\d+))?(?:-(\d+))?$/);
   UI.pendingStage = m && m[3] != null ? +m[3] : null; // #race-<n>-<stage> opens that stage
   const name = m ? m[1] : 'home', arg = m && m[2] != null ? +m[2] : null;
-  const section = { home: 'home', races: 'races', race: 'races', s2race: 'races', standings: 'standings', riders: 'riders', riderstats: 'riders', rider: 'riders', teams: 'teams', team: 'teams', squads: 'squads', squad: 'squads', s2teams: 'squads', s2team: 'squads', s2standings: 'standings', s2rider: 'riders', transfers: 'squads', rules: 'rules' }[name] || 'home';
+  const section = { home: 'home', races: 'races', race: 'races', s2race: 'races', standings: 'standings', riders: 'riders', riderstats: 'riders', rider: 'riders', teams: 'teams', s1managers: 'teams', team: 'teams', squads: 'squads', squad: 'squads', s2teams: 'squads', s2team: 'squads', s2standings: 'standings', s2rider: 'riders', transfers: 'squads', rules: 'rules' }[name] || 'home';
   document.querySelectorAll('[data-nav]').forEach((a) => { if (a.dataset.nav === section) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   $view.replaceChildren();
   $view.classList.remove('view-in'); void $view.offsetWidth; $view.classList.add('view-in');
-  const views = { home: viewHome, races: viewRaces, race: () => viewRace(arg), s2race: () => viewS2Race(arg), standings: viewStandings, s2standings: viewS2Standings, riders: () => { UI.rmode = 'season'; viewRiders(); }, riderstats: () => { UI.rmode = 'stats'; viewRiders(); }, rider: () => viewRiderPcs(arg), teams: viewTeams, team: () => viewTeam(arg), squads: viewSquads, squad: () => viewSquad(arg), s2teams: viewS2Teams, s2team: () => viewS2Team(arg), s2rider: () => viewS2Rider(arg), transfers: viewTransfers, rules: viewRules };
+  const views = { home: viewHome, races: viewRaces, race: () => viewRace(arg), s2race: () => viewS2Race(arg), standings: viewStandings, s2standings: viewS2Standings, riders: () => { UI.rmode = 'season'; viewRiders(); }, riderstats: () => { UI.rmode = 'stats'; viewRiders(); }, rider: () => viewRiderPcs(arg), teams: viewS2Managers, s1managers: viewTeams, team: () => viewTeam(arg), squads: viewSquads, squad: () => viewSquad(arg), s2teams: viewS2Teams, s2team: () => viewS2Team(arg), s2rider: () => viewS2Rider(arg), transfers: viewTransfers, rules: viewRules };
   (views[name] || viewHome)();
   // tab title: the page's own heading (race, rider, team...) then the site name
   const h1 = $view.querySelector('h1');
@@ -1288,9 +1288,29 @@ function viewHome() {
   const nr = next[0];
   const homeGrid = h('div', { class: 'home' });
   if (nr) homeGrid.append(nextRaceHero(next));
-  // latest results
-  const raced = S.s1.races.map((r, i) => ({ r, i, date: (IX.dates.get(r.round) || []).slice(-1)[0] || '' })).filter((x) => [1, 2, 3].some((d) => podiumOf(x.i, d))).sort((a, b) => b.date.localeCompare(a.date) || b.i - a.i).slice(0, 5);
-  homeGrid.append(h('div', { class: 'c8 tone t-results' }, card('Latest results', ['All races', '#races'], h('div', null, raced.map((x) => h('div', { class: 'result' },
+  // latest results: Season 2 races as soon as there is one (newest first, a podium per group); Season 1 only before that
+  const s2b = new Map();
+  for (const e of (S.s2res && S.s2res.results) || []) { const k = e.race + '|' + e.day; if (!s2b.has(k)) s2b.set(k, { race: e.race, day: e.day, list: [], posted: '' }); const b = s2b.get(k); b.list.push(e); if (e.posted > b.posted) b.posted = e.posted; }
+  const s2raced = [...s2b.values()].sort((a, b) => b.posted.localeCompare(a.posted)).slice(0, 5);
+  if (s2raced.length) {
+    const s2T = (S.s2signups && S.s2signups.teams) || [];
+    const who = (team, player) => { const t = s2T.find((x) => x.team === team); return t ? s2Name(t) : player || team; };
+    const s2Pod = (rows) => { const showWin = okWinTime(rows[0]?.[4]), showGaps = rows.slice(1).every((r) => okGap(r[4]));
+      return h('div', { class: 'podium' }, rows.map((r, k) => h('div', { class: 'pr' + (k + 1) }, h('span', { class: 'p m' + (k + 1) }, k + 1), h('div', { class: 'nm' }, h('span', null, s2RiderLink({ id: r[1], name: r[2] })), h('small', null, who(r[3], r[5]))), h('span', { class: 't' + (k ? '' : ' t1') }, (k ? showGaps : showWin) ? fmtTime(r[4]) : '')))); };
+    homeGrid.append(h('div', { class: 'c8 tone t-results' }, card('Latest results', ['Season 2 standings', '#s2standings'], h('div', null, s2raced.map((b) => {
+      const ri = IX.s2.findIndex((r) => r.race === b.race), rr = IX.s2[ri], n = rr ? rr.list.length : 1;
+      const grps = [...new Set(b.list.map((e) => e.group))].sort();
+      const last = (g) => b.list.filter((e) => e.group === g).sort((x, y) => y.stage - x.stage)[0];
+      const st = Math.max(...b.list.map((e) => e.stage));
+      return h('div', { class: 'result' },
+        h('div', { class: 'result-h' }, h('span', { class: 'rh-n' }, ri >= 0 ? h('a', { href: '#s2race-' + ri }, b.race) : b.race, S2_MONUMENTS.has(b.race) ? monuBadge() : null, n === 1 && rr ? ptBadge(stageTypeOf(s2Key(rr.list[0])), { small: true }) : null),
+          h('span', { class: 'mute' }, fdate(b.posted.slice(0, 10)) + ' · day ' + b.day + ' · ' + (n === 1 ? 'one-day race' : st === n ? 'final GC' : 'GC after stage ' + st))),
+        h('div', { class: 'divs' }, grps.map((g) => { const e = last(g), rows = ((n > 1 ? e.cls.gc : null) || e.cls.stage || []).slice(0, 3);
+          return rows.length ? h('div', { class: 'divres' }, s2RiderHref({ id: rows[0][1] }) ? h('a', { href: s2RiderHref({ id: rows[0][1] }), class: 'sqwrap', 'aria-label': s2RiderName({ id: rows[0][1], name: rows[0][2] }) }, avatar(null, null, 64, s2RiderName({ id: rows[0][1], name: rows[0][2] }))) : avatar(null, null, 64, rows[0][2]), h('div', null, h('span', { class: 'flag' }, 'Group ' + g), s2Pod(rows))) : null; })));
+    })))));
+  }
+  const raced = s2raced.length ? [] : S.s1.races.map((r, i) => ({ r, i, date: (IX.dates.get(r.round) || []).slice(-1)[0] || '' })).filter((x) => [1, 2, 3].some((d) => podiumOf(x.i, d))).sort((a, b) => b.date.localeCompare(a.date) || b.i - a.i).slice(0, 5);
+  if (!s2raced.length) homeGrid.append(h('div', { class: 'c8 tone t-results' }, card('Latest results', ['All races', '#races'], h('div', null, raced.map((x) => h('div', { class: 'result' },
     h('div', { class: 'result-h' }, h('span', { class: 'rh-n' }, h('a', { href: '#race-' + x.i }, x.r.name), isMonument(x.r.name) ? monuBadge() : null, x.r.stages === 1 ? ptBadge(stageTypeOf(s1Key(x.r, 1)), { small: true }) : null), h('span', { class: 'mute' }, fdate(x.date) + ' · ' + (x.r.stages > 1 ? 'final GC' : 'one-day race'))),
     h('div', { class: 'divs' }, [1, 2, 3].map((d) => { const p = podiumOf(x.i, d); return p ? h('div', { class: 'divres' }, h('a', { href: '#rider-' + p[0][1], class: 'sqwrap', 'aria-label': rid(p[0][1]) }, avatar(p[0][1], p[0][2], 64)), h('div', null, h('span', { class: 'flag' + (d === 1 ? ' d1' : '') }, 'Div ' + d), podiumEl(p))) : null; }))))))));
   // transfers
@@ -1315,11 +1335,22 @@ function viewHome() {
       setTimeout(() => { ro.observe(homeGrid); trim(); }, 0); // not requestAnimationFrame: it waits while the tab is in the background
     }
   }
-  // standings snapshot
-  const L = leagueRounds(); const fin = L.out.get(L.orders[L.orders.length - 1]);
+  // standings snapshot: Season 2, worked out live (#s2standings) from objectives + race points
+  const s2L = s2Standings();
+  if (s2L.length) {
+    const lead2 = s2L[0].total || 1;
+    homeGrid.append(h('div', { class: 'c4 tone t-standings' }, card('League standings', ['Full table', '#s2standings'], h('div', { class: 'lg' }, s2L.slice(0, 10).map((r, k) => {
+      const above = k ? s2L[k - 1].total - r.total : 0;
+      return h('div', { class: 'lg-r' }, h('span', { class: 'lg-rk' + (r.rank <= 3 ? ' m' + r.rank : '') }, '#' + r.rank),
+        r.t && r.t.jersey ? h('img', { class: 'lg-j', src: 'img/jerseys/' + r.t.jersey + '.png', alt: '', loading: 'lazy' }) : h('span', { class: 'lg-j none' }),
+        h('span', { class: 'lg-m' }, h('b', null, h('a', { href: s2TeamHref(r.team) }, r.team)), h('span', { class: 'lg-bar' }, h('i', { style: `width:${Math.max(2, (100 * r.total) / lead2).toFixed(1)}%` }))),
+        h('span', { class: 'lg-p', title: fmt(r.total) + ' pts' + (r.unsure ? ' · ' + fmt(r.unsure) + ' depend on something not confirmed' : '') }, h('b', null, Math.round(r.total).toLocaleString('en-GB'), r.unsure ? h('span', { class: 's2warn' }, '⚠') : null), h('small', null, k ? (above ? '−' + Math.round(above).toLocaleString('en-GB') + ' to #' + s2L[k - 1].rank : 'level') : 'pts · Season 2')));
+    })), h('p', { class: 'src', style: 'margin:8px 0 0' }, 'Live count: objectives + race points. The official table is the league’s sheet.'))));
+  }
+  const L = leagueRounds(); const fin = s2L.length ? [] : L.out.get(L.orders[L.orders.length - 1]);
   // whole points (exact value on hover), team jersey, a bar against the leader and the gap to the team above
   const lead = fin[0]?.total || 1;
-  homeGrid.append(h('div', { class: 'c4 tone t-standings' }, card('League standings', ['Full table', '#standings'], h('div', { class: 'lg' }, fin.slice(0, 10).map((r, k) => {
+  if (fin.length) homeGrid.append(h('div', { class: 'c4 tone t-standings' }, card('League standings', ['Full table', '#standings'], h('div', { class: 'lg' }, fin.slice(0, 10).map((r, k) => {
     const sq = IX.team.get(r.p)?.squads;
     const j = sq && sq.size ? jerseyOf(tid([...sq][0])) : null;
     const above = k ? fin[k - 1].total - r.total : 0;
@@ -1330,9 +1361,13 @@ function viewHome() {
   })))));
   // next races
   homeGrid.append(h('div', { class: 'c4 tone t-next' }, card('Next races', ['Calendar', '#races'], h('div', { class: 'feed' }, next.slice(0, 8).map((r) => h('a', { href: '#s2race-' + IX.s2.indexOf(r) }, h('span', { class: 'd' }, fshort(r.date)), h('span', { class: 't' }, h('b', null, r.race), h('span', null, r.list.length > 1 ? r.list.length + ' stages' : 'One-day race')), r.list.length === 1 && stageTypeOf(s2Key(r.list[0])) ? h('span', { title: ptTitle(stageTypeOf(s2Key(r.list[0]))) }, ptIcon(stageTypeOf(s2Key(r.list[0])).icon)) : ptStrip(r.list.slice(0, 5).map((p) => stageTypeOf(s2Key(p)))) || h('span', { class: 'mute' }, '›')))))));
-  // top riders
-  const top = [...IX.rider.entries()].sort((a, b) => b[1].pts - a[1].pts).slice(0, 10);
-  homeGrid.append(h('div', { class: 'c4 tone t-ranking' }, card('Rider ranking', ['Ranking', '#standings'], h('div', { class: 'feed' }, top.map(([i, o], k) => h('a', { href: '#rider-' + i }, h('span', { class: 'd' + (k < 3 ? ' med m' + (k + 1) : '') }, '#' + (k + 1)), h('span', { class: 't' }, h('b', null, rid(i)), h('span', null, [...o.mgrs].map(teamOf).filter(Boolean).join(', '))), h('span', { class: 'num' }, Math.round(o.pts))))))));
+  // top riders: Season 2 league points once there are any (s2Points), Season 1 ranking before that
+  const s2rk = new Map(); for (const x of s2Points()) if (x.id != null) { const v = s2rk.get(x.id) || { id: x.id, name: x.name, team: x.team, pts: 0 }; v.pts += x.pts; s2rk.set(x.id, v); }
+  const top2 = [...s2rk.values()].sort((a, b) => b.pts - a.pts || a.name.localeCompare(b.name)).slice(0, 10);
+  if (top2.length) homeGrid.append(h('div', { class: 'c4 tone t-ranking' }, card('Rider ranking', ['Season 2', '#s2standings'], h('div', { class: 'feed' }, top2.map((o, k) => { const rk = top2.findIndex((x) => x.pts === o.pts) + 1, kids = [h('span', { class: 'd' + (rk <= 3 ? ' med m' + rk : '') }, '#' + rk), h('span', { class: 't' }, h('b', null, s2RiderName(o)), h('span', null, o.team)), h('span', { class: 'num' }, Math.round(o.pts))];
+    return s2RiderHref(o) ? h('a', { href: s2RiderHref(o) }, kids) : h('div', null, kids); })))));
+  const top = top2.length ? [] : [...IX.rider.entries()].sort((a, b) => b[1].pts - a[1].pts).slice(0, 10);
+  if (!top2.length) homeGrid.append(h('div', { class: 'c4 tone t-ranking' }, card('Rider ranking', ['Ranking', '#standings'], h('div', { class: 'feed' }, top.map(([i, o], k) => h('a', { href: '#rider-' + i }, h('span', { class: 'd' + (k < 3 ? ' med m' + (k + 1) : '') }, '#' + (k + 1)), h('span', { class: 't' }, h('b', null, rid(i)), h('span', null, [...o.mgrs].map(teamOf).filter(Boolean).join(', '))), h('span', { class: 'num' }, Math.round(o.pts))))))));
   $view.append(homeGrid);
 }
 
@@ -1359,7 +1394,34 @@ function leagueRounds() {
     prev = new Map(rows.map((r) => [r.p, r.rank]));
     out.set(round, rows);
   }
-  return (IX.league = { orders, out });
+  const cum = new Map();
+  for (const r of res) { if (!cum.has(r.player)) cum.set(r.player, new Map()); cum.get(r.player).set(+r.order, +r.points); }
+  return (IX.league = { season: 1, orders, out, cum, tag: 'R', word: 'round', label: roundLabel, name: (p) => p, href: (p) => (IX.team.has(p) ? '#team-' + IX.teamIds.get(p) : null) });
+}
+// Season 2 in the same shape as leagueRounds(): one "round" per race day with results, points worked out live (s2Points)
+function s2LeagueRounds() {
+  if (IX.s2league) return IX.s2league;
+  const T = (S.s2signups && S.s2signups.teams) || [];
+  const base = (S.s2base && S.s2base.objectives) || {};
+  const pts = s2Points(), R = (S.s2res && S.s2res.results) || [];
+  const orders = [...new Set(R.map((e) => parseInt(e.day, 10)))].filter((d) => d > 0).sort((a, b) => a - b);
+  const teams = [...new Set([...T.map((t) => t.team), ...pts.map((x) => x.team)])];
+  const cum = new Map(teams.map((p) => [p, new Map()]));
+  for (const x of pts) { const m = cum.get(x.team), d = parseInt(x.e.day, 10); m.set(d, (m.get(d) || 0) + x.pts); }
+  const out = new Map(); let prev = new Map();
+  for (const round of orders) {
+    const rows = teams.map((p) => {
+      const mine = pts.filter((x) => x.team === p && parseInt(x.e.day, 10) <= round);
+      const race = mine.reduce((a, x) => a + x.pts, 0), bon = base[p] || 0;
+      return { p, race, today: cum.get(p).get(round) || 0, wins: mine.filter((x) => x.cls === 'stage' && x.rank === 1).length, pen: 0, bon, total: race + bon, n: orders.filter((o) => o <= round && cum.get(p).has(o)).length, unsure: mine.filter((x) => x.unsure.length).reduce((a, x) => a + x.pts, 0), inSheet: p in base };
+    });
+    rows.sort((x, y) => y.total - x.total || y.race - x.race || x.p.localeCompare(y.p)).forEach((r, i) => { r.rank = i > 0 && rows[i - 1].total === r.total ? rows[i - 1].rank : i + 1; r.move = prev.has(r.p) ? prev.get(r.p) - r.rank : null; });
+    prev = new Map(rows.map((r) => [r.p, r.rank]));
+    out.set(round, rows);
+  }
+  const label = (d) => { const es = R.filter((e) => parseInt(e.day, 10) === d); const races = [...new Set(es.map((e) => e.race))]; const dates = es.map((e) => e.posted.slice(0, 10)).sort(); return { name: races.join(', '), date: dates.length ? fdate(dates[dates.length - 1]) : '' }; };
+  const tOf = (p) => T.find((t) => t.team === p);
+  return (IX.s2league = { season: 2, orders, out, cum, tag: 'D', word: 'day', label, name: (p) => (tOf(p) ? s2Name(tOf(p)) : p), href: (p) => s2TeamHref(p) });
 }
 function roundLabel(round) {
   const cal = S.league.calendar.filter((c) => c.season === 'Season 1' && +c.round === round).sort((a, b) => a.week - b.week);
@@ -1367,53 +1429,62 @@ function roundLabel(round) {
   return { name: [...new Set(cal.map((c) => c.races.replace(/\s*\(day \d+\)/, '')))].join(', '), date: cal.length > 1 ? fshort(cal[0].date) + ' – ' + fdate(cal[cal.length - 1].date) : fdate(cal[0].date) };
 }
 function stopReplay() { if (UI.timer) clearInterval(UI.timer); UI.timer = null; }
-function viewStandings() {
-  const L = leagueRounds();
+const standSeg = (cur) => h('div', { class: 'seg season-seg', role: 'group', 'aria-label': 'Season' },
+  h('button', { type: 'button', 'aria-pressed': String(cur === 2), onclick: () => { location.hash = '#s2standings'; } }, 'Season 2 · live'),
+  h('button', { type: 'button', 'aria-pressed': String(cur === 1), onclick: () => { location.hash = '#standings'; } }, 'Season 1'));
+function viewStandings() { standingsPage(leagueRounds()); }
+function standingsPage(L) {
+  const two = L.season === 2, W = L.word, Wc = W[0].toUpperCase() + W.slice(1), RK = two ? 'round2' : 'round', FK = two ? 'focus2' : 'focus';
   const last = L.orders[L.orders.length - 1];
-  if (UI.round == null || !L.orders.includes(UI.round)) UI.round = last;
-  $view.append(h('div', null, h('div', { class: 'eyebrow' }, 'Season 1 · PCM 26'), h('h1', null, 'Standings'), h('p', { class: 'sub' }, 'The league table from the official IPL sheet, which you can replay round by round, and a rider ranking worked out from the exported results with the IPL points scale.'), h('p', null, h('a', { class: 'btn', href: '#s2standings' }, 'Season 2 standings · live'))));
-  const range = h('input', { type: 'range', id: 'round', min: L.orders[0], max: last, step: 1, value: UI.round, 'aria-label': 'Standings after round' });
+  if (UI[RK] == null || !L.orders.includes(UI[RK])) UI[RK] = last;
+  $view.append(h('div', null, h('div', { class: 'eyebrow' }, two ? 'Season 2 · PCM 26 · live' : 'Season 1 · PCM 26'), h('h1', null, 'Standings'),
+    h('p', { class: 'sub' }, two ? 'The league table worked out on this page as the results come in, with the points scale in #rules, which you can replay day by day, and a rider ranking. The official table is the league\u2019s sheet; \u26a0 marks points that depend on a rule not confirmed yet.' : 'The league table from the official IPL sheet, which you can replay round by round, and a rider ranking worked out from the exported results with the IPL points scale.'),
+    S.s2signups ? standSeg(L.season) : null));
+  if (!L.orders.length) { $view.append(card('League table', null, h('p', { class: 'empty' }, 'No results yet. The table appears here as soon as the first Season 2 result is loaded.'))); return false; }
+  const range = h('input', { type: 'range', id: 'round', min: L.orders[0], max: last, step: 1, value: UI[RK], 'aria-label': 'Standings after ' + W });
   const play = h('button', { class: 'btn', type: 'button' }, 'Play season');
   const fin = h('button', { class: 'btn ghost', type: 'button' }, 'Final');
   const lbl = h('div', { class: 'lbl' });
   const kpis = h('div', { class: 'kpis' }), chart = h('div', { class: 'chart' }), tableBox = h('div', { class: 'stand' });
   // pick managers to follow on the chart (empty = the top 6 after the selected round)
-  UI.focus = UI.focus || [];
+  UI[FK] = UI[FK] || [];
   const pick = h('div', { class: 'pick' });
-  const toggle = (p) => { const i = UI.focus.indexOf(p); if (i >= 0) UI.focus.splice(i, 1); else if (UI.focus.length < COLORS.length) UI.focus.push(p); draw(); };
+  const toggle = (p) => { const F = UI[FK], i = F.indexOf(p); if (i >= 0) F.splice(i, 1); else if (F.length < COLORS.length) F.push(p); draw(); };
   const drawPick = () => {
     const finRows = L.out.get(last);
     const sel = h('select', { 'aria-label': 'Show a manager on the chart', onchange: (e) => { if (e.target.value) toggle(e.target.value); } },
-      h('option', { value: '' }, UI.focus.length >= COLORS.length ? 'Up to ' + COLORS.length + ' managers' : 'Follow a manager…'),
-      finRows.filter((r) => !UI.focus.includes(r.p)).map((r) => h('option', { value: r.p }, '#' + r.rank + ' ' + r.p)));
+      h('option', { value: '' }, UI[FK].length >= COLORS.length ? 'Up to ' + COLORS.length + ' managers' : 'Follow a manager…'),
+      finRows.filter((r) => !UI[FK].includes(r.p)).map((r) => h('option', { value: r.p }, '#' + r.rank + ' ' + L.name(r.p))));
     pick.replaceChildren(sel,
-      ...UI.focus.map((p, i) => h('button', { type: 'button', class: 'pchip', style: '--c:' + COLORS[i], title: 'Remove ' + p, onclick: () => toggle(p) }, h('i'), p, h('span', { 'aria-hidden': 'true' }, '×'))),
-      UI.focus.length ? h('button', { type: 'button', class: 'btn ghost sm', onclick: () => { UI.focus = []; draw(); } }, 'Show top 6') : h('span', { class: 'mute' }, 'Showing the top 6 · pick managers to follow their curve'));
+      ...UI[FK].map((p, i) => h('button', { type: 'button', class: 'pchip', style: '--c:' + COLORS[i], title: 'Remove ' + L.name(p), onclick: () => toggle(p) }, h('i'), L.name(p), h('span', { 'aria-hidden': 'true' }, '×'))),
+      UI[FK].length ? h('button', { type: 'button', class: 'btn ghost sm', onclick: () => { UI[FK] = []; draw(); } }, 'Show top 6') : h('span', { class: 'mute' }, 'Showing the top 6 · pick managers to follow their curve'));
   };
   const draw = () => {
-    const rows = L.out.get(UI.round);
-    range.value = UI.round;
-    const rl = roundLabel(UI.round);
-    lbl.replaceChildren('After round ', h('b', null, UI.round), ' of ', last, ' · ', rl.name, ' · ', rl.date);
+    const round = UI[RK], rows = L.out.get(round);
+    range.value = round;
+    const rl = L.label(round);
+    lbl.replaceChildren('After ' + W + ' ', h('b', null, round), ' of ', last, ' · ', rl.name, ' · ', rl.date);
     const top = [...rows].sort((a, b) => (b.today ?? -1) - (a.today ?? -1))[0];
-    kpis.replaceChildren(kpi('Leader', rows[0].p, Math.round(rows[0].total).toLocaleString('en-GB') + ' pts'), kpi('Gap to 2nd', Math.round(rows[0].total - (rows[1]?.total || 0)).toLocaleString('en-GB'), 'over ' + (rows[1]?.p || '')), kpi('Top score this round', Math.round(top.today), top.p), kpi('Teams scoring', rows.length, 'so far'));
+    kpis.replaceChildren(kpi('Leader', L.name(rows[0].p), Math.round(rows[0].total).toLocaleString('en-GB') + ' pts'), kpi('Gap to 2nd', Math.round(rows[0].total - (rows[1]?.total || 0)).toLocaleString('en-GB'), 'over ' + (rows[1] ? L.name(rows[1].p) : '')), kpi('Top score this ' + W, Math.round(top.today), L.name(top.p)), two ? kpi('Not confirmed', Math.round(rows.reduce((a, r) => a + r.unsure, 0)), 'points, marked \u26a0') : kpi('Teams scoring', rows.length, 'so far'));
     drawPick();
-    drawChart(chart, L, UI.round);
-    tableBox.replaceChildren(table([{ label: '#' }, { label: '+/-', n: 1, hs: 1 }, { label: 'Manager' }, { label: 'Total', n: 1 }, { label: 'This round', n: 1 }, { label: 'Race pts', n: 1, hs: 1 }, { label: 'Wins', n: 1 }, { label: 'Penalties', n: 1, hs: 1 }, { label: 'Rounds', n: 1, hs: 1 }],
+    drawChart(chart, L, round);
+    tableBox.replaceChildren(table([{ label: '#' }, { label: '+/-', n: 1, hs: 1 }, { label: 'Manager' }, { label: 'Total', n: 1 }, { label: 'This ' + W, n: 1 }, { label: 'Race pts', n: 1, hs: 1 }, { label: 'Wins', n: 1 }, { label: two ? 'Objectives' : 'Penalties', n: 1, hs: 1 }, { label: Wc + 's', n: 1, hs: 1 }],
       rows.map((r) => h('tr', { class: r.rank === 1 ? 'p1' : null }, h('td', { class: 'rk' }, rankChip(r.rank)), h('td', { class: 'n ' + (r.move > 0 ? 'up' : r.move < 0 ? 'down' : 'mute') }, r.move ? (r.move > 0 ? '▲' : '▼') + Math.abs(r.move) : ''),
-        h('td', { class: 'rider' }, IX.team.has(r.p) ? h('a', { href: '#team-' + IX.teamIds.get(r.p) }, r.p) : r.p, ' ', h('button', { type: 'button', class: 'follow' + (UI.focus.includes(r.p) ? ' on' : ''), style: UI.focus.includes(r.p) ? '--c:' + COLORS[UI.focus.indexOf(r.p)] : null, title: (UI.focus.includes(r.p) ? 'Stop following ' : 'Follow ') + r.p + ' on the chart', 'aria-pressed': String(UI.focus.includes(r.p)), onclick: () => toggle(r.p) }, '〜')), h('td', { class: 'n' }, ptsBlock(r.total, rows[0].total)), h('td', { class: 'n' + (r.today ? ' up' : ' mute') }, r.today ? '+' + Math.round(r.today).toLocaleString('en-GB') : r.today == null ? '' : '0'), h('td', { class: 'n mute' }, r.race == null ? '' : Math.round(r.race).toLocaleString('en-GB')),
-        h('td', { class: 'n mute' }, r.wins == null ? '' : r.wins), h('td', { class: 'n ' + (r.pen < 0 ? 'down' : 'mute') }, r.pen ? Math.round(r.pen) : ''), h('td', { class: 'n mute' }, r.n)))));
+        h('td', { class: 'rider' }, two ? jsyMini(r.p) : null, L.href(r.p) ? h('a', { href: L.href(r.p), title: two ? r.p : null }, L.name(r.p)) : L.name(r.p), ' ', h('button', { type: 'button', class: 'follow' + (UI[FK].includes(r.p) ? ' on' : ''), style: UI[FK].includes(r.p) ? '--c:' + COLORS[UI[FK].indexOf(r.p)] : null, title: (UI[FK].includes(r.p) ? 'Stop following ' : 'Follow ') + L.name(r.p) + ' on the chart', 'aria-pressed': String(UI[FK].includes(r.p)), onclick: () => toggle(r.p) }, '〜')), h('td', { class: 'n' }, ptsBlock(r.total, rows[0].total), two && r.unsure ? h('span', { class: 's2warn', title: fmt(r.unsure) + ' of these points depend on something not confirmed' }, '\u26a0') : null), h('td', { class: 'n' + (r.today ? ' up' : ' mute') }, r.today ? '+' + Math.round(r.today).toLocaleString('en-GB') : r.today == null ? '' : '0'), h('td', { class: 'n mute' }, r.race == null ? '' : Math.round(r.race).toLocaleString('en-GB')),
+        h('td', { class: 'n mute' }, r.wins == null ? '' : r.wins), two ? h('td', { class: 'n mute', title: r.inSheet ? null : 'Not in the official sheet' }, r.inSheet ? Math.round(r.bon) : '–') : h('td', { class: 'n ' + (r.pen < 0 ? 'down' : 'mute') }, r.pen ? Math.round(r.pen) : ''), h('td', { class: 'n mute' }, r.n)))),
+      two ? h('p', { class: 'src' }, 'Total = objectives (the Objectives column of the official sheet, 100 per sponsor objective) + race points. Wins: race and stage wins (a TTT win counts once per team). Replacements are not detected here: the league scores them at 75 % or 50 %.') : null);
   };
   const reset = () => { stopReplay(); play.textContent = 'Play season'; };
-  range.addEventListener('input', () => { reset(); UI.round = +range.value; draw(); });
-  fin.addEventListener('click', () => { reset(); UI.round = last; draw(); });
+  range.addEventListener('input', () => { reset(); UI[RK] = +range.value; draw(); });
+  fin.addEventListener('click', () => { reset(); UI[RK] = last; draw(); });
   play.addEventListener('click', () => {
     if (UI.timer) return reset();
-    if (UI.round === last) UI.round = L.orders[0];
+    if (UI[RK] === last) UI[RK] = L.orders[0];
     play.textContent = 'Pause'; draw();
-    UI.timer = setInterval(() => { const i = L.orders.indexOf(UI.round); if (i >= L.orders.length - 1) return reset(); UI.round = L.orders[i + 1]; draw(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 2200 : 1400);
+    UI.timer = setInterval(() => { const i = L.orders.indexOf(UI[RK]); if (i >= L.orders.length - 1) return reset(); UI[RK] = L.orders[i + 1]; draw(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 2200 : 1400);
   });
-  $view.append(h('section', { class: 'card replay', 'aria-label': 'Season replay' }, h('div', { class: 'tools' }, play, fin), h('div', null, range, lbl)), kpis, card('Points race', null, pick, chart), card('League table after the selected round', null, tableBox));
+  $view.append(h('section', { class: 'card replay', 'aria-label': 'Season replay' }, h('div', { class: 'tools' }, play, fin), h('div', null, range, lbl)), kpis, card('Points race', null, pick, chart), card('League table after the selected ' + W, null, tableBox));
+  if (two) { draw(); return true; }
   // rider ranking
   const box = h('div');
   const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Division filter' });
@@ -1431,23 +1502,23 @@ function kpi(k, v, s) { return h('div', { class: 'kpi' }, h('div', { class: 'k' 
 function drawChart(box, L, round) {
   box.replaceChildren();
   const W = Math.max(300, box.clientWidth || 800), H = 300, T = 10, B = 24;
-  const cum = new Map();
-  for (const r of S.league.results) { if (!cum.has(r.player)) cum.set(r.player, new Map()); cum.get(r.player).set(+r.order, +r.points); }
+  const cum = L.cum, NM = L.name, FOC = UI[L.season === 2 ? 'focus2' : 'focus'] || [];
   const ranks = new Map(L.out.get(round).map((r) => [r.p, r.rank]));
   const series = [...cum.entries()].filter(([p]) => ranks.has(p)).map(([p, m]) => { let c = 0; return { p, pts: L.orders.filter((o) => o <= round).map((o) => ({ o, c: (c += (m.get(o) || 0)) })) }; }).sort((a, b) => ranks.get(a.p) - ranks.get(b.p));
   let max = 0; for (const [, m] of cum) { let c = 0; for (const o of L.orders) c += m.get(o) || 0; max = Math.max(max, c); }
-  max = Math.ceil(max / 500) * 500 || 1;
+  const unit = max > 1500 ? 500 : max > 300 ? 100 : 50;
+  max = Math.ceil(max / unit) * unit || 1;
   const labW = W < 560 ? 0 : 150, left = 44, right = W - labW - 10;
-  const x = (o) => left + (right - left) * (L.orders.indexOf(o) / Math.max(1, L.orders.length - 1));
+  const x = (o) => (L.orders.length < 2 ? right : left + (right - left) * (L.orders.indexOf(o) / (L.orders.length - 1)));
   const y = (v) => H - B - (H - B - T) * (v / max);
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', '100%');
   const add = (tag, a, txt) => { const e = document.createElementNS(ns, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.append(e); return e; };
   for (let v = 0; v <= max; v += max / 5) { add('line', { x1: left, x2: right, y1: y(v), y2: y(v), stroke: 'var(--soft)' }); add('text', { x: left - 6, y: y(v) + 4, 'text-anchor': 'end' }, Math.round(v).toLocaleString('en-GB')); }
   const step = Math.ceil(L.orders.length / Math.max(2, Math.floor((right - left) / 46)));
-  L.orders.forEach((o, i) => { if ((L.orders.length - 1 - i) % step === 0) add('text', { x: x(o), y: H - 6, 'text-anchor': 'middle' }, 'R' + o); });
+  L.orders.forEach((o, i) => { if ((L.orders.length - 1 - i) % step === 0) add('text', { x: x(o), y: H - 6, 'text-anchor': 'middle' }, L.tag + o); });
   const path = (pts) => pts.map((d, i) => (i ? 'L' : 'M') + x(d.o).toFixed(1) + ',' + y(d.c).toFixed(1)).join('');
-  const focus = (UI.focus || []).filter((p) => ranks.has(p));
+  const focus = FOC.filter((p) => ranks.has(p));
   const top = focus.length ? focus.map((p) => series.find((x) => x.p === p)).filter(Boolean).slice(0, COLORS.length) : series.slice(0, 6);
   series.filter((x) => !top.includes(x)).forEach((s) => add('path', { d: path(s.pts), fill: 'none', stroke: 'var(--line)', 'stroke-width': focus.length ? 1 : 1.3, opacity: focus.length ? 0.55 : 1 }));
   top.forEach((s, i) => add('path', { d: path(s.pts), fill: 'none', stroke: COLORS[i], 'stroke-width': 2.4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
@@ -1456,7 +1527,7 @@ function drawChart(box, L, round) {
     const labs = top.map((s, i) => ({ s, i, y: y(s.pts[s.pts.length - 1].c) })).sort((a, b) => a.y - b.y);
     for (let k = 1; k < labs.length; k++) if (labs[k].y - labs[k - 1].y < 14) labs[k].y = labs[k - 1].y + 14;
     const lx = Math.min(right + 8, x(round) + 8);
-    labs.forEach((l) => { const t = add('text', { x: lx, y: l.y + 4 }, l.s.p + ' ' + Math.round(l.s.pts[l.s.pts.length - 1].c).toLocaleString('en-GB')); t.style.fill = COLORS[l.i]; });
+    labs.forEach((l) => { const t = add('text', { x: lx, y: l.y + 4 }, NM(l.s.p) + ' ' + Math.round(l.s.pts[l.s.pts.length - 1].c).toLocaleString('en-GB')); t.style.fill = COLORS[l.i]; });
   }
   const tip = h('div', { class: 'tip' });
   const hit = add('rect', { x: left, y: 0, width: right - left, height: H, fill: 'transparent' });
@@ -1464,7 +1535,7 @@ function drawChart(box, L, round) {
   hit.addEventListener('pointermove', (ev) => {
     const r = svg.getBoundingClientRect(); const mx = (ev.clientX - r.left) * (W / r.width);
     const o = shown.reduce((b, c) => (Math.abs(x(c) - mx) < Math.abs(x(b) - mx) ? c : b), shown[0]);
-    tip.replaceChildren(h('div', { class: 'mute' }, 'Round ' + o + ' · ' + roundLabel(o).name), top.map((s, i) => ({ s, i, v: (s.pts.find((d) => d.o === o) || { c: 0 }).c })).sort((a, b) => b.v - a.v).map((d) => h('div', { class: 'r' }, h('span', null, h('i', { style: 'background:' + COLORS[d.i] }), d.s.p), h('b', { class: 'num' }, Math.round(d.v).toLocaleString('en-GB')))));
+    tip.replaceChildren(h('div', { class: 'mute' }, (L.word === 'day' ? 'Day ' : 'Round ') + o + ' · ' + L.label(o).name), top.map((s, i) => ({ s, i, v: (s.pts.find((d) => d.o === o) || { c: 0 }).c })).sort((a, b) => b.v - a.v).map((d) => h('div', { class: 'r' }, h('span', null, h('i', { style: 'background:' + COLORS[d.i] }), NM(d.s.p)), h('b', { class: 'num' }, Math.round(d.v).toLocaleString('en-GB')))));
     tip.style.display = 'block';
     const px = x(o) * (r.width / W); const tw = tip.offsetWidth;
     tip.style.left = Math.max(0, px + 12 + tw > r.width ? px - tw - 12 : px + 12) + 'px';
@@ -1746,9 +1817,9 @@ function viewRaces() {
   UI.races = UI.races || { season: IX.s2.some((r) => r.date >= TODAY) && TODAY >= '2026-11-30' ? 2 : 1, kind: 'all' };
   const st = UI.races;
   $view.append(h('div', null, h('div', { class: 'eyebrow' }, 'Calendar'), h('h1', null, 'Races'),
-    h('p', { class: 'sub' }, st.season === 1 ? 'Every Season 1 race with the winner of each division (final GC for stage races). The bar shows how many stages have results.' : 'Season 2 starts on 30 November 2026. Open a race to see its stage profiles.')));
+    h('p', { class: 'sub' }, st.season === 1 ? 'Every Season 1 race with the winner of each division (final GC for stage races). The bar shows how many stages have results.' : (TODAY >= '2026-11-30' ? 'Season 2 started on 30 November 2026. Open a race to see its profiles and, once raced, the results of each group with the league points.' : 'Season 2 starts on 30 November 2026. Open a race to see its stage profiles.'))));
   const tabs = h('div', { class: 'rc-bar' },
-    h('div', { class: 'seg', role: 'group', 'aria-label': 'Season' }, [1, 2].map((n) => h('button', { type: 'button', 'aria-pressed': String(st.season === n), onclick: () => { st.season = n; route(); } }, n === 1 ? 'Season 1 · results' : 'Season 2 · calendar'))),
+    h('div', { class: 'seg', role: 'group', 'aria-label': 'Season' }, [1, 2].map((n) => h('button', { type: 'button', 'aria-pressed': String(st.season === n), onclick: () => { st.season = n; route(); } }, n === 1 ? 'Season 1 · results' : 'Season 2 · calendar and results'))),
     h('div', { class: 'chips', role: 'group', 'aria-label': 'Race type' }, ['all', 'gt', 'tour', 'monument', 'oneday'].map((k) => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(st.kind === k), onclick: () => { st.kind = k; route(); } }, k === 'all' ? 'All' : KIND_LABEL[k] + 's'))));
   $view.append(tabs, ptLegend());
   const grid = h('div', { class: 'rc-grid' });
@@ -1777,24 +1848,35 @@ function viewRaces() {
         h('div', { class: 'rc-body' }, divs)));
     });
   } else {
+    // same card as Season 1: a line per group (A/B/C on days 1-6) with the winner's photo, flag and manager, or "Not raced"
+    const ccOf = new Map(Object.values((S.s2squads && S.s2squads.teams) || {}).flatMap((t) => t.riders).map((q) => [q.id, q.cc]));
+    const T2 = (S.s2signups && S.s2signups.teams) || [];
+    const who = (team, player) => { const t = T2.find((x) => x.team === team); return t ? s2Name(t) : player || team; };
     IX.s2.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach((r) => {
       const kind = raceKind(r.list.length, r.race);
       if (st.kind !== 'all' && st.kind !== kind) return;
-      const next = r.date >= TODAY && !IX.s2.some((x) => x.date >= TODAY && x.date < r.date);
+      const res = s2ResOf(r.race), n = r.list.length;
+      const next = !res.length && r.date >= TODAY && !IX.s2.some((x) => x.date >= TODAY && x.date < r.date && !s2ResOf(x.race).length);
+      const day = S.s2groups && S.s2groups.days.find((x) => x.weeks.join(',') === r.weeks);
+      const groups = [...new Set(Object.keys((day && day.groups) || {}).concat(res.map((x) => x.group)))].sort();
+      const divs = groups.map((g) => {
+        const lab = h('span', { class: 'flag' + (g === 'A' ? ' d1' : '') }, g);
+        const mine = res.filter((x) => x.group === g).sort((a, b) => b.stage - a.stage);
+        if (!mine.length) return h('div', { class: 'rc-div none' }, lab, h('span', { class: 'mute' }, 'Not raced'));
+        const l = mine[0], done = n === 1 || l.stage === n;
+        const pct = Math.round((mine.length / n) * 100);
+        const cov = n > 1 ? h('span', { class: 'rc-cov', title: mine.length + ' of ' + n + ' stages with results' }, h('i', { style: `width:${pct}%` }), h('em', null, mine.length + '/' + n)) : null;
+        const w = ((n > 1 && l.cls.gc) || l.cls.stage || [])[0];
+        if (!w) return h('div', { class: 'rc-div' }, lab, h('span', { class: 'mute' }, 'No final GC'), cov);
+        const nm = s2RiderName({ id: w[1], name: w[2] }), cc = w[1] != null && ccOf.get(w[1]);
+        return h('div', { class: 'rc-div' }, lab, avatar(null, null, 30, nm), h('span', { class: 'rc-win' }, h('span', null, cc ? flag(cc) : null, nm), h('small', null, who(w[3], w[5]) + (done ? '' : ' · after stage ' + l.stage))), cov);
+      });
       grid.append(h('a', { class: 'rc k-' + kind + (next ? ' next' : ''), href: '#s2race-' + IX.s2.indexOf(r) },
         h('div', { class: 'rc-top' }, r.list[0] ? h('img', { class: 'rc-prof', src: r.list[0].img, alt: '', loading: 'lazy' }) : null,
           dateBlock(r.date),
-          h('div', { class: 'rc-title' }, h('span', { class: 'rc-kind' }, (next ? 'Next race · ' : '') + KIND_LABEL[kind] + (r.list.length > 1 ? ' · ' + r.list.length + ' stages' : '')), h('h3', null, r.race))),
+          h('div', { class: 'rc-title' }, h('span', { class: 'rc-kind' }, 'W' + r.weeks.replace(/,/g, '–') + ' · ' + KIND_LABEL[kind] + (n > 1 ? ' · ' + n + ' stages' : '')), h('h3', null, r.race))),
         rcTypes(r.list.map((p) => stageTypeOf(s2Key(p)))),
-        h('div', { class: 'rc-body' }, h('div', { class: 'rc-div rc-wk' }, h('span', { class: 'mute' }, 'Week ' + r.weeks.replace(/,/g, '–') + (r.dates.length > 1 ? ' · ' + fshort(r.dates[0]) + ' – ' + fshort(r.dates[r.dates.length - 1]) : ''))),
-          // winner of each group: the last stage with results (GC leader in stage races, stage winner otherwise)
-          [...new Set(s2ResOf(r.race).map((x) => x.group))].sort().map((g) => {
-            const l = s2ResOf(r.race).filter((x) => x.group === g).sort((a, b) => b.stage - a.stage)[0];
-            const w = ((r.list.length > 1 && l.cls.gc) || l.cls.stage || [])[0];
-            if (!w) return null;
-            const done = r.list.length === 1 || l.stage === r.list.length;
-            return h('div', { class: 'rc-div rc-g' }, h('span', { class: 'flag' }, g), h('span', { class: 'rc-win' }, h('span', null, w[1] != null && S.s2riders[w[1]] ? S.s2riders[w[1]].name : w[2]), h('small', null, w[3] + (done ? '' : ' · after stage ' + l.stage))));
-          }))));
+        h('div', { class: 'rc-body' }, divs.length ? divs : h('div', { class: 'rc-div none' }, h('span', { class: 'flag' }, '–'), h('span', { class: 'mute' }, 'Not raced')))));
     });
   }
   $view.append(grid.childNodes.length ? grid : h('p', { class: 'empty' }, 'No races of this type.'));
@@ -1958,23 +2040,35 @@ function s2Standings() {
   return list;
 }
 function viewS2Standings() {
-  const pts = s2Points(), list = s2Standings();
+  const pts = s2Points();
   const days = [...new Set(pts.map((x) => String(x.e.day)))].sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
   const fmt = (v) => (Math.round(v * 100) / 100).toLocaleString('en-GB');
-  $view.append(h('div', null, h('div', { class: 'eyebrow' }, 'Season 2 · PCM 26 · live'), h('h1', null, 'Season 2 standings'),
-    h('p', { class: 'sub' }, 'Worked out on this page as the results come in, from the game’s exports and the points scale in #rules. The official table is the league’s sheet; this one is here to check it quickly.'),
-    h('p', null, h('a', { class: 'btn ghost', href: '#standings' }, 'Season 1 standings'))));
+  // same page as Season 1 (replay, points race, league table), then the Season 2 rider ranking and the checks
+  if (standingsPage(s2LeagueRounds()) === false) return;
   const T = (S.s2signups && S.s2signups.teams) || [];
   const teamCell = (team) => h('span', { class: 'sl-tm' }, jsyMini(team), T.some((x) => x.team === team) ? h('a', { href: s2TeamHref(team) }, team) : team);
-  const lead = list[0];
-  $view.append(h('div', { class: 'kpis' }, kpi('Results counted', pts.length ? new Set(pts.map((x) => x.e)).size : 0, (S.s2res && S.s2res.results.length ? 'race results · ' : '') + (days.length ? 'day ' + days.join(', ') : 'none yet')), kpi('Leader', lead && lead.race ? lead.t ? s2Name(lead.t) : lead.team : '—', lead && lead.race ? fmt(lead.total) + ' pts' : 'after the first race'), kpi('Race points', fmt(pts.reduce((a, x) => a + x.pts, 0)), 'all teams'), kpi('Not confirmed', fmt(pts.filter((x) => x.unsure.length).reduce((a, x) => a + x.pts, 0)), 'points, marked ⚠')));
-  const cols = [{ label: '#' }, { label: 'Team' }, { label: 'Manager', hs: 1 }, { label: 'Total', n: 1 }, { label: 'Objectives', n: 1, hs: 1 }, ...days.map((d) => ({ label: 'Day ' + d, n: 1 })), { label: 'Wins', n: 1, hs: 1 }];
-  $view.append(card('League table', null, table(cols, list.map((r) => h('tr', { class: r.rank === 1 && r.race ? 'p1' : null }, h('td', { class: 'rk' }, rankChip(r.rank)), h('td', { class: 'rider' }, teamCell(r.team)), h('td', { class: 'mute' }, r.t ? s2Name(r.t) : ''),
-    h('td', { class: 'n tot' }, fmt(r.total), r.unsure ? h('span', { class: 's2warn', title: fmt(r.unsure) + ' of these points depend on something not confirmed' }, ' ⚠') : null),
-    h('td', { class: 'n mute', title: r.inSheet ? null : 'Not in the official sheet' }, r.inSheet ? fmt(r.obj) : '–'),
-    ...days.map((d) => h('td', { class: 'n' + (r.days.get(d) ? '' : ' mute') }, r.days.get(d) ? fmt(r.days.get(d)) : '0')),
-    h('td', { class: 'n mute' }, r.wins || '')))),
-    h('p', { class: 'src' }, 'Objectives: the Objectives column of the official sheet (100 per sponsor objective). Wins: race and stage wins (a TTT win counts once per team). Replacements are not detected here: the league scores them at 75 % or 50 %, so a team that used one may have fewer points than shown.')));
+  // rider ranking, as on Season 1: filter by group (days 1-6) instead of division
+  const grps = [...new Set(pts.map((x) => x.e.group))].sort();
+  if (UI.rankGrp == null || (UI.rankGrp && !grps.includes(UI.rankGrp))) UI.rankGrp = '';
+  const rbox = h('div'), rchips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Group filter' });
+  const drawRank2 = () => {
+    rchips.replaceChildren(...[''].concat(grps).map((g) => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(UI.rankGrp === g), onclick: () => { UI.rankGrp = g; drawRank2(); } }, g ? 'Group ' + g : 'All groups')));
+    const m = new Map();
+    for (const x of pts) {
+      if (x.id == null || (UI.rankGrp && x.e.group !== UI.rankGrp)) continue;
+      const o = m.get(x.id) || { id: x.id, name: x.name, team: x.team, pts: 0, wins: 0, gc: 0, pod: 0, unsure: 0 };
+      o.pts += x.pts; if (x.unsure.length) o.unsure += x.pts;
+      if (x.cls === 'stage' && x.rank === 1) o.wins++;
+      if (x.cls === 'gc' && x.rank === 1) o.gc++;
+      if (x.cls === 'stage' && x.rank <= 3) o.pod++;
+      m.set(x.id, o);
+    }
+    const list = [...m.values()].sort((a, b) => b.pts - a.pts || a.name.localeCompare(b.name)).slice(0, 100);
+    rbox.replaceChildren(list.length ? table([{ label: '#' }, { label: 'Rider' }, { label: 'Team' }, { label: 'Points', n: 1 }, { label: 'Wins', n: 1 }, { label: 'GC', n: 1, hs: 1 }, { label: 'Podiums', n: 1, hs: 1 }],
+      list.map((o, k) => { const rk = list.findIndex((x) => x.pts === o.pts) + 1; return h('tr', { class: rk === 1 ? 'p1' : null }, h('td', { class: 'rk' }, rankChip(rk)), h('td', { class: 'rider' }, s2RiderLink(o)), h('td', null, teamCell(o.team)), h('td', { class: 'n tot' }, Math.round(o.pts), o.unsure ? h('span', { class: 's2warn', title: fmt(o.unsure) + ' of these points depend on something not confirmed' }, ' \u26a0') : null), h('td', { class: 'n' }, o.wins || ''), h('td', { class: 'n' }, o.gc || ''), h('td', { class: 'n' }, o.pod || '')); }), { tall: true }) : h('p', { class: 'mute' }, 'No points yet.'));
+  };
+  $view.append(card('Rider ranking', null, h('p', { class: 'sub' }, 'Each rider\u2019s league points with the Season 2 scale in #rules: race results, and for stage races the stages, final GC, points and mountains. Days 1\u20136 are raced in seeded groups (100 % on day 1); from the Tour de France the divisions count 100 / 95 / 90 %. In the team time trial each team scores once, so the points go to its first rider.'), rchips, rbox));
+  drawRank2();
   // every scoring line, to check against the sheet
   if (!days.includes(UI.s2day)) UI.s2day = days[days.length - 1];
   const sel = pts.filter((x) => String(x.e.day) === UI.s2day).sort((a, b) => a.e.race.localeCompare(b.e.race) || a.e.group.localeCompare(b.e.group) || a.e.stage - b.e.stage || ['stage', 'yellow', 'gc', 'points', 'kom'].indexOf(a.cls) - ['stage', 'yellow', 'gc', 'points', 'kom'].indexOf(b.cls) || a.rank - b.rank);
@@ -2569,8 +2663,25 @@ function viewS2Rider(id) {
         tile('Auction', r ? h('span', null, (r.price != null ? r.price + ' CR' : '—') + (r.closed ? ' · ' + fdate(r.closed.slice(0, 10)) : '')) : h('span', null, '—')),
         s1 != null ? tile('Season 1', h('a', { href: '#rider-' + s1 }, 'Results and wins')) : null)),
     h('a', { class: 'btn ghost', href: '#riderstats' }, 'All riders')));
+  const res = s2RiderResults(id);
+  if (res) $view.append(res);
   const pc = pcmCard(d.name, d);
   if (pc) $view.append(pc);
+}
+// Season 2 results of one rider: every result he is in (top of the posted sheet), with the league points he scored there
+function s2RiderResults(id) {
+  const R = (S.s2res && S.s2res.results) || [];
+  const pts = s2Points().filter((x) => x.id === id);
+  const rows = R.filter((e) => (e.cls.stage || []).some((r) => r[1] === id) || pts.some((x) => x.e === e)).sort((a, b) => b.posted.localeCompare(a.posted) || b.stage - a.stage);
+  if (!rows.length) return null;
+  const nSt = (race) => { const r = IX.s2.find((x) => x.race === race); return r ? r.list.length : 1; };
+  const tot = pts.reduce((a, x) => a + x.pts, 0);
+  return card('Season 2 results', ['Standings', '#s2standings'], table([{ label: 'Date' }, { label: 'Race' }, { label: 'Group', hs: 1 }, { label: 'Result', n: 1 }, { label: 'Pts', n: 1 }],
+    rows.map((e) => { const r = (e.cls.stage || []).find((x) => x[1] === id), p = pts.filter((x) => x.e === e), v = p.reduce((a, x) => a + x.pts, 0), ri = IX.s2.findIndex((x) => x.race === e.race);
+      return h('tr', { class: r && r[0] === 1 ? 'p1' : null }, h('td', { class: 'mute num' }, fshort(e.posted.slice(0, 10))), h('td', null, ri >= 0 ? h('a', { href: '#s2race-' + ri }, e.race) : e.race, nSt(e.race) > 1 ? h('span', { class: 'mute' }, ' · stage ' + e.stage) : null), h('td', { class: 'mute' }, e.group),
+        h('td', { class: 'n' }, r ? (r[0] <= 3 ? h('span', { class: 'lrk m' + r[0] }, r[0]) : r[0]) : '–'),
+        h('td', { class: 'n tot', title: p.map((x) => (S2_CLS_NAME[x.cls] || x.cls) + ' #' + x.rank + ': ' + fmt(x.pts)).join(' · ') || null }, v ? fmt(v) : '', p.some((x) => x.unsure.length) ? h('span', { class: 's2warn' }, ' ⚠') : null)); })),
+    h('p', { class: 'src' }, tot ? fmt(tot) + ' league points so far for ' + (s2SignOf(id) ? s2SignOf(id).team : 'his team') + '. ' : '', 'Hover the points to see where they come from; ⚠ = depends on a rule not confirmed yet.'));
 }
 // ---------- every Season 2 transfer (#transfers, data/transfers.json) ----------
 function viewTransfers() {
@@ -2615,6 +2726,12 @@ function viewS2Team(i) {
   const obj = ot ? card('Sponsor objectives', ['All teams', '#s2teams'], h('ul', { class: 's2tobj' }, ot.objectives.map((o) => h('li', null, objMark(o), h('span', { class: 'objt' }, o.text),
     o.region ? null : h('span', { class: 's2tobj-n', title: 'Riders from ' + o.cc.map((c) => NATNAME[c] || c).join(' / ') + ' signed so far' }, have(o) + ' signed'), tokChip(o.tokens)))),
     h('p', { class: 'objsrc', style: 'margin-top:10px' }, O.points + ' points for every objective completed, plus the tokens. Copied from #sponsor-objectives on Discord.')) : null;
+  // Season 2 league points (live, as on #s2standings)
+  const sl = s2Standings(), me = sl.find((x) => x.team === t.team), lines = s2Points().filter((x) => x.team === t.team).sort((a, b) => b.e.posted.localeCompare(a.e.posted) || b.pts - a.pts);
+  if (me && (lines.length || me.inSheet)) $view.append(h('div', { class: 'kpis' }, kpi('Season 2 rank', '#' + me.rank, 'of ' + sl.length + ' · live'), kpi('League points', fmt(me.total), me.inSheet ? fmt(me.obj) + ' objectives + ' + fmt(me.race) + ' racing' : fmt(me.race) + ' racing'), kpi('Wins', me.wins, 'Season 2'), kpi('Not confirmed', fmt(me.unsure), 'points, marked ⚠')));
+  if (lines.length) $view.append(card('Season 2 points', ['Standings', '#s2standings'], table([{ label: 'Date' }, { label: 'Race' }, { label: 'Group', hs: 1 }, { label: 'Rider' }, { label: 'For', hs: 1 }, { label: 'Pts', n: 1 }],
+    lines.map((x) => { const ri = IX.s2.findIndex((r) => r.race === x.e.race); return h('tr', null, h('td', { class: 'mute num' }, fshort(x.e.posted.slice(0, 10))), h('td', null, ri >= 0 ? h('a', { href: '#s2race-' + ri }, x.e.race) : x.e.race), h('td', { class: 'mute' }, x.e.group), h('td', { class: 'rider' }, s2RiderLink({ id: x.id, name: x.name })),
+      h('td', { class: 'mute' }, (S2_CLS_NAME[x.cls] || x.cls) + ' #' + x.rank), h('td', { class: 'n tot' }, fmt(x.pts), x.unsure.length ? h('span', { class: 's2warn', title: [...new Set(x.unsure)].join(' · ') }, ' ⚠') : null)); }))));
   $view.append(h('div', { class: 'grid2' }, squad, obj));
   if (Q) $view.append(h('p', { class: 'sub', style: 'margin-top:14px' }, 'Riders and budget from pcmmulti.com/ipl, updated ' + new Date(Q.checked).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' }) + ' CET. The price is the last bid seen before the auction closed.'));
 }
@@ -2771,8 +2888,24 @@ function viewS2Teams() {
 }
 
 // ---------- teams ----------
+const mgrSeg = (cur) => h('div', { class: 'seg season-seg', role: 'group', 'aria-label': 'Season' },
+  h('button', { type: 'button', 'aria-pressed': String(cur === 2), onclick: () => { location.hash = '#teams'; } }, 'Season 2'),
+  h('button', { type: 'button', 'aria-pressed': String(cur === 1), onclick: () => { location.hash = '#s1managers'; } }, 'Season 1'));
+// Season 2 managers (#teams): every team signed up, with the live league points of #s2standings
+function viewS2Managers() {
+  if (!S.s2signups) return viewTeams();
+  $view.append(h('div', null, h('div', { class: 'eyebrow' }, 'Season 2 · PCM 26 · live'), h('h1', null, 'Managers'), h('p', { class: 'sub' }, 'Every manager signed up for Season 2, with his team and the league points worked out live from the results (objectives + race points). The official table is the league’s sheet.'), mgrSeg(2)));
+  const list = s2Standings(), lead = Math.max(...list.map((r) => r.total), 1);
+  const Q = S.s2squads;
+  const mgrCell = (t) => [t.s1 && IX.teamIds.has(t.s1) ? h('a', { href: '#team-' + encodeTeam(t.s1) }, s2Name(t)) : s2Name(t), t.partner ? [' + ', t.partner_s1 && IX.teamIds.has(t.partner_s1) ? h('a', { href: '#team-' + encodeTeam(t.partner_s1) }, t.partner) : t.partner] : null];
+  $view.append(h('section', { class: 'card mgrs' }, table([{ label: '#', n: 1 }, { label: 'Manager' }, { label: 'Team', hs: 1 }, { label: 'In-game name', hs: 1 }, { label: 'League pts', n: 1 }, { label: 'Wins', n: 1 }, { label: 'Riders', n: 1, hs: 1 }],
+    list.map((r) => h('tr', null, h('td', { class: 'rk' }, rankChip(r.rank)), h('td', { class: 'rider' }, h('b', null, r.t ? mgrCell(r.t) : r.team)), h('td', null, s2TeamLink(r.team)), h('td', { class: 'mute' }, r.t ? r.t.pcm || '' : ''),
+      h('td', { class: 'n' }, ptsBlock(r.total, lead), r.unsure ? h('span', { class: 's2warn', title: fmt(r.unsure) + ' of these points depend on something not confirmed' }, ' ⚠') : null),
+      h('td', { class: 'n' }, r.wins || ''), h('td', { class: 'n mute' }, Q && Q.teams[r.team] ? Q.teams[r.team].won : ''))), { tall: true }),
+    h('p', { class: 'src' }, 'Points as in ', h('a', { href: '#s2standings' }, 'Season 2 standings'), '. ⚠ = some points depend on a rule not confirmed yet.')));
+}
 function viewTeams() {
-  $view.append(h('div', null, h('div', { class: 'eyebrow' }, 'Season 1 · PCM 26'), h('h1', null, 'Managers'), h('p', { class: 'sub' }, 'Every manager in the league and the in-game names they raced under, with wins and ranking points from the results.')));
+  $view.append(h('div', null, h('div', { class: 'eyebrow' }, 'Season 1 · PCM 26'), h('h1', null, 'Managers'), h('p', { class: 'sub' }, 'Every manager in the league and the in-game names they raced under, with wins and ranking points from the results.'), S.s2signups ? mgrSeg(1) : null));
   const L = leagueRounds(); const fin = new Map(L.out.get(L.orders[L.orders.length - 1]).map((r) => [r.p, r]));
   const list = [...IX.team.values()].sort((a, b) => (fin.get(a.name)?.rank || 99) - (fin.get(b.name)?.rank || 99) || b.pts - a.pts);
   const lead = Math.max(...[...fin.values()].map((r) => r.total));
@@ -2786,7 +2919,7 @@ function viewTeam(id) {
   const t = name && IX.team.get(name);
   if (!t) return viewTeams();
   const L = leagueRounds(); const fin = L.out.get(L.orders[L.orders.length - 1]).find((r) => r.p === name);
-  $view.append(h('div', { class: 'racehead' }, h('div', null, h('div', { class: 'eyebrow' }, 'Manager · Season 1'), h('h1', null, t.name), h('div', { class: 'facts' }, h('span', null, 'Team ', [...t.squads].map((q, j) => [j ? ', ' : '', h('b', null, squadLink(q))])), h('span', null, 'Raced as ', h('b', null, [...t.aliases].join(', '))), t.subs.size ? h('span', null, 'Replacements ', h('b', null, [...t.subs].join(', '))) : null)), h('a', { class: 'btn ghost', href: '#teams' }, 'All managers')));
+  $view.append(h('div', { class: 'racehead' }, h('div', null, h('div', { class: 'eyebrow' }, 'Manager · Season 1'), h('h1', null, t.name), h('div', { class: 'facts' }, h('span', null, 'Team ', [...t.squads].map((q, j) => [j ? ', ' : '', h('b', null, squadLink(q))])), h('span', null, 'Raced as ', h('b', null, [...t.aliases].join(', '))), t.subs.size ? h('span', null, 'Replacements ', h('b', null, [...t.subs].join(', '))) : null)), h('a', { class: 'btn ghost', href: '#s1managers' }, 'All managers')));
   $view.append(h('div', { class: 'kpis' }, kpi('League position', fin ? '#' + fin.rank : '—', fin ? fmt(fin.total) + ' pts' : 'not in the sheet'), kpi('Wins', sheetWins(t.name) ?? t.wins, sheetWins(t.name) != null ? 'stage and one-day · official sheet' : 'stage and one-day'), kpi('GC wins', t.gc, 'stage races'), kpi('Podiums', t.pod, 'top 3'), kpi('Riders', t.riders.size, 'with results')));
   const wins = t.list.slice().sort((a, b) => a.st.race - b.st.race || a.st.stage - b.st.stage).map((e) => { const race = S.s1.races[e.st.race]; return h('tr', null, h('td', { class: 'mute num' }, fshort((IX.dates.get(race.round) || ['2026-01-01'])[0])), h('td', null, h('a', { href: '#race-' + e.st.race, onclick: () => openRace(e.st, e.kind) }, race.name)), h('td', { class: 'mute' }, e.kind === 'gc' ? 'Final GC' : race.stages > 1 ? 'Stage ' + e.st.stage : ''), h('td', null, h('span', { class: 'flag' + (e.st.div === 1 ? ' d1' : '') }, 'D' + e.st.div)), h('td', { class: 'rider' }, riderLink(e.rider))); });
   const riders = [...t.riders.entries()].sort((a, b) => b[1].pts - a[1].pts);
