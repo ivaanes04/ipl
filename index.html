@@ -895,7 +895,7 @@ const S = {};
 // site version and time of the last data/content update: tools/stamp.py bumps both before each publish.
 // The footer says whether you are looking at the live site (iplmulti.pages.dev) or the preview (Claude artifact).
 const PREVIEW = !/pages\.dev$|github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-const SITE = { version: '1.26.0', updated: '2026-11-30T22:32' };
+const SITE = { version: '1.27.0', updated: '2026-11-30T23:00' };
 const UI = { round: null, timer: null, race: {}, q: '', rankDiv: 0, nat: '' };
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -1925,8 +1925,13 @@ function s2Results(r) {
   const all = s2ResOf(r.race);
   if (!all.length) return null;
   const grps = [...new Set(all.map((x) => x.group))].sort();
-  if (!grps.includes(UI.s2grp)) UI.s2grp = grps[0];
+  // the group is shared with Favourites and Startlist below: a group without results keeps its place and says so
+  const day = S.s2groups && S.s2groups.days.find((x) => x.weeks.join(',') === r.weeks);
+  const allG = Object.keys((day && day.groups) || {}).concat(grps);
+  if (!allG.includes(UI.s2grp)) UI.s2grp = grps[0];
+  const gchips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Group' }, Object.keys((S.s2groups && S.s2groups.days.find((x) => x.weeks.join(',') === r.weeks) || { groups: {} }).groups).concat(grps).filter((g, k, a) => a.indexOf(g) === k).sort().map((g) => h('button', { class: 'chip' + (grps.includes(g) ? '' : ' miss'), type: 'button', 'aria-pressed': String(UI.s2grp === g), title: grps.includes(g) ? null : 'No results yet', onclick: () => { UI.s2grp = g; UI.keepScroll = true; route(); } }, 'Group ' + g)));
   const mine = all.filter((x) => x.group === UI.s2grp);
+  if (!mine.length) return h('section', { class: 'card s2res' }, h('div', { class: 'card-h' }, h('h2', null, 'Results · Group ' + UI.s2grp)), gchips, h('p', { class: 'empty' }, 'Group ' + UI.s2grp + ' has not raced this yet, or its result is not posted. Groups with results: ' + grps.join(', ') + '.'));
   const multi = r.list.length > 1;
   const stages = mine.map((x) => x.stage).sort((a, b) => a - b);
   if (!stages.includes(UI.s2rst)) UI.s2rst = stages[stages.length - 1];
@@ -1958,7 +1963,7 @@ function s2Results(r) {
   const miss = e ? e.unmatched || [] : [];
   return h('section', { class: 'card s2res' },
     h('div', { class: 'card-h' }, h('h2', null, 'Results · Group ' + UI.s2grp), e ? h('span', { class: 'mute' }, (multi ? 'Stage ' + e.stage + ' · ' : '') + e.name) : null),
-    h('div', { class: 'chips', role: 'group', 'aria-label': 'Group' }, Object.keys((S.s2groups && S.s2groups.days.find((x) => x.weeks.join(',') === r.weeks) || { groups: {} }).groups).concat(grps).filter((g, k, a) => a.indexOf(g) === k).sort().map((g) => h('button', { class: 'chip' + (grps.includes(g) ? '' : ' miss'), type: 'button', 'aria-pressed': String(UI.s2grp === g), title: grps.includes(g) ? null : 'No results yet', onclick: () => { if (!grps.includes(g)) return; UI.s2grp = g; UI.keepScroll = true; route(); } }, 'Group ' + g))),
+    gchips,
     multi ? h('div', { class: 'chips', role: 'group', 'aria-label': 'Stage' }, r.list.map((p) => h('button', { class: 'chip' + (stages.includes(p.stage) ? '' : ' miss'), type: 'button', 'aria-pressed': String(UI.s2rst === p.stage), onclick: () => { if (!stages.includes(p.stage)) return; UI.s2rst = p.stage; UI.keepScroll = true; route(); } }, 'Stage ' + p.stage))) : null,
     w ? h('div', { class: 'stagesum' }, winner, pod) : null,
     avail.length > 1 ? h('div', { class: 'tabs', role: 'tablist' }, avail.map((c) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(UI.s2cls === c.key), onclick: () => { UI.s2cls = c.key; UI.keepScroll = true; route(); } }, h('span', { class: 'dot ' + c.j }), c.label))) : null,
