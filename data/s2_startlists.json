@@ -1,6 +1,6 @@
 {
  "source": "managers’ posts in #division-1/2/3 (group A/B/C) on the PCM UK Discord",
- "checked": "2026-11-30T18:07Z",
+ "checked": "2026-11-30T19:26Z",
  "posts": [
   {
    "day": "1",
@@ -263,8 +263,8 @@
       "id": 11812
      },
      {
-      "name": "Fake Héctor Álvarez",
-      "id": null
+      "name": "Tobias Lund Andresen",
+      "id": 7494
      }
     ],
     "NZ Sprint Classic": [
@@ -2083,10 +2083,6 @@
      {
       "name": "Cristian Rodriguez",
       "id": 5658
-     },
-     {
-      "name": "Joshua Kench",
-      "id": 15137
      }
     ]
    }
@@ -2102,8 +2098,8 @@
    "races": {
     "Classic of Thailand": [
      {
-      "name": "Milan Jonathan",
-      "id": 7406
+      "name": "Vlasov",
+      "id": 6419
      },
      {
       "name": "Tratnik Jan",
