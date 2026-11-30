@@ -895,7 +895,7 @@ const S = {};
 // site version and time of the last data/content update: tools/stamp.py bumps both before each publish.
 // The footer says whether you are looking at the live site (iplmulti.pages.dev) or the preview (Claude artifact).
 const PREVIEW = !/pages\.dev$|github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-const SITE = { version: '1.25.1', updated: '2026-11-30T22:22' };
+const SITE = { version: '1.26.0', updated: '2026-11-30T22:32' };
 const UI = { round: null, timer: null, race: {}, q: '', rankDiv: 0, nat: '' };
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -1472,7 +1472,7 @@ function standingsPage(L) {
       rows.map((r) => h('tr', { class: r.rank === 1 ? 'p1' : null }, h('td', { class: 'rk' }, rankChip(r.rank)), h('td', { class: 'n ' + (r.move > 0 ? 'up' : r.move < 0 ? 'down' : 'mute') }, r.move ? (r.move > 0 ? '▲' : '▼') + Math.abs(r.move) : ''),
         h('td', { class: 'rider' }, two ? jsyMini(r.p) : null, L.href(r.p) ? h('a', { href: L.href(r.p), title: two ? r.p : null }, L.name(r.p)) : L.name(r.p), ' ', h('button', { type: 'button', class: 'follow' + (UI[FK].includes(r.p) ? ' on' : ''), style: UI[FK].includes(r.p) ? '--c:' + COLORS[UI[FK].indexOf(r.p)] : null, title: (UI[FK].includes(r.p) ? 'Stop following ' : 'Follow ') + L.name(r.p) + ' on the chart', 'aria-pressed': String(UI[FK].includes(r.p)), onclick: () => toggle(r.p) }, '〜')), h('td', { class: 'n' }, ptsBlock(r.total, rows[0].total), two && r.unsure ? h('span', { class: 's2warn', title: fmt(r.unsure) + ' of these points depend on something not confirmed' }, '\u26a0') : null), h('td', { class: 'n' + (r.today ? ' up' : ' mute') }, r.today ? '+' + Math.round(r.today).toLocaleString('en-GB') : r.today == null ? '' : '0'), h('td', { class: 'n mute' }, r.race == null ? '' : Math.round(r.race).toLocaleString('en-GB')),
         h('td', { class: 'n mute' }, r.wins == null ? '' : r.wins), two ? h('td', { class: 'n mute', title: r.inSheet ? null : 'Not in the official sheet' }, r.inSheet ? Math.round(r.bon) : '–') : h('td', { class: 'n ' + (r.pen < 0 ? 'down' : 'mute') }, r.pen ? Math.round(r.pen) : ''), h('td', { class: 'n mute' }, r.n)))),
-      two ? h('p', { class: 'src' }, 'Total = objectives (the Objectives column of the official sheet, 100 per sponsor objective) + race points. Wins: race and stage wins (a TTT win counts once per team). Replacements are not detected here: the league scores them at 75 % or 50 %.') : null);
+      two ? h('p', { class: 'src' }, 'Total = objectives (the Objectives column of the official sheet, 100 per sponsor objective) + race points. Wins: race and stage wins (a TTT win counts once per team). Replacements are not detected here: the league scores them at 75 % or 50 %.') : '');
   };
   const reset = () => { stopReplay(); play.textContent = 'Play season'; };
   range.addEventListener('input', () => { reset(); UI[RK] = +range.value; draw(); });
@@ -1954,7 +1954,7 @@ function s2Results(r) {
   }
   const w = e && e.cls.stage && e.cls.stage[0];
   const pod = e && e.cls.stage ? h('div', { class: 'pod' }, e.cls.stage.slice(0, 3).map((x, k) => h('div', null, h('span', { class: 'p' + (k === 0 ? ' p1' : '') }, k + 1), h('span', null, riderCell(x[1], x[2]), h('small', null, x[3])), h('span', { class: 'num' }, fmtTime(x[4]))))) : null;
-  const winner = w ? h('div', { class: 'winner' }, h('div', { class: 'who' }, h('span', { class: 'lab' }, multi ? 'Stage winner' : 'Winner'), h('div', { class: 'nm' }, riderCell(w[1], w[2])), h('span', { class: 'tm' }, teamCell(w[3]), ' · ', mgr(w[3], w[5])), w[4] ? h('span', { class: 'time' }, fmtTime(w[4])) : null)) : null;
+  const winner = w ? h('div', { class: 'winner' }, avatar(null, null, 96, s2RiderName({ id: w[1], name: w[2] })), h('div', { class: 'who' }, h('span', { class: 'lab' }, multi ? 'Stage winner' : 'Winner'), h('div', { class: 'nm' }, riderCell(w[1], w[2])), h('span', { class: 'tm' }, teamCell(w[3]), ' · ', mgr(w[3], w[5])), w[4] ? h('span', { class: 'time' }, fmtTime(w[4])) : null)) : null;
   const miss = e ? e.unmatched || [] : [];
   return h('section', { class: 'card s2res' },
     h('div', { class: 'card-h' }, h('h2', null, 'Results · Group ' + UI.s2grp), e ? h('span', { class: 'mute' }, (multi ? 'Stage ' + e.stage + ' · ' : '') + e.name) : null),
@@ -1975,8 +1975,10 @@ const S2_MONUMENTS = new Set(['Milano San Remo', 'Roubaix - Gent', 'Il Lombardia
 const S2_MINI = new Set(['Tour de Suisse', 'Tour of Britain', 'Deutschland Tour']);
 const S2_GT = new Set(["Giro d'Italia", 'Tour de France']);
 const S2_CONFIRMED_DAYS = new Set(['1']); // days whose group factor (100 %) the league has confirmed
+// TTT: each team scores once with its place among the teams, ordered by its first rider home (confirmed by Joe, 30 Nov).
+// Teams whose first rider is below the top 21 of the screenshot: place given by the league (Rabobank 7th: Joe, 30 Nov). CSC and Liberty Seguros (8th/9th) still missing.
+const S2_TTT_EXTRA = { 'Milano San Remo TTT|A': [['Rabobank', 7]] };
 const S2_UNSURE = {
-  ttt: 'TTT: each team scores once, with the place of its first rider home (how the league takes the place is not confirmed)',
   yellow: 'Yellow Jersey: read here as the GC leader after each stage (not confirmed in #rules)',
   factor: 'Group factor taken as 100 %, like day 1 (not confirmed for this day)',
 };
@@ -2003,7 +2005,8 @@ function s2Points() {
     const st = e.cls.stage || [];
     if (n === 1 && /\bTTT\b/.test(e.race)) {
       const first = new Map(); for (const r of st) if (!first.has(r[3])) first.set(r[3], r);
-      [...first.values()].forEach((r, k) => push('stage', k + 1, r, s2Scale(kind, 'Points', k + 1), [S2_UNSURE.ttt]));
+      [...first.values()].forEach((r, k) => push('stage', k + 1, r, s2Scale(kind, 'Points', k + 1)));
+      for (const [team, rk] of S2_TTT_EXTRA[e.race + '|' + e.group] || []) if (!first.has(team)) push('stage', rk, [rk, null, 'below the top 21 of the screenshot, place from the league', team, '', team], s2Scale(kind, 'Points', rk));
     } else if (n === 1) st.forEach((r) => push('stage', r[0], r, s2Scale(kind, 'Points', r[0])));
     else {
       st.forEach((r) => push('stage', r[0], r, s2Scale(kind, 'Stages', r[0])));
