@@ -1,6 +1,6 @@
 {
  "source": "managers’ posts in #division-1/2/3 (group A/B/C) on the PCM UK Discord",
- "checked": "2026-11-30T19:26Z",
+ "checked": "2026-12-01T10:12Z",
  "posts": [
   {
    "day": "1",
@@ -2313,6 +2313,450 @@
      {
       "name": "Louka LESUEUR",
       "id": 4892
+     }
+    ]
+   }
+  },
+  {
+   "day": "2",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "MTN Qhubeka",
+   "by": "Joewhiteley0711",
+   "posted": "2026-11-30T22:29Z",
+   "picture": false,
+   "races": {
+    "Tour of Thailand": [
+     {
+      "name": "Byron Munton",
+      "id": 13948
+     },
+     {
+      "name": "Sean Quinn",
+      "id": 6809
+     },
+     {
+      "name": "Nahom Zerai",
+      "id": 15000
+     },
+     {
+      "name": "Marcel Camprubi",
+      "id": 4310
+     },
+     {
+      "name": "Alexander Konychev",
+      "id": 7069
+     },
+     {
+      "name": "Reinardt Janse Van Rensburg",
+      "id": 2658
+     }
+    ]
+   }
+  },
+  {
+   "day": "2",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "Royal Bank of Scotland",
+   "by": "ChuppaSheeps",
+   "posted": "2026-11-30T22:31Z",
+   "picture": false,
+   "races": {
+    "Tour of Thailand": [
+     {
+      "name": "Ethan Vernon",
+      "id": 14256
+     },
+     {
+      "name": "James Shaw",
+      "id": 5966
+     },
+     {
+      "name": "Ben Turner",
+      "id": 14573
+     },
+     {
+      "name": "Ben Tulett",
+      "id": 7065
+     },
+     {
+      "name": "Sean Flynn",
+      "id": 7523
+     },
+     {
+      "name": "Zeb Kyffin",
+      "id": 15121
+     }
+    ]
+   }
+  },
+  {
+   "day": "2",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "Milka",
+   "by": "Ligue 1 > Eredivisie",
+   "posted": "2026-11-30T22:46Z",
+   "picture": false,
+   "races": {
+    "Tour of Thailand": [
+     {
+      "name": "Tesfazion N.",
+      "id": 7372
+     },
+     {
+      "name": "Hobbs N.",
+      "id": 15604
+     },
+     {
+      "name": "Jackowiak J.",
+      "id": 11022
+     },
+     {
+      "name": "Faure-Prost A.",
+      "id": 15749
+     },
+     {
+      "name": "Hue A.",
+      "id": 9350
+     },
+     {
+      "name": "Budzinski T.",
+      "id": 7332
+     }
+    ]
+   }
+  },
+  {
+   "day": "2",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "Ukraine Cycling Team",
+   "by": "Riverside_ukr",
+   "posted": "2026-11-30T23:06Z",
+   "picture": true,
+   "races": {
+    "Tour of Thailand": [
+     {
+      "name": "Michael Matthews",
+      "id": 2319
+     },
+     {
+      "name": "Marceli Bogusławski",
+      "id": 7329
+     },
+     {
+      "name": "Serhii Sydor",
+      "id": 14383
+     },
+     {
+      "name": "Michał Pomorski",
+      "id": 4202
+     },
+     {
+      "name": "Julian Borresch",
+      "id": 14508
+     },
+     {
+      "name": "Patrick Konrad",
+      "id": 3001
+     }
+    ]
+   }
+  },
+  {
+   "day": "2",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "GI Group Holding Simoldes UDO",
+   "by": "bandalhoquerido",
+   "posted": "2026-11-30T23:54Z",
+   "picture": false,
+   "races": {
+    "Tour of Thailand": [
+     {
+      "name": "Bizkarra",
+      "id": 2515
+     },
+     {
+      "name": "Mick Van Djike",
+      "id": 7307
+     },
+     {
+      "name": "Alexis Renard",
+      "id": 7082
+     },
+     {
+      "name": "Guglielmi",
+      "id": 7067
+     },
+     {
+      "name": "Jose Neves",
+      "id": 17727
+     },
+     {
+      "name": "Fabio Costa",
+      "id": 7527
+     }
+    ]
+   }
+  },
+  {
+   "day": "2",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "Talkwalker",
+   "by": "benjong",
+   "posted": "2026-11-30T22:54Z",
+   "picture": false,
+   "races": {
+    "Tour of Thailand": [
+     {
+      "name": "Matteo Malucelli",
+      "id": 4038
+     },
+     {
+      "name": "Mattia Gaffuri",
+      "id": 9882
+     },
+     {
+      "name": "Mathieu Kockelmann",
+      "id": 15418
+     },
+     {
+      "name": "Matîs Louvel",
+      "id": 7100
+     },
+     {
+      "name": "Matteo Scalco",
+      "id": 8411
+     },
+     {
+      "name": "Matthias Schwarzbacher",
+      "id": 9390
+     }
+    ]
+   }
+  },
+  {
+   "day": "2",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "UnoX",
+   "by": "ivanes04",
+   "posted": "2026-12-01T10:11Z",
+   "picture": false,
+   "races": {
+    "Tour of Thailand": [
+     {
+      "name": "Magnus Cort Nielsen",
+      "id": 3011
+     },
+     {
+      "name": "Dries De Bondt",
+      "id": 3820
+     },
+     {
+      "name": "Ådne Holter",
+      "id": 7219
+     },
+     {
+      "name": "Simon Dalby",
+      "id": 15284
+     },
+     {
+      "name": "Martin Urianstad",
+      "id": 6924
+     },
+     {
+      "name": "Martin Solhaug Hansen",
+      "id": 8366
+     }
+    ]
+   }
+  },
+  {
+   "day": "2",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "Kelme Costa Blanca",
+   "by": "JGCol",
+   "posted": "2026-12-01T01:14Z",
+   "picture": false,
+   "races": {
+    "Tour of Thailand": [
+     {
+      "name": "Harold Tejada",
+      "id": 7054
+     },
+     {
+      "name": "Bryan Coquard",
+      "id": 3060
+     },
+     {
+      "name": "Matteo Moschetti",
+      "id": 6548
+     },
+     {
+      "name": "Ivan Sosa",
+      "id": 6000
+     },
+     {
+      "name": "Pablo Torres",
+      "id": 9652
+     },
+     {
+      "name": "Eñaut Urkaregi",
+      "id": 12426
+     }
+    ]
+   }
+  },
+  {
+   "day": "2",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "Deceuninck - Quick-Step",
+   "by": "Hillingz",
+   "posted": "2026-11-30T22:22Z",
+   "picture": false,
+   "races": {
+    "Tour of Thailand": [
+     {
+      "name": "Olav Kooij",
+      "id": 7303
+     },
+     {
+      "name": "Léo Bisiaux",
+      "id": 4938
+     },
+     {
+      "name": "Maxim Van Gils",
+      "id": 6750
+     },
+     {
+      "name": "Yves Lampaert",
+      "id": 3125
+     },
+     {
+      "name": "Dylan Vandenstorme",
+      "id": 8059
+     },
+     {
+      "name": "Josef Cerny",
+      "id": 3088
+     }
+    ]
+   }
+  },
+  {
+   "day": "2",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "MEO (Benfica)",
+   "by": "Shawn Michaels Timms [GTAO]",
+   "posted": "2026-11-30T22:30Z",
+   "picture": false,
+   "races": {
+    "Tour of Thailand": [
+     {
+      "name": "Nicolas Breuillard",
+      "id": 8386
+     },
+     {
+      "name": "Clement Alleno",
+      "id": 4891
+     },
+     {
+      "name": "Joan Bou",
+      "id": 6405
+     },
+     {
+      "name": "Edgar Cadena",
+      "id": 13805
+     },
+     {
+      "name": "Carlos Canal",
+      "id": 7161
+     },
+     {
+      "name": "Nicolas Milesi",
+      "id": 15526
+     }
+    ]
+   }
+  },
+  {
+   "day": "2",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "7-Eleven",
+   "by": "chrisjanssen.",
+   "posted": "2026-12-01T00:50Z",
+   "picture": false,
+   "races": {
+    "Tour of Thailand": [
+     {
+      "name": "v Aert W",
+      "id": 5978
+     },
+     {
+      "name": "Kanter M",
+      "id": 5744
+     },
+     {
+      "name": "Fedorov Y",
+      "id": 7465
+     },
+     {
+      "name": "Velasco S",
+      "id": 5677
+     },
+     {
+      "name": "Simmons C",
+      "id": 15266
+     },
+     {
+      "name": "Mackellar A",
+      "id": 7555
+     }
+    ]
+   }
+  },
+  {
+   "day": "2",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "Discovery Channel",
+   "by": "Agap",
+   "posted": "2026-12-01T07:54Z",
+   "picture": false,
+   "races": {
+    "Tour of Thailand": [
+     {
+      "name": "Meeus",
+      "id": 6570
+     },
+     {
+      "name": "De Lie",
+      "id": 15205
+     },
+     {
+      "name": "Berckmoes",
+      "id": 15328
+     },
+     {
+      "name": "Vermaerke",
+      "id": 6811
+     },
+     {
+      "name": "Madouas",
+      "id": 4
+     },
+     {
+      "name": "Orins",
+      "id": 15228
      }
     ]
    }
