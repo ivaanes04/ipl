@@ -895,7 +895,7 @@ const S = {};
 // site version and time of the last data/content update: tools/stamp.py bumps both before each publish.
 // The footer says whether you are looking at the live site (iplmulti.pages.dev) or the preview (Claude artifact).
 const PREVIEW = !/pages\.dev$|github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-const SITE = { version: '1.30.2', updated: '2026-12-01T11:12' };
+const SITE = { version: '1.31.0', updated: '2026-12-01T11:21' };
 const UI = { round: null, timer: null, race: {}, q: '', rankDiv: 0, nat: '' };
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -1194,11 +1194,11 @@ function route() {
   const m = hash.match(/^([a-z0-9]+?)(?:-(\d+))?(?:-(\d+))?$/);
   UI.pendingStage = m && m[3] != null ? +m[3] : null; // #race-<n>-<stage> opens that stage
   const name = m ? m[1] : 'home', arg = m && m[2] != null ? +m[2] : null;
-  const section = { home: 'home', races: 'races', race: 'races', s2race: 'races', standings: 'standings', riders: 'riders', riderstats: 'riders', rider: 'riders', teams: 'teams', s1managers: 'teams', team: 'teams', squads: 'squads', squad: 'squads', s2teams: 'squads', s2team: 'squads', s2standings: 'standings', s2rider: 'riders', transfers: 'squads', rules: 'rules' }[name] || 'home';
+  const section = { home: 'home', races: 'races', race: 'races', s2race: 'races', standings: 'standings', riders: 'riders', s1riders: 'riders', riderstats: 'riders', rider: 'riders', teams: 'teams', s1managers: 'teams', team: 'teams', squads: 'squads', squad: 'squads', s2teams: 'squads', s2team: 'squads', s2standings: 'standings', s2rider: 'riders', transfers: 'squads', rules: 'rules' }[name] || 'home';
   document.querySelectorAll('[data-nav]').forEach((a) => { if (a.dataset.nav === section) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   $view.replaceChildren();
   $view.classList.remove('view-in'); void $view.offsetWidth; $view.classList.add('view-in');
-  const views = { home: viewHome, races: viewRaces, race: () => viewRace(arg), s2race: () => viewS2Race(arg), standings: viewStandings, s2standings: viewS2Standings, riders: () => { UI.rmode = 'season'; viewRiders(); }, riderstats: () => { UI.rmode = 'stats'; viewRiders(); }, rider: () => viewRiderPcs(arg), teams: viewS2Managers, s1managers: viewTeams, team: () => viewTeam(arg), squads: viewSquads, squad: () => viewSquad(arg), s2teams: viewS2Teams, s2team: () => viewS2Team(arg), s2rider: () => viewS2Rider(arg), transfers: viewTransfers, rules: viewRules };
+  const views = { home: viewHome, races: viewRaces, race: () => viewRace(arg), s2race: () => viewS2Race(arg), standings: viewStandings, s2standings: viewS2Standings, riders: () => { UI.rmode = S.s2res && (S.s2res.results || []).length ? 's2' : 'season'; viewRiders(); }, s1riders: () => { UI.rmode = 'season'; viewRiders(); }, riderstats: () => { UI.rmode = 'stats'; viewRiders(); }, rider: () => viewRiderPcs(arg), teams: viewS2Managers, s1managers: viewTeams, team: () => viewTeam(arg), squads: viewSquads, squad: () => viewSquad(arg), s2teams: viewS2Teams, s2team: () => viewS2Team(arg), s2rider: () => viewS2Rider(arg), transfers: viewTransfers, rules: viewRules };
   (views[name] || viewHome)();
   // tab title: the page's own heading (race, rider, team...) then the site name
   const h1 = $view.querySelector('h1');
@@ -2381,11 +2381,56 @@ function natSelect(list, onchange) {
 const natOk = (r) => !UI.nat || (r.i == null ? r.cc : natOf(r.i)) === UI.nat;
 function viewRiders() {
   UI.rmode = UI.rmode || 'season';
-  const stats = UI.rmode === 'stats';
-  $view.append(h('div', { class: 'rhead-bar' }, h('div', null, h('div', { class: 'eyebrow' }, stats ? 'PCM attributes · Season 2 database' : 'Season 1 · PCM 26'), h('h1', null, 'Riders'),
-    h('p', { class: 'sub' }, stats ? 'Every Season 1 rider and every rider signed so far in the Season 2 auction, with his PCM attributes. Click a column to sort by it; filter by rider type or nationality.' : 'Every rider with a result, sorted by ranking points. Search by rider, team or manager, or pick a nationality.')),
-    h('div', { class: 'seg', role: 'group', 'aria-label': 'Riders view' }, [['season', 'Season'], ['stats', 'Stats']].map(([k, lab]) => h('button', { type: 'button', 'aria-pressed': String(UI.rmode === k), onclick: () => { location.hash = k === 'stats' ? '#riderstats' : '#riders'; } }, lab)))));
-  return stats ? ridersStats() : ridersSeason();
+  const stats = UI.rmode === 'stats', s2 = UI.rmode === 's2';
+  const hasS2 = !!(S.s2res && (S.s2res.results || []).length);
+  const SEG = (hasS2 ? [['s2', 'Season 2', '#riders']] : []).concat([['season', 'Season 1', hasS2 ? '#s1riders' : '#riders'], ['stats', 'Stats', '#riderstats']]);
+  $view.append(h('div', { class: 'rhead-bar' }, h('div', null, h('div', { class: 'eyebrow' }, stats ? 'PCM attributes · Season 2 database' : s2 ? 'Season 2 · PCM 26 · live' : 'Season 1 · PCM 26'), h('h1', null, 'Riders'),
+    h('p', { class: 'sub' }, stats ? 'Every Season 1 rider and every rider signed so far in the Season 2 auction, with his PCM attributes. Click a column to sort by it; filter by rider type or nationality.' : s2 ? 'Every rider with a Season 2 result, sorted by the league points worked out live from the results. Search by rider, team or manager, or pick a nationality.' : 'Every rider with a result, sorted by ranking points. Search by rider, team or manager, or pick a nationality.')),
+    h('div', { class: 'seg', role: 'group', 'aria-label': 'Riders view' }, SEG.map(([k, lab, href]) => h('button', { type: 'button', 'aria-pressed': String(UI.rmode === k), onclick: () => { location.hash = href; } }, lab)))));
+  return stats ? ridersStats() : s2 ? ridersS2() : ridersSeason();
+}
+// Season 2 riders: every matched rider in a posted result, with the league points of s2Points() (same numbers as his #s2rider page)
+function ridersS2() {
+  const q = h('input', { type: 'search', id: 'rider-q', placeholder: 'Search a rider, team or manager', value: UI.q, 'aria-label': 'Search riders' });
+  const box = h('div');
+  const nSt = new Map(); for (const p of S.prof) nSt.set(p.race, (nSt.get(p.race) || 0) + 1);
+  const M = new Map();
+  const R = (id, name, team) => { if (!M.has(id)) { const sg = s2SignOf(id); M.set(id, { id, name: (S.s2riders && S.s2riders[id] && S.s2riders[id].name) || name, team: sg ? sg.team : team, cc: sg && sg.r.cc, pts: 0, unsure: 0, wins: 0, gc: 0, pod: 0, days: new Set(), cat: { oneday: 0, stage: 0, gc: 0, points: 0, kom: 0 } }); } return M.get(id); };
+  for (const e of (S.s2res && S.s2res.results) || []) {
+    const ttt = /\bTTT\b/.test(e.race);
+    for (const r of e.cls.stage || []) { if (r[1] == null) continue; const o = R(r[1], r[2], r[3]); o.days.add(e); if (!ttt && r[0] === 1) o.wins++; if (!ttt && r[0] <= 3) o.pod++; }
+  }
+  for (const x of s2Points()) {
+    if (x.id == null) continue;
+    const o = R(x.id, x.name, x.team); o.pts += x.pts; if (x.unsure.length) o.unsure += x.pts;
+    const k = x.cls === 'stage' ? ((nSt.get(x.e.race) || 1) === 1 ? 'oneday' : 'stage') : x.cls === 'yellow' ? 'gc' : x.cls;
+    o.cat[k] += x.pts; if (x.cls === 'gc' && x.rank === 1) o.gc++;
+  }
+  const signed = new Map(((S.s2signups && S.s2signups.teams) || []).map((t) => [t.team, t]));
+  const all = [...M.values()].map((o) => { const st = signed.get(o.team); return { i: null, cc: o.cc, o, st, text: (o.name + ' ' + (o.team || '') + ' ' + (st ? s2Name(st) + ' ' + (st.partner || '') : '')).toLowerCase() }; });
+  const CATS = [['all', 'All points'], ['gc', 'GC'], ['stage', 'Stages'], ['oneday', 'One-day'], ['points', 'Points'], ['kom', 'Mountains']];
+  UI.rs2 = UI.rs2 || { cat: 'all', key: 'pts', dir: -1 };
+  const rs = UI.rs2;
+  const ptsOf = (o) => (rs.cat === 'all' ? o.pts : o.cat[rs.cat] || 0);
+  const VAL = { name: (r) => r.o.name, pts: (r) => ptsOf(r.o), wins: (r) => r.o.wins, gc: (r) => r.o.gc, pod: (r) => r.o.pod, days: (r) => r.o.days.size };
+  const catBar = h('div', { class: 'chips', role: 'group', 'aria-label': 'Rider class' });
+  const draw = () => {
+    catBar.replaceChildren(...CATS.map(([k, lab]) => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(rs.cat === k), onclick: () => { rs.cat = k; rs.key = 'pts'; rs.dir = -1; draw(); } }, lab)));
+    const t = UI.q.trim().toLowerCase();
+    let list = all.filter((r) => (!t || r.text.includes(t)) && natOk(r));
+    if (rs.cat !== 'all') list = list.filter((r) => ptsOf(r.o) > 0);
+    const f = VAL[rs.key];
+    list.sort((a, b) => { const x = f(a), y = f(b); const c = typeof x === 'string' ? x.localeCompare(y) : x - y; return c * rs.dir || ptsOf(b.o) - ptsOf(a.o) || a.o.name.localeCompare(b.o.name); });
+    const col = (label, key, extra = {}) => ({ label, ...extra, sort: { on: rs.key === key, dir: rs.dir, click: () => { if (rs.key === key) rs.dir = -rs.dir; else { rs.key = key; rs.dir = key === 'name' ? 1 : -1; } draw(); } } });
+    const ptsLabel = rs.cat === 'all' ? 'Points' : CATS.find(([k]) => k === rs.cat)[1] + ' pts';
+    box.replaceChildren(table([{ label: '#' }, col('Rider', 'name'), { label: 'Team', hs: 1 }, { label: 'Manager' }, col(ptsLabel, 'pts', { n: 1 }), col('Wins', 'wins', { n: 1 }), col('GC', 'gc', { n: 1, hs: 1 }), col('Podiums', 'pod', { n: 1, hs: 1 }), col('Days', 'days', { n: 1, hs: 1 })],
+      list.slice(0, 300).map((r, k) => { const href = s2RiderHref({ id: r.o.id }); return h('tr', null, h('td', { class: 'rk' }, k + 1), h('td', { class: 'rider' }, h('span', { class: 'rl' }, r.cc ? flag(r.cc) : null, href ? h('a', { href }, r.o.name) : h('span', null, r.o.name))), h('td', { class: 'mute' }, r.o.team ? h('a', { href: s2TeamHref(r.o.team) }, jsyMini(r.o.team), r.o.team) : ''), h('td', null, r.st ? s2Name(r.st) + (r.st.partner ? ' + ' + r.st.partner : '') : ''), h('td', { class: 'n tot' }, Math.round(ptsOf(r.o)) || '', rs.cat === 'all' && r.o.unsure ? h('span', { class: 's2warn', title: 'Part of these points depends on a rule not confirmed yet' }, ' ⚠') : null), h('td', { class: 'n' }, r.o.wins || ''), h('td', { class: 'n' }, r.o.gc || ''), h('td', { class: 'n' }, r.o.pod || ''), h('td', { class: 'n mute' }, r.o.days.size)); }), { tall: true }),
+      list.length > 300 ? h('p', { class: 'mute' }, 'Showing 300 of ' + list.length + '. Search to narrow down.') : list.length ? '' : h('p', { class: 'empty' }, 'No riders match.'));
+  };
+  q.addEventListener('input', () => { UI.q = q.value; draw(); });
+  $view.append(h('section', { class: 'card' }, h('div', { class: 'tools' }, q, natSelect(all, draw)), h('div', { class: 'rs-bar' }, h('span', { class: 'mute' }, 'Rank by class'), catBar),
+    h('p', { class: 'src' }, 'League points worked out live from the posted results, as in Standings; ⚠ = depends on a rule not confirmed yet. In a team time trial the team scores once, on its first rider. Results posted only as screenshots list just the top 21, so Days counts only the results a rider appears in. Tip: click a column title to sort by it; click again to reverse.'), box));
+  draw();
 }
 function ridersStats() {
   const DB = S.riderdb.riders;
@@ -2461,7 +2506,7 @@ function viewRider(i) {
   if (!o) return viewRiders();
   const rank = [...IX.rider.entries()].sort((a, b) => b[1].pts - a[1].pts).findIndex(([k]) => k === i) + 1;
   $view.append(h('div', { class: 'teamhead' }, avatar(i, [...o.teams][0], 104), h('div', null, h('div', { class: 'eyebrow' }, 'Rider · Season 1'), h('h1', null, flag(natOf(i)), rid(i)),
-    h('div', { class: 'facts' }, natOf(i) ? h('span', null, 'Nationality ', h('b', null, NATNAME[natOf(i)] || '')) : null, h('span', null, 'Team ', [...o.teams].map((t, j) => [j ? ', ' : '', h('b', null, squadLink(t))])), h('span', null, 'Manager ', [...o.mgrs].map((m, j) => [j ? ', ' : '', h('b', null, teamLink(m))])))), h('a', { class: 'btn ghost', href: '#riders' }, 'All riders')));
+    h('div', { class: 'facts' }, natOf(i) ? h('span', null, 'Nationality ', h('b', null, NATNAME[natOf(i)] || '')) : null, h('span', null, 'Team ', [...o.teams].map((t, j) => [j ? ', ' : '', h('b', null, squadLink(t))])), h('span', null, 'Manager ', [...o.mgrs].map((m, j) => [j ? ', ' : '', h('b', null, teamLink(m))])))), h('a', { class: 'btn ghost', href: '#s1riders' }, 'All riders')));
   $view.append(h('div', { class: 'kpis' }, kpi('Ranking', '#' + rank, Math.round(o.pts) + ' points'), kpi('Wins', o.wins, 'stage and one-day'), kpi('GC wins', o.gc, 'stage races'), kpi('Podiums', o.pod, 'top 3'), kpi('Race days', o.starts, 'with results')));
   const label = { stage: '', gc: 'Final GC', points: 'Points classification', kom: 'Mountains classification' };
   const rows = o.list.slice().sort((a, b) => a.st.race - b.st.race || a.st.stage - b.st.stage || (a.kind !== 'stage') - (b.kind !== 'stage')).map((e) => {
@@ -2522,7 +2567,7 @@ function viewRiderPcs(i) {
         tile('Nationality', nat && FLAGS[nat] ? h('span', { class: 'rinfo-flag' }, flag(nat)) : null, h('span', null, NATNAME[nat] || '—')),
         tile(teamsOk.length > 1 ? 'Teams' : 'Team', teamsOk.length ? teamsOk.map((t) => h('a', { class: 'rinfo-team', href: '#squad-' + t }, jerseyOf(tid(t)) ? h('img', { src: jerseyOf(tid(t)), alt: '' }) : null, h('span', null, tid(t)))) : h('span', null, '—')),
         tile(mgrs.length > 1 ? 'Managers' : 'Manager', mgrs.length ? mgrs.map((m, j) => [j ? h('span', { class: 'mute' }, ' · ') : null, teamLink(m)]) : h('span', null, '—')))),
-    h('a', { class: 'btn ghost', href: '#riders' }, 'All riders')));
+    h('a', { class: 'btn ghost', href: '#s1riders' }, 'All riders')));
 
   // key statistics
   const raceDays = o.list.filter((e) => e.kind === 'stage');
