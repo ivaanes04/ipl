@@ -1,6 +1,6 @@
 {
  "source": "managers’ posts in #division-1/2/3 (group A/B/C) on the PCM UK Discord",
- "checked": "2026-12-01T10:12Z",
+ "checked": "2026-12-01T15:30Z",
  "posts": [
   {
    "day": "1",
@@ -2504,6 +2504,43 @@
   },
   {
    "day": "2",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "Renova",
+   "by": "penaguevara2727",
+   "posted": "2026-12-01T14:53Z",
+   "picture": false,
+   "races": {
+    "Tour of Thailand": [
+     {
+      "name": "Julien Bernard",
+      "id": 5649
+     },
+     {
+      "name": "Ibon Ruiz",
+      "id": 7464
+     },
+     {
+      "name": "Diogo Gonçalves",
+      "id": 9277
+     },
+     {
+      "name": "Iuri Leitão",
+      "id": 14576
+     },
+     {
+      "name": "Ivo Oliveira",
+      "id": 6249
+     },
+     {
+      "name": "Rui Oliveira",
+      "id": 6248
+     }
+    ]
+   }
+  },
+  {
+   "day": "2",
    "group": "B",
    "channel": "#division-2",
    "team": "Talkwalker",
@@ -2609,6 +2646,43 @@
      {
       "name": "Eñaut Urkaregi",
       "id": 12426
+     }
+    ]
+   }
+  },
+  {
+   "day": "2",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "Unibet Rose Rockets",
+   "by": "firejohn",
+   "posted": "2026-12-01T15:14Z",
+   "picture": false,
+   "races": {
+    "Tour of Thailand": [
+     {
+      "name": "Tomas Kopecky",
+      "id": 11230
+     },
+     {
+      "name": "Adne van Engelen",
+      "id": 15095
+     },
+     {
+      "name": "Max van der Meulen",
+      "id": 4945
+     },
+     {
+      "name": "Axel Mariault",
+      "id": 4276
+     },
+     {
+      "name": "Arvid de Kleijn",
+      "id": 3866
+     },
+     {
+      "name": "Martijn Rasenberg",
+      "id": 8462
      }
     ]
    }
