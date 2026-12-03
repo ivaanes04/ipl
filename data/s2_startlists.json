@@ -1,6 +1,6 @@
 {
  "source": "managers’ posts in #division-1/2/3 (group A/B/C) on the PCM UK Discord",
- "checked": "2026-12-01T15:30Z",
+ "checked": "2026-12-03T21:16Z",
  "posts": [
   {
    "day": "1",
@@ -2831,6 +2831,80 @@
      {
       "name": "Orins",
       "id": 15228
+     }
+    ]
+   }
+  },
+  {
+   "day": "2",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "Portugal in 150 Seconds",
+   "by": "Bessa4delas",
+   "posted": "2026-12-03T19:53Z",
+   "picture": false,
+   "races": {
+    "Tour of Thailand": [
+     {
+      "name": "Jonathan Milan",
+      "id": 7406
+     },
+     {
+      "name": "Adrià Roger",
+      "id": 7449
+     },
+     {
+      "name": "Nélson Oliveira",
+      "id": 1975
+     },
+     {
+      "name": "Thomas Gachignard",
+      "id": 15315
+     },
+     {
+      "name": "Tiago Antunes",
+      "id": 6892
+     },
+     {
+      "name": "Federico Iacomoni",
+      "id": 14368
+     }
+    ]
+   }
+  },
+  {
+   "day": "2",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "Tudor",
+   "by": "Grandpa",
+   "posted": "2026-12-03T20:46Z",
+   "picture": true,
+   "races": {
+    "Tour of Thailand": [
+     {
+      "name": "Lukas Nerurkar",
+      "id": 4307
+     },
+     {
+      "name": "Michael Leonard",
+      "id": 15396
+     },
+     {
+      "name": "Huub Artz",
+      "id": 7572
+     },
+     {
+      "name": "Antoine L'Hôte",
+      "id": 4934
+     },
+     {
+      "name": "Tibor del Grosso",
+      "id": 15381
+     },
+     {
+      "name": "Mirko Bozzola",
+      "id": 15602
      }
     ]
    }
