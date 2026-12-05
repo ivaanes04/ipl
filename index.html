@@ -895,7 +895,7 @@ const S = {};
 // site version and time of the last data/content update: tools/stamp.py bumps both before each publish.
 // The footer says whether you are looking at the live site (iplmulti.pages.dev) or the preview (Claude artifact).
 const PREVIEW = !/pages\.dev$|github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-const SITE = { version: '1.31.3', updated: '2026-12-05T14:34' };
+const SITE = { version: '1.32.0', updated: '2026-12-05T22:47' };
 const UI = { round: null, timer: null, race: {}, q: '', rankDiv: 0, nat: '' };
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -2122,6 +2122,36 @@ function favKind(t) {
 const favScore = (st, w) => Object.entries(w).reduce((a, [k, x]) => a + x * (st[k] || 0), 0);
 const favStars = (gap) => { const i = FAV_STARS.findIndex((g) => gap < g); return i < 0 ? 0 : 5 - i; };
 const starsEl = (n) => h('span', { class: 'fav-st', title: n + (n === 1 ? ' star' : ' stars'), 'aria-label': n + ' stars' }, '★'.repeat(n), h('i', null, '★'.repeat(5 - n)));
+// KOM and points jersey estimate for a stage race: on every climb / sprint / finish the game scores (data/race_points.json),
+// the riders are ranked by the ratings that fit it and get the points of that place from the game's points table
+const FAV_KOM = { HC: { MO: 0.6, ATT: 0.2, MM: 0.1, END: 0.1 }, 1: { MO: 0.55, ATT: 0.25, MM: 0.1, END: 0.1 }, 2: { MO: 0.4, HIL: 0.3, ATT: 0.3 }, 3: { HIL: 0.4, ATT: 0.4, ACC: 0.2 }, 4: { HIL: 0.4, ATT: 0.4, ACC: 0.2 } };
+const FAV_ISPR = { SP: 0.4, ACC: 0.3, ATT: 0.3 };
+const FAV_FIN = { p1: 'finish_flat', p2: 'finish_hill', p2h: 'finish_hill', p3: 'finish_hill', p4: 'finish_mountainstage', cob: 'finish_classic', tt: 'finish_itt', pro: 'finish_itt' };
+const FAV_SUMMIT = { HC: 'finish_mountain_hc', 1: 'finish_mountain_1', 2: 'finish_mountain_2', 3: 'finish_mountain_3', 4: 'finish_mountain_4' };
+const FAV_SHARE = [0.8, 0.6, 0.4, 0.25, 0.12]; // share of the leader's points for 5, 4, 3, 2 and 1 stars
+function favJersey(r, riders, mode) {
+  const pts = new Map(riders.map((x) => [x.id, 0])), notes = { file: [], guess: [], none: [] };
+  const rank = (w, list) => riders.map((x) => [x.id, favScore(x.rd.stats, w)]).sort((a, b) => b[1] - a[1]).forEach(([id], k) => { if (list[k]) pts.set(id, pts.get(id) + list[k]); });
+  const tbAny = S.rp && (r.list.map((p) => rpOf(s2Key(p))).find((x) => x && x.table) || {}).table;
+  const tb = S.rp && S.rp.tables[tbAny || 'stage'];
+  if (!tb) return null;
+  r.list.forEach((p) => {
+    const tp = stageTypeOf(s2Key(p)), rp = rpOf(s2Key(p)), kind = favKind(tp), lab = 'stage ' + p.stage;
+    if (rp && rp.events) {
+      notes.file.push(lab);
+      for (const e of rp.events) {
+        if (mode === 'kom' && e.type === 'kom') rank(FAV_KOM[e.cat] || FAV_KOM[3], tb.kom[e.cat] || []);
+        if (mode === 'spr' && e.type === 'sprint') rank(FAV_ISPR, tb.sprint || []);
+      }
+      const f = rp.finish;
+      if (f && f.type === 'summit' && mode === 'kom') rank(FAV_KOM[f.cat] || FAV_KOM[3], tb.summit[f.cat] || []);
+      if (f && mode === 'spr' && FAV_W[kind]) rank(FAV_W[kind], tb.finish[f.type === 'summit' ? FAV_SUMMIT[f.cat] : f.type] || []);
+    } else if (mode === 'spr' && FAV_W[kind] && FAV_FIN[kind]) {
+      notes.guess.push(lab); rank(FAV_W[kind], tb.finish[FAV_FIN[kind]] || []);
+    } else notes.none.push(lab);
+  });
+  return { pts, notes };
+}
 function s2Favourites(r) {
   const G = S.s2groups, d = G && G.days.find((x) => x.weeks.join(',') === r.weeks);
   const posts = ((S.s2start && S.s2start.posts) || []).filter((p) => d && p.day === d.day && p.races[r.race]);
@@ -2131,10 +2161,11 @@ function s2Favourites(r) {
   const mine = posts.filter((p) => p.group === UI.s2grp);
   const T = (S.s2signups && S.s2signups.teams) || [];
   const multi = r.list.length > 1;
-  const opts = multi ? ['gc', ...r.list.map((p, k) => k)] : [0];
+  const opts = multi ? ['gc', 'kom', 'spr', ...r.list.map((p, k) => k)] : [0];
   if (!opts.includes(UI.favSt)) UI.favSt = opts[0];
-  const p = UI.favSt === 'gc' ? null : r.list[UI.favSt], tp = p ? stageTypeOf(s2Key(p)) : null;
-  const kind = p ? favKind(tp) : 'gc', w = kind && FAV_W[kind];
+  const jm = UI.favSt === 'kom' || UI.favSt === 'spr' ? UI.favSt : null;
+  const p = UI.favSt === 'gc' || jm ? null : r.list[UI.favSt], tp = p ? stageTypeOf(s2Key(p)) : null;
+  const kind = jm || (p ? favKind(tp) : 'gc'), w = jm ? {} : kind && FAV_W[kind];
   const ttt = !multi && /\bTTT\b/.test(r.race);
   const teamOf = (name) => { const i = T.findIndex((x) => x.team === name); return [i, T[i]]; };
   const jsy = (t) => (t && t.jersey ? h('img', { class: 'mj', src: 'img/jerseys/' + t.jersey + '.png', alt: '' }) : null);
@@ -2145,31 +2176,41 @@ function s2Favourites(r) {
     for (const post of mine) for (const x of post.races[r.race]) {
       const rd = x.id != null && S.s2riders[x.id];
       if (!rd) { skipped++; continue; }
-      rows.push({ post, id: x.id, rd, score: favScore(rd.stats, w) });
+      rows.push({ post, id: x.id, rd, score: jm ? 0 : favScore(rd.stats, w) });
     }
   }
+  const jr = jm && rows.length ? favJersey(r, rows, jm) : null;
+  if (jr) rows.forEach((x) => { x.score = jr.pts.get(x.id) || 0; });
   rows.sort((a, b) => b.score - a.score);
   const best = rows.length ? rows[0].score : 0;
-  rows.forEach((x) => { x.stars = favStars(best - x.score); });
+  rows.forEach((x) => { x.stars = jm ? (x.score > 0 && best > 0 ? 5 - [...FAV_SHARE, 0].findIndex((f) => x.score / best >= f) : 0) : favStars(best - x.score); });
   const shown = ttt ? rows : rows.filter((x) => x.stars > 0).slice(0, 25);
   // one row per star level (5 to 1), names in order of score, like the PCS favourites box
   const name = (x) => {
-    const [ti, t] = teamOf(x.post.team), tip = (ttt ? (t ? s2Name(t) : x.post.by) : x.post.team) + ' · ' + x.score.toFixed(1);
+    const [ti, t] = teamOf(x.post.team), tip = (ttt ? (t ? s2Name(t) : x.post.by) : x.post.team) + ' · ' + (jm ? x.score + ' pts' : x.score.toFixed(1));
     if (ttt) return h('span', { class: 'fav-n', title: tip }, jsy(t), ti >= 0 ? h('a', { href: '#s2team-' + ti }, x.post.team) : x.post.team);
     const cc = ((S.s2squads && S.s2squads.teams[x.post.team] && S.s2squads.teams[x.post.team].riders) || []).find((q) => q.id === x.id)?.cc;
     return h('span', { class: 'fav-n', title: tip }, flag(cc), h('a', { href: '#s2rider-' + x.id }, x.rd.name), h('small', { class: 'fav-tm' }, jsy(t), ti >= 0 ? h('a', { href: '#s2team-' + ti }, x.post.team) : x.post.team));
   };
   const tiers = [5, 4, 3, 2, 1].map((n) => [n, shown.filter((x) => x.stars === n)]).filter(([, l]) => l.length);
   const body = !w ? h('p', { class: 'empty' }, 'No favourites for this stage: its type is not known.')
-    : !shown.length ? h('p', { class: 'empty' }, 'No startlist posted yet in Group ' + UI.s2grp + '.')
+    : !shown.length ? h('p', { class: 'empty' }, jm && rows.length ? 'No ' + (jm === 'kom' ? 'climbs' : 'points') + ' known for this race yet.' : 'No startlist posted yet in Group ' + UI.s2grp + '.')
     : h('div', { class: 'fav-tiers' }, tiers.map(([n, l]) => h('div', { class: 'fav-tier s' + n }, starsEl(n), h('div', { class: 'fav-names' }, l.map(name)))));
   const wTxt = w ? Object.entries(w).map(([k, x]) => k + ' ' + Math.round(x * 100) + '%').join(' · ') : '';
+  const pw = (o) => Object.entries(o).map(([k, x]) => k + ' ' + Math.round(x * 100) + '%').join(' · ');
+  const jn = jr && jr.notes, cap = (l) => l.join(', ').replace(/^s/, 'S');
+  const jTxt = !jm ? '' : 'Estimate, not a game or league figure: on every ' + (jm === 'kom' ? 'climb' : 'intermediate sprint and finish') + ' the game scores, the riders of the startlists posted in Group ' + UI.s2grp + ' (' + mine.length + ' of ' + d.groups[UI.s2grp].length + ' teams so far) are ranked by their PCM 26 ratings and get the points of that place from the game’s points table, then the points are added up. '
+    + (jm === 'kom' ? 'Ratings per climb: HC ' + pw(FAV_KOM.HC) + '; cat. 1 ' + pw(FAV_KOM[1]) + '; cat. 2 ' + pw(FAV_KOM[2]) + '; cat. 3–4 ' + pw(FAV_KOM[3]) + '. ' : 'Intermediate sprints: ' + pw(FAV_ISPR) + '; finishes: the ratings of that stage type. ')
+    + (jn && jn.file.length ? cap(jn.file) + ': climbs and sprints from the game’s stage files (the stage-file match is a best guess). ' : '')
+    + (jn && jn.guess.length ? cap(jn.guess) + ': no stage file found, only the finish is counted, its type taken from the profile; any sprints or climbs there are missing. ' : '')
+    + (jn && jn.none.length ? cap(jn.none) + ': no stage file found, so no ' + (jm === 'kom' ? 'climbs' : 'points') + ' counted. ' : '')
+    + 'Breakaways decide much of this in the game and cannot be foreseen. Stars by share of the leader’s points: 5★ from ' + FAV_SHARE.map((f) => Math.round(f * 100) + ' %').join(', then ') + '.' + (skipped ? ' ' + skipped + (skipped === 1 ? ' rider' : ' riders') + ' left out: not matched to a rider of the squad.' : '');
   return h('section', { class: 'card fav' },
-    h('div', { class: 'card-h' }, h('h2', null, 'Favourites · Group ' + UI.s2grp), w ? h('span', { class: 'mute' }, ttt ? 'team time trial' : FAV_NAME[kind]) : null),
+    h('div', { class: 'card-h' }, h('h2', null, 'Favourites · Group ' + UI.s2grp), w ? h('span', { class: 'mute' }, jm ? (jm === 'kom' ? 'mountains classification (KOM)' : 'points classification') : ttt ? 'team time trial' : FAV_NAME[kind]) : null),
     h('div', { class: 'chips', role: 'group', 'aria-label': 'Group' }, keys.map((g) => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(UI.s2grp === g), onclick: () => { UI.s2grp = g; UI.keepScroll = true; route(); } }, 'Group ' + g))),
-    multi ? h('div', { class: 'chips', role: 'group', 'aria-label': 'Stage' }, opts.map((o) => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(UI.favSt === o), onclick: () => { UI.favSt = o; UI.keepScroll = true; route(); } }, o === 'gc' ? 'GC' : 'Stage ' + r.list[o].stage))) : null,
+    multi ? h('div', { class: 'chips', role: 'group', 'aria-label': 'Stage' }, opts.map((o) => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(UI.favSt === o), onclick: () => { UI.favSt = o; UI.keepScroll = true; route(); } }, o === 'gc' ? 'GC' : o === 'kom' ? 'KOM' : o === 'spr' ? 'Points' : 'Stage ' + r.list[o].stage))) : null,
     body,
-    w ? h('p', { class: 'src' }, 'Estimate, not a game or league figure: each rider of the startlists posted in Group ' + UI.s2grp + ' (' + mine.length + ' of ' + d.groups[UI.s2grp].length + ' teams so far) is scored with his PCM 26 ratings, weighted for this stage (' + wTxt + ')' + (ttt ? ', averaged over the team’s six riders' : '') + '. Stars by how far behind the best score: 5★ within ' + FAV_STARS[0] + ' point, then ' + FAV_STARS.slice(1).join(', ') + ' points.' + (skipped ? ' ' + skipped + (skipped === 1 ? ' rider' : ' riders') + ' left out: not matched to a rider of the squad.' : '')) : null);
+    jm ? h('p', { class: 'src' }, jTxt) : w ? h('p', { class: 'src' }, 'Estimate, not a game or league figure: each rider of the startlists posted in Group ' + UI.s2grp + ' (' + mine.length + ' of ' + d.groups[UI.s2grp].length + ' teams so far) is scored with his PCM 26 ratings, weighted for this stage (' + wTxt + ')' + (ttt ? ', averaged over the team’s six riders' : '') + '. Stars by how far behind the best score: 5★ within ' + FAV_STARS[0] + ' point, then ' + FAV_STARS.slice(1).join(', ') + ' points.' + (skipped ? ' ' + skipped + (skipped === 1 ? ' rider' : ' riders') + ' left out: not matched to a rider of the squad.' : '')) : null);
 }
 // Season 2 startlist before the race: the group draw (data/s2_groups.json, tools/make_s2_groups.py) and, for each team,
 // the six riders its manager posted for this race in his group's channel (data/s2_startlists.json, tools/make_s2_startlists.py)

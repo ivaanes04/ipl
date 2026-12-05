@@ -1,6 +1,6 @@
 {
  "source": "managers’ posts in #division-1/2/3 (group A/B/C) on the PCM UK Discord",
- "checked": "2026-12-05T13:34Z",
+ "checked": "2026-12-05T21:44Z",
  "posts": [
   {
    "day": "1",
@@ -2868,6 +2868,43 @@
      {
       "name": "Anton Charmig",
       "id": 6189
+     }
+    ]
+   }
+  },
+  {
+   "day": "2",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "Modern Adventure",
+   "by": "SeanColl",
+   "posted": "2026-12-05T20:47Z",
+   "picture": false,
+   "races": {
+    "Tour of Thailand": [
+     {
+      "name": "Riley Pickrell",
+      "id": 7560
+     },
+     {
+      "name": "Dion Smith",
+      "id": 5711
+     },
+     {
+      "name": "Milan Fretin",
+      "id": 7602
+     },
+     {
+      "name": "Erlend Blikra",
+      "id": 6136
+     },
+     {
+      "name": "Jambaljants Sainbayer",
+      "id": 11707
+     },
+     {
+      "name": "Baptiste Gillet",
+      "id": 15748
      }
     ]
    }
