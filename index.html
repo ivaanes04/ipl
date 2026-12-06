@@ -459,6 +459,7 @@ input[type=search] { width: min(340px, 100%); }
 .lbl { font-size: 14px; color: var(--muted); }
 .lbl b { color: var(--ink); }
 .s2warn { color: #e0a800; cursor: help; }
+.s2sub { color: var(--mute, #8a8f98); cursor: help; font-size: .8em; font-weight: 600; }
 .s2how { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; line-height: 1.45; }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 12px; }
 .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; min-width: 0; }
@@ -895,7 +896,7 @@ const S = {};
 // site version and time of the last data/content update: tools/stamp.py bumps both before each publish.
 // The footer says whether you are looking at the live site (iplmulti.pages.dev) or the preview (Claude artifact).
 const PREVIEW = !/pages\.dev$|github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-const SITE = { version: '1.34.1', updated: '2026-12-06T22:49' };
+const SITE = { version: '1.35.0', updated: '2026-12-06T23:13' };
 const UI = { round: null, timer: null, race: {}, q: '', rankDiv: 0, nat: '' };
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -1472,7 +1473,7 @@ function standingsPage(L) {
       rows.map((r) => h('tr', { class: r.rank === 1 ? 'p1' : null }, h('td', { class: 'rk' }, rankChip(r.rank)), h('td', { class: 'n ' + (r.move > 0 ? 'up' : r.move < 0 ? 'down' : 'mute') }, r.move ? (r.move > 0 ? '▲' : '▼') + Math.abs(r.move) : ''),
         h('td', { class: 'rider' }, two ? jsyMini(r.p) : null, L.href(r.p) ? h('a', { href: L.href(r.p), title: two ? r.p : null }, L.name(r.p)) : L.name(r.p), ' ', h('button', { type: 'button', class: 'follow' + (UI[FK].includes(r.p) ? ' on' : ''), style: UI[FK].includes(r.p) ? '--c:' + COLORS[UI[FK].indexOf(r.p)] : null, title: (UI[FK].includes(r.p) ? 'Stop following ' : 'Follow ') + L.name(r.p) + ' on the chart', 'aria-pressed': String(UI[FK].includes(r.p)), onclick: () => toggle(r.p) }, '〜')), h('td', { class: 'n' }, ptsBlock(r.total, rows[0].total), two && r.unsure ? h('span', { class: 's2warn', title: fmt(r.unsure) + ' of these points depend on something not confirmed' }, '\u26a0') : null), h('td', { class: 'n' + (r.today ? ' up' : ' mute') }, r.today ? '+' + Math.round(r.today).toLocaleString('en-GB') : r.today == null ? '' : '0'), h('td', { class: 'n mute' }, r.race == null ? '' : Math.round(r.race).toLocaleString('en-GB')),
         h('td', { class: 'n mute' }, r.wins == null ? '' : r.wins), two ? h('td', { class: 'n mute', title: r.inSheet ? null : 'Not in the official sheet' }, r.inSheet ? Math.round(r.bon) : '–') : h('td', { class: 'n ' + (r.pen < 0 ? 'down' : 'mute') }, r.pen ? Math.round(r.pen) : ''), h('td', { class: 'n mute' }, r.n)))),
-      two ? h('p', { class: 'src' }, 'Total = objectives (the Objectives column of the official sheet, 100 per sponsor objective) + race points. Wins: race and stage wins (a TTT win counts once per team). Replacements are not detected here: the league scores them at 75 % or 50 %.') : '');
+      two ? h('p', { class: 'src' }, 'Total = objectives (the Objectives column of the official sheet, 100 per sponsor objective) + race points. Wins: race and stage wins (a TTT win counts once per team). Replacements (R: a rider not in the six his manager posted for that race) score 75 % for a team’s first 3 occasions, then 50 %; always 50 % in a Grand Tour.') : '');
   };
   const reset = () => { stopReplay(); play.textContent = 'Play season'; };
   range.addEventListener('input', () => { reset(); UI[RK] = +range.value; draw(); });
@@ -1951,7 +1952,7 @@ function s2Results(r) {
     const k = UI.s2cls;
     const pm = s2PtsOf(e), hasPts = rows.some((x) => pm.has(x));
     const ptsCol = hasPts ? [{ label: 'Pts', n: 1 }] : [];
-    const ptsTd = (x) => (hasPts ? [h('td', { class: 'n tot' }, pm.has(x) ? [String(Math.round(pm.get(x).pts * 100) / 100), pm.get(x).unsure.length ? h('span', { class: 's2warn', title: [...new Set(pm.get(x).unsure)].join(' · ') }, ' ⚠') : null] : '')] : []);
+    const ptsTd = (x) => (hasPts ? [h('td', { class: 'n tot' }, pm.has(x) ? [String(Math.round(pm.get(x).pts * 100) / 100), pm.get(x).sub ? h('span', { class: 's2sub', title: pm.get(x).sub }, ' R') : null, pm.get(x).unsure.length ? h('span', { class: 's2warn', title: [...new Set(pm.get(x).unsure)].join(' · ') }, ' ⚠') : null] : '')] : []);
     if (k === 'teams') tbl = table([{ label: '#' }, { label: 'Team' }, { label: 'Manager', hs: 1 }, { label: 'Time', n: 1 }, { label: 'Overall', n: 1, hs: 1 }], rows.map((x) => tr(x, [h('td', { class: 'rider' }, teamCell(x[1])), h('td', null, mgr(x[1], x[4])), h('td', { class: 'n' }, fmtTime(x[2])), h('td', { class: 'n mute' }, fmtTime(x[3]))])), { page: 30 });
     else if (k === 'points' || k === 'kom') tbl = table([{ label: '#' }, { label: 'Rider' }, { label: 'Team', hs: 1 }, { label: 'Today', n: 1 }, { label: 'Total', n: 1 }, ...ptsCol], rows.map((x) => tr(x, [h('td', { class: 'rider' }, riderCell(x[1], x[2])), h('td', { class: 'mute' }, teamCell(x[3])), h('td', { class: 'n' }, x[4]), h('td', { class: hasPts ? 'n' : 'n tot' }, x[5]), ...ptsTd(x)])), { page: 30 });
     else if (k === 'young') tbl = table([{ label: '#' }, { label: 'Rider' }, { label: 'Team', hs: 1 }, { label: 'Stage', n: 1, hs: 1 }, { label: 'Overall', n: 1 }], rows.map((x) => tr(x, [h('td', { class: 'rider' }, riderCell(x[1], x[2])), h('td', { class: 'mute' }, teamCell(x[3])), h('td', { class: 'n mute' }, fmtTime(x[4])), h('td', { class: 'n' }, fmtTime(x[5]))])), { page: 30 });
@@ -1968,24 +1969,26 @@ function s2Results(r) {
     w ? h('div', { class: 'stagesum' }, winner, pod) : null,
     avail.length > 1 ? h('div', { class: 'tabs', role: 'tablist' }, avail.map((c) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(UI.s2cls === c.key), onclick: () => { UI.s2cls = c.key; UI.keepScroll = true; route(); } }, h('span', { class: 'dot ' + c.j }), c.label))) : null,
     tbl,
-    hasPtsAny(e) ? h('p', { class: 'src' }, 'Pts: league points worked out here with the scale in #rules (⚠ = depends on something not confirmed). ', h('a', { href: '#s2standings' }, 'Season 2 standings')) : null,
+    hasPtsAny(e) ? h('p', { class: 'src' }, 'Pts: league points worked out here with the scale in #rules (R = replacement, scored at 75 % or 50 %; ⚠ = depends on something not confirmed). ', h('a', { href: '#s2standings' }, 'Season 2 standings')) : null,
     h('p', { class: 'src' }, (e.shot ? 'From the game’s screenshot posted on Discord (' + fdate(e.posted.slice(0, 10)) + '; the top ' + (e.cls.stage || []).length + ', typed in by hand). The screenshot does not say' : 'From the game’s export posted on Discord (' + fdate(e.posted.slice(0, 10)) + '). The export does not say') + ' which race or group it is: that comes from the startlists the managers posted' + (e.match < 1 ? ' (' + Math.round(e.match * 100) + '% of its riders match)' : '') + '.' + (miss.length ? ' Not matched to a Season 2 rider: ' + miss.join(', ') + '.' : '')));
 }
 // ---------- Season 2 league points, worked out live on this page ----------
 // Scale: the "Scoring System" tables of #rules (data/rules.json). Points go to the Season 2 team of the rider (auction
 // squads). Settled: group days count 100 % (Ivan, 30 Nov, for day 1); the one-day TTT uses the Classics scale (Ivan,
 // 30 Nov); Mini Grand Tours = the "Mi GT 1-3" columns of the official S2 sheet. Not settled, shown as such on the page:
-// how the TTT place is taken, what "Yellow Jersey" pays for, the group factor of days 2-6, and replacements.
+// whether a team that posted no startlist used replacements.
 const S2_MONUMENTS = new Set(['Milano San Remo', 'Roubaix - Gent', 'Il Lombardia']);
 const S2_MINI = new Set(['Tour de Suisse', 'Tour of Britain', 'Deutschland Tour']);
 const S2_GT = new Set(["Giro d'Italia", 'Tour de France']);
-const S2_CONFIRMED_DAYS = new Set(['1']); // days whose group factor (100 %) the league has confirmed
+// Group factor: every group counts 100 % until the league says otherwise (Ivan, 6 Dec).
+// Yellow Jersey: paid on every stage to the rider wearing it, i.e. the GC leader after the previous stage (Ivan, 6 Dec).
+// Replacements: a rider who raced but is not in the six his manager posted for that race (75 % for the team's first
+// 3 occasions, then 50 % up to 10; always 50 % in a Grand Tour, which counts as 3; #rules, rule read by Ivan 6 Dec).
 // TTT: each team scores once with its place among the teams, ordered by its first rider home (confirmed by Joe, 30 Nov).
 // Teams whose first rider is below the top 21 of the screenshot: place given by the league (Rabobank 7th: Joe, 30 Nov; the export later confirmed it, and CSC and Liberty Seguros did not start).
 const S2_TTT_EXTRA = { 'Milano San Remo TTT|A': [['Rabobank', 7]] };
 const S2_UNSURE = {
-  yellow: 'Yellow Jersey: read here as the GC leader after each stage (not confirmed in #rules)',
-  factor: 'Group factor taken as 100 %, like day 1 (not confirmed for this day)',
+  nopost: 'No startlist posted by this team for this race: replacements not checked',
 };
 function s2Kind(race, stages) {
   if (stages === 1) return S2_MONUMENTS.has(race) ? 'Monuments' : 'Classics';
@@ -1999,14 +2002,51 @@ function s2Scale(kind, col, place) {
   return row && c >= 0 && row[c] != null ? +row[c] : 0;
 }
 // every scoring line: {e (result entry), cls, rank, id, name, team, player, pts, unsure: [..]}
+// replacements: per day|race|team, the riders who raced but are not in the posted startlist, and the factor they score at
+// riders the official sheet scores in full although they are not in the posted list (day 1: Rabobank 159 in Joe's sheet,
+// which needs Mollema's Classic of Thailand points at 100 %; Léo raced Rabobank that day)
+const S2_REPL_OK = new Set(['1|Classic of Thailand|Rabobank|Bauke Mollema']);
+function s2Repl() {
+  if (IX.s2repl) return IX.s2repl;
+  const posts = (S.s2start && S.s2start.posts) || [], info = new Map();
+  const words = (x) => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 2);
+  for (const e of (S.s2res && S.s2res.results) || []) for (const r of e.cls.stage || []) {
+    const k = e.day + '|' + e.race + '|' + r[3];
+    let v = info.get(k);
+    if (!v) {
+      const p = posts.find((q) => q.day === String(e.day) && q.team === r[3] && q.races[e.race]);
+      v = { day: +e.day, race: e.race, team: r[3], post: !!p, lst: p ? p.races[e.race] : [], subs: new Map() };
+      info.set(k, v);
+    }
+    if (!v.post || r[1] == null || v.lst.some((x) => x.id === r[1])) continue;
+    const w = words(r[2]); // a name the manager wrote that matched no squad rider (Pogačar, Al Mutaiwei...) still counts as posted
+    if (v.lst.some((x) => x.id == null && words(x.name).some((t) => w.includes(t)))) continue;
+    if (S2_REPL_OK.has(k + '|' + r[2])) continue;
+    v.subs.set(r[1], r[2]);
+  }
+  const used = new Map();
+  for (const v of [...info.values()].filter((x) => x.subs.size).sort((a, b) => a.day - b.day)) {
+    const n = used.get(v.team) || 0, gt = S2_GT.has(v.race);
+    v.occ = n + 1; v.factor = gt ? 0.5 : n < 3 ? 0.75 : n < 10 ? 0.5 : 0;
+    used.set(v.team, n + (gt ? 3 : 1));
+  }
+  IX.s2repl = info;
+  return info;
+}
 function s2Points() {
   if (IX.s2pts) return IX.s2pts;
-  const out = [];
+  const out = [], repl = s2Repl(), res = (S.s2res && S.s2res.results) || [];
   const nSt = new Map(); for (const p of S.prof) nSt.set(p.race, (nSt.get(p.race) || 0) + 1);
   for (const e of (S.s2res && S.s2res.results) || []) {
     const n = nSt.get(e.race) || 1, kind = s2Kind(e.race, n);
-    const base = S2_CONFIRMED_DAYS.has(String(e.day)) ? [] : [S2_UNSURE.factor];
-    const push = (cls, rank, r, pts, extra) => { if (pts > 0) out.push({ e, cls, row: r, rank, id: r[1], name: r[2], team: r[3], player: r[r.length - 1], pts, kind, unsure: base.concat(extra || []) }); };
+    const push = (cls, rank, r, pts, extra) => {
+      if (!(pts > 0)) return;
+      const v = repl.get(e.day + '|' + e.race + '|' + r[3]), unsure = (extra || []).slice();
+      let sub = null;
+      if (v && !v.post && r[1] != null) unsure.push(S2_UNSURE.nopost);
+      if (v && v.subs.has(r[1])) { sub = 'Replacement (not in the posted startlist), occasion ' + v.occ + ' for the team: ' + Math.round(v.factor * 100) + ' %'; pts *= v.factor; }
+      out.push({ e, cls, row: r, rank, id: r[1], name: r[2], team: r[3], player: r[r.length - 1], pts, kind, unsure, sub });
+    };
     const st = e.cls.stage || [];
     if (n === 1 && /\bTTT\b/.test(e.race)) {
       const first = new Map(); for (const r of st) if (!first.has(r[3])) first.set(r[3], r);
@@ -2016,7 +2056,9 @@ function s2Points() {
     else {
       st.forEach((r) => push('stage', r[0], r, s2Scale(kind, 'Stages', r[0])));
       const gc = e.cls.gc || [];
-      if (gc[0] && gc[0][0] === 1) push('yellow', 1, gc[0], s2Scale(kind, 'Yellow Jersey', 1), [S2_UNSURE.yellow]);
+      const prev = e.stage > 1 && res.find((x) => x.race === e.race && x.group === e.group && String(x.day) === String(e.day) && x.stage === e.stage - 1);
+      const lead = prev && prev.cls.gc && prev.cls.gc[0] && prev.cls.gc[0][0] === 1 ? prev.cls.gc[0] : null;
+      if (lead) push('yellow', 1, gc.find((r) => r[1] === lead[1] && lead[1] != null) || st.find((r) => r[1] === lead[1] && lead[1] != null) || lead, s2Scale(kind, 'Yellow Jersey', 1));
       if (e.stage === n) {
         gc.forEach((r) => push('gc', r[0], r, s2Scale(kind, 'GC', r[0])));
         (e.cls.points || []).forEach((r) => push('points', r[0], r, s2Scale(kind, 'SPR', r[0])));
@@ -2030,7 +2072,7 @@ function s2Points() {
 const hasPtsAny = (e) => !!e && s2Points().some((x) => x.e === e);
 const S2_CLS_NAME = { stage: 'Result', gc: 'Final GC', points: 'Points (SPR)', kom: 'Mountains (KOM)', yellow: 'Yellow Jersey' };
 // points of one result entry, by classification and place, for the results table
-function s2PtsOf(e) { const m = new Map(); for (const x of s2Points()) if (x.e === e) { const v = m.get(x.row) || { pts: 0, unsure: [] }; v.pts += x.pts; v.unsure.push(...x.unsure); m.set(x.row, v); } return m; }
+function s2PtsOf(e) { const m = new Map(); for (const x of s2Points()) if (x.e === e) { const v = m.get(x.row) || { pts: 0, unsure: [], sub: null }; v.pts += x.pts; v.unsure.push(...x.unsure); if (x.sub) v.sub = x.sub; m.set(x.row, v); } return m; }
 function s2Standings() {
   const T = (S.s2signups && S.s2signups.teams) || [];
   const base = (S.s2base && S.s2base.objectives) || {};
@@ -2086,7 +2128,7 @@ function viewS2Standings() {
     days.length > 1 ? h('div', { class: 'chips', role: 'group', 'aria-label': 'Day' }, days.map((d) => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(UI.s2day === d), onclick: () => { UI.s2day = d; UI.keepScroll = true; route(); } }, 'Day ' + d))) : null,
     sel.length ? table([{ label: 'Race' }, { label: 'Grp' }, { label: 'For', hs: 1 }, { label: '#', n: 1 }, { label: 'Rider' }, { label: 'Team', hs: 1 }, { label: 'Pts', n: 1 }],
       sel.map((x) => h('tr', null, h('td', null, h('a', { href: raceHref(x.e.race) }, x.e.race), x.e.stage > 1 || (S.prof.filter((p) => p.race === x.e.race).length > 1) ? ' · st ' + x.e.stage : null), h('td', null, x.e.group), h('td', { class: 'mute' }, S2_CLS_NAME[x.cls]), h('td', { class: 'n' }, x.rank), h('td', { class: 'rider' }, x.cls === 'stage' && /\bTTT\b/.test(x.e.race) ? h('span', { class: 'mute' }, 'Team (first rider: ', riderCell(x), ')') : riderCell(x)), h('td', { class: 'mute' }, teamCell(x.team)),
-        h('td', { class: 'n tot' }, fmt(x.pts), x.unsure.length ? h('span', { class: 's2warn', title: x.unsure.join(' · ') }, ' ⚠') : null))), { page: 40 })
+        h('td', { class: 'n tot' }, fmt(x.pts), x.sub ? h('span', { class: 's2sub', title: x.sub }, ' R') : null, x.unsure.length ? h('span', { class: 's2warn', title: x.unsure.join(' · ') }, ' ⚠') : null))), { page: 40 })
       : h('p', { class: 'mute' }, 'No results yet. They appear here as soon as the first export of Season 2 is loaded.')));
   const sc = S.rules && S.rules.sections.find((s) => s.id === 'scoring');
   $view.append(card('How it is counted', null, h('ul', { class: 's2how' },
@@ -2094,7 +2136,7 @@ function viewS2Standings() {
     h('li', null, 'Milano San Remo TTT (day 1) uses the Classics scale.'),
     h('li', null, 'Stage races: the top 5 of every stage; the final GC (top 10), points (SPR) and mountains (KOM, top 5) on the last stage. Scales by type: Tours (4 days), Mini Grand Tours (Tour de Suisse, Tour of Britain, Deutschland Tour) and Grand Tours (Giro d’Italia, Tour de France), as in ', h('a', { href: '#rules' }, 'Rules'), '.'),
     h('li', null, 'Groups count 100 % (confirmed for day 1). From the Tour de France the divisions apply: ' + ((sc && sc.divisions) || []).map((d) => d[0] + ' ' + d[1] + ' %').join(', ') + '.'),
-    h('li', null, h('b', null, '⚠ Not confirmed: '), Object.values(S2_UNSURE).join('. ') + '. Replacements (75 % / 50 %) are not applied.'))));
+    h('li', null, h('b', null, '⚠ Not confirmed: '), Object.values(S2_UNSURE).join('. ') + '.'), h('li', null, h('b', null, 'R = replacement: '), 'a rider not in the six his manager posted for that race. Scores 75 % for the team’s first 3 occasions, then 50 % (up to 10); always 50 % in a Grand Tour, which counts as 3. Every group counts 100 % and the Yellow Jersey pays on each stage to the rider wearing it.'))));
 }
 // Favourites (PCS / PCM style stars): every rider of the posted startlists of the chosen group, scored with his
 // PCM 26 ratings (data/s2_riders.json) weighted by the stage type (data/stage_types.json). An estimate, not a game number.
@@ -2825,7 +2867,7 @@ function viewS2Team(i) {
   if (me && (lines.length || me.inSheet)) $view.append(h('div', { class: 'kpis' }, kpi('Season 2 rank', '#' + me.rank, 'of ' + sl.length + ' · live'), kpi('League points', fmt(me.total), me.inSheet ? fmt(me.obj) + ' objectives + ' + fmt(me.race) + ' racing' : fmt(me.race) + ' racing'), kpi('Wins', me.wins, 'Season 2'), kpi('Not confirmed', fmt(me.unsure), 'points, marked ⚠')));
   if (lines.length) $view.append(card('Season 2 points', ['Standings', '#s2standings'], table([{ label: 'Date' }, { label: 'Race' }, { label: 'Group', hs: 1 }, { label: 'Rider' }, { label: 'For', hs: 1 }, { label: 'Pts', n: 1 }],
     lines.map((x) => { const ri = IX.s2.findIndex((r) => r.race === x.e.race); return h('tr', null, h('td', { class: 'mute num' }, fshort(x.e.posted.slice(0, 10))), h('td', null, ri >= 0 ? h('a', { href: '#s2race-' + ri }, x.e.race) : x.e.race), h('td', { class: 'mute' }, x.e.group), h('td', { class: 'rider' }, s2RiderLink({ id: x.id, name: x.name })),
-      h('td', { class: 'mute' }, (S2_CLS_NAME[x.cls] || x.cls) + ' #' + x.rank), h('td', { class: 'n tot' }, fmt(x.pts), x.unsure.length ? h('span', { class: 's2warn', title: [...new Set(x.unsure)].join(' · ') }, ' ⚠') : null)); }))));
+      h('td', { class: 'mute' }, (S2_CLS_NAME[x.cls] || x.cls) + ' #' + x.rank), h('td', { class: 'n tot' }, fmt(x.pts), x.sub ? h('span', { class: 's2sub', title: x.sub }, ' R') : null, x.unsure.length ? h('span', { class: 's2warn', title: [...new Set(x.unsure)].join(' · ') }, ' ⚠') : null)); }))));
   $view.append(h('div', { class: 'grid2' }, squad, obj));
   if (Q) $view.append(h('p', { class: 'sub', style: 'margin-top:14px' }, 'Riders and budget from pcmmulti.com/ipl, updated ' + new Date(Q.checked).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' }) + ' CET. The price is the last bid seen before the auction closed.'));
 }
