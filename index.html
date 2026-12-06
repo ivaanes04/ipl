@@ -896,7 +896,7 @@ const S = {};
 // site version and time of the last data/content update: tools/stamp.py bumps both before each publish.
 // The footer says whether you are looking at the live site (iplmulti.pages.dev) or the preview (Claude artifact).
 const PREVIEW = !/pages\.dev$|github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-const SITE = { version: '1.35.1', updated: '2026-12-06T23:21' };
+const SITE = { version: '1.35.3', updated: '2026-12-06T23:34' };
 const UI = { round: null, timer: null, race: {}, q: '', rankDiv: 0, nat: '' };
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -1414,7 +1414,7 @@ function s2LeagueRounds() {
     const rows = teams.map((p) => {
       const mine = pts.filter((x) => x.team === p && parseInt(x.e.day, 10) <= round);
       const race = mine.reduce((a, x) => a + x.pts, 0), bon = base[p] || 0;
-      return { p, race, today: cum.get(p).get(round) || 0, wins: mine.filter((x) => x.cls === 'stage' && x.rank === 1).length, pen: 0, bon, total: race + bon, n: orders.filter((o) => o <= round && cum.get(p).has(o)).length, unsure: mine.filter((x) => x.unsure.length).reduce((a, x) => a + x.pts, 0), inSheet: p in base };
+      return { p, race, today: cum.get(p).get(round) || 0, wins: mine.filter((x) => (x.cls === 'stage' || x.cls === 'gc') && x.rank === 1).length, pen: 0, bon, total: race + bon, n: orders.filter((o) => o <= round && cum.get(p).has(o)).length, unsure: mine.filter((x) => x.unsure.length).reduce((a, x) => a + x.pts, 0), inSheet: p in base };
     });
     rows.sort((x, y) => y.total - x.total || y.race - x.race || x.p.localeCompare(y.p)).forEach((r, i) => { r.rank = i > 0 && rows[i - 1].total === r.total ? rows[i - 1].rank : i + 1; r.move = prev.has(r.p) ? prev.get(r.p) - r.rank : null; });
     prev = new Map(rows.map((r) => [r.p, r.rank]));
@@ -1473,7 +1473,7 @@ function standingsPage(L) {
       rows.map((r) => h('tr', { class: r.rank === 1 ? 'p1' : null }, h('td', { class: 'rk' }, rankChip(r.rank)), h('td', { class: 'n ' + (r.move > 0 ? 'up' : r.move < 0 ? 'down' : 'mute') }, r.move ? (r.move > 0 ? '▲' : '▼') + Math.abs(r.move) : ''),
         h('td', { class: 'rider' }, two ? jsyMini(r.p) : null, L.href(r.p) ? h('a', { href: L.href(r.p), title: two ? r.p : null }, L.name(r.p)) : L.name(r.p), ' ', h('button', { type: 'button', class: 'follow' + (UI[FK].includes(r.p) ? ' on' : ''), style: UI[FK].includes(r.p) ? '--c:' + COLORS[UI[FK].indexOf(r.p)] : null, title: (UI[FK].includes(r.p) ? 'Stop following ' : 'Follow ') + L.name(r.p) + ' on the chart', 'aria-pressed': String(UI[FK].includes(r.p)), onclick: () => toggle(r.p) }, '〜')), h('td', { class: 'n' }, ptsBlock(r.total, rows[0].total), two && r.unsure ? h('span', { class: 's2warn', title: fmt(r.unsure) + ' of these points depend on something not confirmed' }, '\u26a0') : null), h('td', { class: 'n' + (r.today ? ' up' : ' mute') }, r.today ? '+' + Math.round(r.today).toLocaleString('en-GB') : r.today == null ? '' : '0'), h('td', { class: 'n mute' }, r.race == null ? '' : Math.round(r.race).toLocaleString('en-GB')),
         h('td', { class: 'n mute' }, r.wins == null ? '' : r.wins), two ? h('td', { class: 'n mute', title: r.inSheet ? null : 'Not in the official sheet' }, r.inSheet ? Math.round(r.bon) : '–') : h('td', { class: 'n ' + (r.pen < 0 ? 'down' : 'mute') }, r.pen ? Math.round(r.pen) : ''), h('td', { class: 'n mute' }, r.n)))),
-      two ? h('p', { class: 'src' }, 'Total = objectives (the Objectives column of the official sheet, 100 per sponsor objective) + race points. Wins: race and stage wins (a TTT win counts once per team). Replacements (R: a team raced by another manager in place of its registered one) score 75 % for a team’s first 3 occasions, then 50 %; always 50 % in a Grand Tour.') : '');
+      two ? h('p', { class: 'src' }, 'Total = objectives (the Objectives column of the official sheet, 100 per sponsor objective) + race points. Wins: race and stage wins and stage-race overall wins (a TTT win counts once per team). Replacements (R: a team raced by another manager in place of its registered one) score 75 % for a team’s first 3 occasions, then 50 %; always 50 % in a Grand Tour.') : '');
   };
   const reset = () => { stopReplay(); play.textContent = 'Play season'; };
   range.addEventListener('input', () => { reset(); UI[RK] = +range.value; draw(); });
@@ -2007,10 +2007,13 @@ function s2Scale(kind, col, place) {
 // registered managers (sign-ups pcm / web / partner, Season 1 name, ALIAS). Names cut short or unreadable ("T..", "?????")
 // say nothing; a name that only shares its first letters with a registered one is flagged, not reduced (Ivan decides).
 const s2Fold = (x) => String(x || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\.\.+$/, '').replace(/[^\p{L}]+/gu, '');
+// in-game names taken as a registered manager of the team (not a replacement)
+// danipichawy = DaniQR, co-manager in the sign-up ("dany is playing for GI", Pena on #division-1, 6 Dec; Ivan agreed 6 Dec)
+const S2_MGR_SAME = { 'GI Group Holding Simoldes UDO': ['danipichawy'] };
 function s2MgrNames(team) {
   const t = ((S.s2signups && S.s2signups.teams) || []).find((x) => x.team === team);
   if (!t) return [];
-  const out = new Set();
+  const out = new Set((S2_MGR_SAME[team] || []).map(s2Fold));
   for (const k of ['pcm', 'web', 's1', 'partner', 'partner_s1']) for (const n of String(t[k] || '').split(/\s*(?:[\/\\&+,]|\band\b)\s*/)) if (s2Fold(n)) out.add(s2Fold(n));
   for (const [game, league] of Object.entries(ALIAS)) if ([...out].some((n) => league.split(/\s*\+\s*/).map(s2Fold).includes(n))) out.add(s2Fold(game));
   return [...out];
@@ -2090,7 +2093,7 @@ function s2Standings() {
     if (!rows.has(x.team)) rows.set(x.team, { team: x.team, t: null, obj: 0, inSheet: false, days: new Map(), race: 0, wins: 0, unsure: 0 });
     const r = rows.get(x.team);
     r.race += x.pts; r.days.set(String(x.e.day), (r.days.get(String(x.e.day)) || 0) + x.pts);
-    if (x.cls === 'stage' && x.rank === 1) r.wins++;
+    if ((x.cls === 'stage' || x.cls === 'gc') && x.rank === 1) r.wins++; // a stage race's final GC counts as a win too (official sheet, day 2)
     if (x.unsure.length) r.unsure += x.pts;
   }
   const list = [...rows.values()].map((r) => ({ ...r, total: r.obj + r.race }));
