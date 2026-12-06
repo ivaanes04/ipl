@@ -896,7 +896,7 @@ const S = {};
 // site version and time of the last data/content update: tools/stamp.py bumps both before each publish.
 // The footer says whether you are looking at the live site (iplmulti.pages.dev) or the preview (Claude artifact).
 const PREVIEW = !/pages\.dev$|github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-const SITE = { version: '1.35.3', updated: '2026-12-06T23:34' };
+const SITE = { version: '1.36.1', updated: '2026-12-07T00:39' };
 const UI = { round: null, timer: null, race: {}, q: '', rankDiv: 0, nat: '' };
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -1399,6 +1399,10 @@ function leagueRounds() {
   for (const r of res) { if (!cum.has(r.player)) cum.set(r.player, new Map()); cum.get(r.player).set(+r.order, +r.points); }
   return (IX.league = { season: 1, orders, out, cum, tag: 'R', word: 'round', label: roundLabel, name: (p) => p, href: (p) => (IX.team.has(p) ? '#team-' + IX.teamIds.get(p) : null) });
 }
+// points the league gives by hand, added to that day's race points (as in the Day column of the official sheet)
+const S2_EXTRA = [
+  { day: 2, team: 'Ukraine Cycling Team', pts: 1, why: '1 pt for racing the day with 0 points (asked on #division-1, Joe: "Yes", 7 Dec 00:36 CET; in the sheet)' },
+];
 // Season 2 in the same shape as leagueRounds(): one "round" per race day with results, points worked out live (s2Points)
 function s2LeagueRounds() {
   if (IX.s2league) return IX.s2league;
@@ -1409,11 +1413,12 @@ function s2LeagueRounds() {
   const teams = [...new Set([...T.map((t) => t.team), ...pts.map((x) => x.team)])];
   const cum = new Map(teams.map((p) => [p, new Map()]));
   for (const x of pts) { const m = cum.get(x.team), d = parseInt(x.e.day, 10); m.set(d, (m.get(d) || 0) + x.pts); }
+  for (const b of S2_EXTRA) { const m = cum.get(b.team); if (m) m.set(b.day, (m.get(b.day) || 0) + b.pts); }
   const out = new Map(); let prev = new Map();
   for (const round of orders) {
     const rows = teams.map((p) => {
       const mine = pts.filter((x) => x.team === p && parseInt(x.e.day, 10) <= round);
-      const race = mine.reduce((a, x) => a + x.pts, 0), bon = base[p] || 0;
+      const race = mine.reduce((a, x) => a + x.pts, 0) + S2_EXTRA.filter((b) => b.team === p && b.day <= round).reduce((a, b) => a + b.pts, 0), bon = base[p] || 0;
       return { p, race, today: cum.get(p).get(round) || 0, wins: mine.filter((x) => (x.cls === 'stage' || x.cls === 'gc') && x.rank === 1).length, pen: 0, bon, total: race + bon, n: orders.filter((o) => o <= round && cum.get(p).has(o)).length, unsure: mine.filter((x) => x.unsure.length).reduce((a, x) => a + x.pts, 0), inSheet: p in base };
     });
     rows.sort((x, y) => y.total - x.total || y.race - x.race || x.p.localeCompare(y.p)).forEach((r, i) => { r.rank = i > 0 && rows[i - 1].total === r.total ? rows[i - 1].rank : i + 1; r.move = prev.has(r.p) ? prev.get(r.p) - r.rank : null; });
@@ -2096,6 +2101,7 @@ function s2Standings() {
     if ((x.cls === 'stage' || x.cls === 'gc') && x.rank === 1) r.wins++; // a stage race's final GC counts as a win too (official sheet, day 2)
     if (x.unsure.length) r.unsure += x.pts;
   }
+  for (const b of S2_EXTRA) { const r = rows.get(b.team); if (r) { r.race += b.pts; r.days.set(String(b.day), (r.days.get(String(b.day)) || 0) + b.pts); } }
   const list = [...rows.values()].map((r) => ({ ...r, total: r.obj + r.race }));
   list.sort((a, b) => b.total - a.total || b.race - a.race || a.team.localeCompare(b.team));
   list.forEach((r, k) => { r.rank = k > 0 && list[k - 1].total === r.total ? list[k - 1].rank : k + 1; });
