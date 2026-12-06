@@ -896,7 +896,7 @@ const S = {};
 // site version and time of the last data/content update: tools/stamp.py bumps both before each publish.
 // The footer says whether you are looking at the live site (iplmulti.pages.dev) or the preview (Claude artifact).
 const PREVIEW = !/pages\.dev$|github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-const SITE = { version: '1.35.0', updated: '2026-12-06T23:13' };
+const SITE = { version: '1.35.1', updated: '2026-12-06T23:21' };
 const UI = { round: null, timer: null, race: {}, q: '', rankDiv: 0, nat: '' };
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -1473,7 +1473,7 @@ function standingsPage(L) {
       rows.map((r) => h('tr', { class: r.rank === 1 ? 'p1' : null }, h('td', { class: 'rk' }, rankChip(r.rank)), h('td', { class: 'n ' + (r.move > 0 ? 'up' : r.move < 0 ? 'down' : 'mute') }, r.move ? (r.move > 0 ? '▲' : '▼') + Math.abs(r.move) : ''),
         h('td', { class: 'rider' }, two ? jsyMini(r.p) : null, L.href(r.p) ? h('a', { href: L.href(r.p), title: two ? r.p : null }, L.name(r.p)) : L.name(r.p), ' ', h('button', { type: 'button', class: 'follow' + (UI[FK].includes(r.p) ? ' on' : ''), style: UI[FK].includes(r.p) ? '--c:' + COLORS[UI[FK].indexOf(r.p)] : null, title: (UI[FK].includes(r.p) ? 'Stop following ' : 'Follow ') + L.name(r.p) + ' on the chart', 'aria-pressed': String(UI[FK].includes(r.p)), onclick: () => toggle(r.p) }, '〜')), h('td', { class: 'n' }, ptsBlock(r.total, rows[0].total), two && r.unsure ? h('span', { class: 's2warn', title: fmt(r.unsure) + ' of these points depend on something not confirmed' }, '\u26a0') : null), h('td', { class: 'n' + (r.today ? ' up' : ' mute') }, r.today ? '+' + Math.round(r.today).toLocaleString('en-GB') : r.today == null ? '' : '0'), h('td', { class: 'n mute' }, r.race == null ? '' : Math.round(r.race).toLocaleString('en-GB')),
         h('td', { class: 'n mute' }, r.wins == null ? '' : r.wins), two ? h('td', { class: 'n mute', title: r.inSheet ? null : 'Not in the official sheet' }, r.inSheet ? Math.round(r.bon) : '–') : h('td', { class: 'n ' + (r.pen < 0 ? 'down' : 'mute') }, r.pen ? Math.round(r.pen) : ''), h('td', { class: 'n mute' }, r.n)))),
-      two ? h('p', { class: 'src' }, 'Total = objectives (the Objectives column of the official sheet, 100 per sponsor objective) + race points. Wins: race and stage wins (a TTT win counts once per team). Replacements (R: a rider not in the six his manager posted for that race) score 75 % for a team’s first 3 occasions, then 50 %; always 50 % in a Grand Tour.') : '');
+      two ? h('p', { class: 'src' }, 'Total = objectives (the Objectives column of the official sheet, 100 per sponsor objective) + race points. Wins: race and stage wins (a TTT win counts once per team). Replacements (R: a team raced by another manager in place of its registered one) score 75 % for a team’s first 3 occasions, then 50 %; always 50 % in a Grand Tour.') : '');
   };
   const reset = () => { stopReplay(); play.textContent = 'Play season'; };
   range.addEventListener('input', () => { reset(); UI[RK] = +range.value; draw(); });
@@ -1982,13 +1982,13 @@ const S2_MINI = new Set(['Tour de Suisse', 'Tour of Britain', 'Deutschland Tour'
 const S2_GT = new Set(["Giro d'Italia", 'Tour de France']);
 // Group factor: every group counts 100 % until the league says otherwise (Ivan, 6 Dec).
 // Yellow Jersey: paid on every stage to the rider wearing it, i.e. the GC leader after the previous stage (Ivan, 6 Dec).
-// Replacements: a rider who raced but is not in the six his manager posted for that race (75 % for the team's first
-// 3 occasions, then 50 % up to 10; always 50 % in a Grand Tour, which counts as 3; #rules, rule read by Ivan 6 Dec).
+// Replacements: a manager who races a team in place of its registered manager (75 % for the team's first 3 occasions,
+// then 50 % up to 10; always 50 % in a Grand Tour, which counts as 3; #rules, explained by Ivan 6 Dec).
 // TTT: each team scores once with its place among the teams, ordered by its first rider home (confirmed by Joe, 30 Nov).
 // Teams whose first rider is below the top 21 of the screenshot: place given by the league (Rabobank 7th: Joe, 30 Nov; the export later confirmed it, and CSC and Liberty Seguros did not start).
 const S2_TTT_EXTRA = { 'Milano San Remo TTT|A': [['Rabobank', 7]] };
 const S2_UNSURE = {
-  nopost: 'No startlist posted by this team for this race: replacements not checked',
+  mgr: 'A team raced by an in-game name that looks like, but is not, one of its registered managers: maybe a replacement',
 };
 function s2Kind(race, stages) {
   if (stages === 1) return S2_MONUMENTS.has(race) ? 'Monuments' : 'Classics';
@@ -2001,31 +2001,40 @@ function s2Scale(kind, col, place) {
   const c = t.cols.indexOf(col), row = t.rows[place - 1];
   return row && c >= 0 && row[c] != null ? +row[c] : 0;
 }
-// every scoring line: {e (result entry), cls, rank, id, name, team, player, pts, unsure: [..]}
-// replacements: per day|race|team, the riders who raced but are not in the posted startlist, and the factor they score at
-// riders the official sheet scores in full although they are not in the posted list (day 1: Rabobank 159 in Joe's sheet,
-// which needs Mollema's Classic of Thailand points at 100 %; Léo raced Rabobank that day)
-const S2_REPL_OK = new Set(['1|Classic of Thailand|Rabobank|Bauke Mollema']);
+// every scoring line: {e (result entry), cls, rank, id, name, team, player, pts, unsure: [..], sub}
+// replacements: per day|race|team, the in-game manager who raced the team (Player column of the export, the name in
+// brackets of a screenshot; empty = the team of whoever posted it). He is a replacement when he is none of the team's
+// registered managers (sign-ups pcm / web / partner, Season 1 name, ALIAS). Names cut short or unreadable ("T..", "?????")
+// say nothing; a name that only shares its first letters with a registered one is flagged, not reduced (Ivan decides).
+const s2Fold = (x) => String(x || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\.\.+$/, '').replace(/[^\p{L}]+/gu, '');
+function s2MgrNames(team) {
+  const t = ((S.s2signups && S.s2signups.teams) || []).find((x) => x.team === team);
+  if (!t) return [];
+  const out = new Set();
+  for (const k of ['pcm', 'web', 's1', 'partner', 'partner_s1']) for (const n of String(t[k] || '').split(/\s*(?:[\/\\&+,]|\band\b)\s*/)) if (s2Fold(n)) out.add(s2Fold(n));
+  for (const [game, league] of Object.entries(ALIAS)) if ([...out].some((n) => league.split(/\s*\+\s*/).map(s2Fold).includes(n))) out.add(s2Fold(game));
+  return [...out];
+}
+function s2MgrCheck(team, player) {
+  const f = s2Fold(player);
+  if (!player || f.length < 3) return 'own';
+  const regs = s2MgrNames(team);
+  if (regs.some((n) => n.length >= 3 && (f.includes(n) || n.includes(f)))) return 'own';
+  if (regs.some((n) => n.slice(0, 4) === f.slice(0, 4))) return 'unsure';
+  return 'repl';
+}
 function s2Repl() {
   if (IX.s2repl) return IX.s2repl;
-  const posts = (S.s2start && S.s2start.posts) || [], info = new Map();
-  const words = (x) => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 2);
+  const info = new Map();
   for (const e of (S.s2res && S.s2res.results) || []) for (const r of e.cls.stage || []) {
     const k = e.day + '|' + e.race + '|' + r[3];
-    let v = info.get(k);
-    if (!v) {
-      const p = posts.find((q) => q.day === String(e.day) && q.team === r[3] && q.races[e.race]);
-      v = { day: +e.day, race: e.race, team: r[3], post: !!p, lst: p ? p.races[e.race] : [], subs: new Map() };
-      info.set(k, v);
-    }
-    if (!v.post || r[1] == null || v.lst.some((x) => x.id === r[1])) continue;
-    const w = words(r[2]); // a name the manager wrote that matched no squad rider (Pogačar, Al Mutaiwei...) still counts as posted
-    if (v.lst.some((x) => x.id == null && words(x.name).some((t) => w.includes(t)))) continue;
-    if (S2_REPL_OK.has(k + '|' + r[2])) continue;
-    v.subs.set(r[1], r[2]);
+    const v = info.get(k) || { day: +e.day, race: e.race, team: r[3], repl: new Set(), unsure: new Set() };
+    info.set(k, v);
+    const c = s2MgrCheck(r[3], r[5]);
+    if (c !== 'own') v[c].add(r[5]);
   }
   const used = new Map();
-  for (const v of [...info.values()].filter((x) => x.subs.size).sort((a, b) => a.day - b.day)) {
+  for (const v of [...info.values()].filter((x) => x.repl.size).sort((a, b) => a.day - b.day)) {
     const n = used.get(v.team) || 0, gt = S2_GT.has(v.race);
     v.occ = n + 1; v.factor = gt ? 0.5 : n < 3 ? 0.75 : n < 10 ? 0.5 : 0;
     used.set(v.team, n + (gt ? 3 : 1));
@@ -2043,8 +2052,8 @@ function s2Points() {
       if (!(pts > 0)) return;
       const v = repl.get(e.day + '|' + e.race + '|' + r[3]), unsure = (extra || []).slice();
       let sub = null;
-      if (v && !v.post && r[1] != null) unsure.push(S2_UNSURE.nopost);
-      if (v && v.subs.has(r[1])) { sub = 'Replacement (not in the posted startlist), occasion ' + v.occ + ' for the team: ' + Math.round(v.factor * 100) + ' %'; pts *= v.factor; }
+      if (v && v.unsure.size) unsure.push('Raced by ' + [...v.unsure].join(', ') + ', not the registered manager of ' + r[3] + ': maybe a replacement (scored in full until confirmed)');
+      if (v && v.repl.size) { sub = 'Raced by a replacement manager (' + [...v.repl].join(', ') + '), occasion ' + v.occ + ' for the team: ' + Math.round(v.factor * 100) + ' %'; pts *= v.factor; }
       out.push({ e, cls, row: r, rank, id: r[1], name: r[2], team: r[3], player: r[r.length - 1], pts, kind, unsure, sub });
     };
     const st = e.cls.stage || [];
@@ -2136,7 +2145,7 @@ function viewS2Standings() {
     h('li', null, 'Milano San Remo TTT (day 1) uses the Classics scale.'),
     h('li', null, 'Stage races: the top 5 of every stage; the final GC (top 10), points (SPR) and mountains (KOM, top 5) on the last stage. Scales by type: Tours (4 days), Mini Grand Tours (Tour de Suisse, Tour of Britain, Deutschland Tour) and Grand Tours (Giro d’Italia, Tour de France), as in ', h('a', { href: '#rules' }, 'Rules'), '.'),
     h('li', null, 'Groups count 100 % (confirmed for day 1). From the Tour de France the divisions apply: ' + ((sc && sc.divisions) || []).map((d) => d[0] + ' ' + d[1] + ' %').join(', ') + '.'),
-    h('li', null, h('b', null, '⚠ Not confirmed: '), Object.values(S2_UNSURE).join('. ') + '.'), h('li', null, h('b', null, 'R = replacement: '), 'a rider not in the six his manager posted for that race. Scores 75 % for the team’s first 3 occasions, then 50 % (up to 10); always 50 % in a Grand Tour, which counts as 3. Every group counts 100 % and the Yellow Jersey pays on each stage to the rider wearing it.'))));
+    h('li', null, h('b', null, '⚠ Not confirmed: '), Object.values(S2_UNSURE).join('. ') + '.'), h('li', null, h('b', null, 'R = replacement: '), 'a team raced by another manager in place of its registered one. Scores 75 % for the team’s first 3 occasions, then 50 % (up to 10); always 50 % in a Grand Tour, which counts as 3. Every group counts 100 % and the Yellow Jersey pays on each stage to the rider wearing it.'))));
 }
 // Favourites (PCS / PCM style stars): every rider of the posted startlists of the chosen group, scored with his
 // PCM 26 ratings (data/s2_riders.json) weighted by the stage type (data/stage_types.json). An estimate, not a game number.
