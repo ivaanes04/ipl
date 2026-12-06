@@ -1,6 +1,6 @@
 {
  "source": "managers’ posts in #division-1/2/3 (group A/B/C) on the PCM UK Discord",
- "checked": "2026-12-06T17:19Z",
+ "checked": "2026-12-06T18:50Z",
  "posts": [
   {
    "day": "1",
@@ -2720,6 +2720,43 @@
      {
       "name": "Martijn Rasenberg",
       "id": 8462
+     }
+    ]
+   }
+  },
+  {
+   "day": "2",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "FEIRENSE - BEECELER",
+   "by": "joaoluis0959",
+   "posted": "2026-12-06T18:48Z",
+   "picture": false,
+   "races": {
+    "Tour of Thailand": [
+     {
+      "name": "Pau Miquel",
+      "id": 14953
+     },
+     {
+      "name": "Biniam Girmay",
+      "id": 7110
+     },
+     {
+      "name": "Alberto Carlo Monti",
+      "id": 9884
+     },
+     {
+      "name": "Finn Fisher-Black",
+      "id": 7300
+     },
+     {
+      "name": "Juan Pedro López",
+      "id": 6971
+     },
+     {
+      "name": "Diogo Barbosa",
+      "id": 7433
      }
     ]
    }
