@@ -1,6 +1,6 @@
 {
  "source": "managers’ posts in #division-1/2/3 (group A/B/C) on the PCM UK Discord",
- "checked": "2026-12-05T21:44Z",
+ "checked": "2026-12-06T17:19Z",
  "posts": [
   {
    "day": "1",
@@ -2535,6 +2535,43 @@
      {
       "name": "Rui Oliveira",
       "id": 6248
+     }
+    ]
+   }
+  },
+  {
+   "day": "2",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "Rabobank",
+   "by": "Bouke (Mollema fanboy)",
+   "posted": "2026-12-06T15:21Z",
+   "picture": false,
+   "races": {
+    "Tour of Thailand": [
+     {
+      "name": "Harry Sweeny",
+      "id": 6838
+     },
+     {
+      "name": "Georg Zimmermann",
+      "id": 5798
+     },
+     {
+      "name": "Hartthijs de Vries",
+      "id": 3905
+     },
+     {
+      "name": "Guillaume Visser",
+      "id": 8206
+     },
+     {
+      "name": "Giacomo Villa",
+      "id": 7535
+     },
+     {
+      "name": "Bruno Kessler",
+      "id": 4954
      }
     ]
    }
