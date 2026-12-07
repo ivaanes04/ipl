@@ -1,6 +1,6 @@
 {
  "source": "managers’ posts in #division-1/2/3 (group A/B/C) on the PCM UK Discord",
- "checked": "2026-12-06T18:50Z",
+ "checked": "2026-12-06T23:55Z",
  "posts": [
   {
    "day": "1",
@@ -3053,6 +3053,1156 @@
      {
       "name": "Mirko Bozzola",
       "id": 15602
+     }
+    ]
+   }
+  },
+  {
+   "day": "3",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "Modern Adventure",
+   "by": "SeanColl",
+   "posted": "2026-12-06T21:46Z",
+   "picture": false,
+   "races": {
+    "Daytona Classic": [
+     {
+      "name": "Riley Pickrell",
+      "id": 7560
+     },
+     {
+      "name": "Luke Lamperti",
+      "id": 12774
+     },
+     {
+      "name": "Dion Smith",
+      "id": 5711
+     },
+     {
+      "name": "Milan Fretin",
+      "id": 7602
+     },
+     {
+      "name": "Erlend Blikra",
+      "id": 6136
+     },
+     {
+      "name": "Baptiste Gilley",
+      "id": 15748
+     }
+    ],
+    "Maryland Cycling Classic": [
+     {
+      "name": "Riley Pickrell",
+      "id": 7560
+     },
+     {
+      "name": "Luke Lamperti",
+      "id": 12774
+     },
+     {
+      "name": "Dion Smith",
+      "id": 5711
+     },
+     {
+      "name": "Milan Fretin",
+      "id": 7602
+     },
+     {
+      "name": "Erlend Blikra",
+      "id": 6136
+     },
+     {
+      "name": "Baptiste Gilley",
+      "id": 15748
+     }
+    ],
+    "Trinidad and Tobago Invitational": [
+     {
+      "name": "Riley Sheehan",
+      "id": 12991
+     },
+     {
+      "name": "Luke Lamperti",
+      "id": 12774
+     },
+     {
+      "name": "Clement Venturini",
+      "id": 3406
+     },
+     {
+      "name": "Milan Fretin",
+      "id": 7602
+     },
+     {
+      "name": "Jambaljamts Sainbayer",
+      "id": 11707
+     },
+     {
+      "name": "Zac Marriage",
+      "id": 4452
+     }
+    ],
+    "Milano San Remo": [
+     {
+      "name": "Guilio Ciccone",
+      "id": 5675
+     },
+     {
+      "name": "Magnus Sheffield",
+      "id": 15048
+     },
+     {
+      "name": "Bruno Armirail",
+      "id": 3957
+     },
+     {
+      "name": "Maximilian Schachmann",
+      "id": 3257
+     },
+     {
+      "name": "Rudy Molard",
+      "id": 2542
+     },
+     {
+      "name": "Jorge Arcas",
+      "id": 5630
+     }
+    ]
+   }
+  },
+  {
+   "day": "3",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "Deceuninck - Quick-Step",
+   "by": "Hillingz",
+   "posted": "2026-12-06T21:54Z",
+   "picture": false,
+   "races": {
+    "Daytona Classic": [
+     {
+      "name": "Olav Kooij",
+      "id": 7303
+     },
+     {
+      "name": "Yves Lampaert",
+      "id": 3125
+     },
+     {
+      "name": "Tommaso Dati",
+      "id": 9221
+     },
+     {
+      "name": "Josef Cerny",
+      "id": 3088
+     },
+     {
+      "name": "Ayco Bastiaens",
+      "id": 14590
+     },
+     {
+      "name": "Hamish McKenzie",
+      "id": 15607
+     }
+    ],
+    "Maryland Cycling Classic": [
+     {
+      "name": "Olav Kooij",
+      "id": 7303
+     },
+     {
+      "name": "Florian Vermeersch",
+      "id": 7037
+     },
+     {
+      "name": "Yves Lampaert",
+      "id": 3125
+     },
+     {
+      "name": "Josef Cerny",
+      "id": 3088
+     },
+     {
+      "name": "Ayco Bastiaens",
+      "id": 14590
+     },
+     {
+      "name": "Hamish McKenzie",
+      "id": 15607
+     }
+    ],
+    "Trinidad and Tobago Invitational": [
+     {
+      "name": "Jasper Stuyven",
+      "id": 3388
+     },
+     {
+      "name": "Dorian Godon",
+      "id": 5958
+     },
+     {
+      "name": "Tom Lambert-Wetzel",
+      "id": 10041
+     },
+     {
+      "name": "Ayco Bastiaens",
+      "id": 14590
+     },
+     {
+      "name": "Josef Cerny",
+      "id": 3088
+     },
+     {
+      "name": "Hamish McKenzie",
+      "id": 15607
+     }
+    ],
+    "Milano San Remo": [
+     {
+      "name": "Quinn Simmons",
+      "id": 7076
+     },
+     {
+      "name": "Maxim Van Gils",
+      "id": 6750
+     },
+     {
+      "name": "Georg Steinhauser",
+      "id": 7226
+     },
+     {
+      "name": "Louis Vervaeke",
+      "id": 3714
+     },
+     {
+      "name": "Gianni Moscon",
+      "id": 5001
+     },
+     {
+      "name": "Maxence Place",
+      "id": 15437
+     }
+    ]
+   }
+  },
+  {
+   "day": "3",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "Ukraine Cycling Team",
+   "by": "Riverside_ukr",
+   "posted": "2026-12-06T21:54Z",
+   "picture": true,
+   "races": {
+    "Daytona Classic": [
+     {
+      "name": "Michael Matthews",
+      "id": 2319
+     },
+     {
+      "name": "Marceli Bogusławski",
+      "id": 7329
+     },
+     {
+      "name": "Serhii Sydor",
+      "id": 14383
+     },
+     {
+      "name": "Michał Pomorski",
+      "id": 4202
+     },
+     {
+      "name": "Julian Borresch",
+      "id": 14508
+     },
+     {
+      "name": "Patrick Konrad",
+      "id": 3001
+     }
+    ],
+    "Maryland Cycling Classic": [
+     {
+      "name": "Michael Matthews",
+      "id": 2319
+     },
+     {
+      "name": "Marceli Bogusławski",
+      "id": 7329
+     },
+     {
+      "name": "Serhii Sydor",
+      "id": 14383
+     },
+     {
+      "name": "Michał Pomorski",
+      "id": 4202
+     },
+     {
+      "name": "Julian Borresch",
+      "id": 14508
+     },
+     {
+      "name": "Patrick Konrad",
+      "id": 3001
+     }
+    ],
+    "Trinidad and Tobago Invitational": [
+     {
+      "name": "Michael Matthews",
+      "id": 2319
+     },
+     {
+      "name": "Marceli Bogusławski",
+      "id": 7329
+     },
+     {
+      "name": "Serhii Sydor",
+      "id": 14383
+     },
+     {
+      "name": "Michał Pomorski",
+      "id": 4202
+     },
+     {
+      "name": "Julian Borresch",
+      "id": 14508
+     },
+     {
+      "name": "Patrick Konrad",
+      "id": 3001
+     }
+    ],
+    "Milano San Remo": [
+     {
+      "name": "Mathieu van der Poel",
+      "id": 6764
+     },
+     {
+      "name": "Toms Skujiņš",
+      "id": 2346
+     },
+     {
+      "name": "Michael Matthews",
+      "id": 2319
+     },
+     {
+      "name": "Michał Pomorski",
+      "id": 4202
+     },
+     {
+      "name": "Julian Borresch",
+      "id": 14508
+     },
+     {
+      "name": "Patrick Konrad",
+      "id": 3001
+     }
+    ]
+   }
+  },
+  {
+   "day": "3",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "Royal Bank of Scotland",
+   "by": "ChuppaSheeps",
+   "posted": "2026-12-06T22:54Z",
+   "picture": false,
+   "races": {
+    "Daytona Classic": [
+     {
+      "name": "Fred Wright",
+      "id": 7088
+     },
+     {
+      "name": "Sam Watson",
+      "id": 14264
+     },
+     {
+      "name": "Ethan Vernon",
+      "id": 14256
+     },
+     {
+      "name": "Ben Turner",
+      "id": 14573
+     },
+     {
+      "name": "Connor Swift",
+      "id": 6972
+     },
+     {
+      "name": "Robert Donaldson",
+      "id": 15011
+     }
+    ],
+    "Maryland Cycling Classic": [
+     {
+      "name": "Fred Wright",
+      "id": 7088
+     },
+     {
+      "name": "Sam Watson",
+      "id": 14264
+     },
+     {
+      "name": "Ethan Vernon",
+      "id": 14256
+     },
+     {
+      "name": "Ben Turner",
+      "id": 14573
+     },
+     {
+      "name": "Sean Flynn",
+      "id": 7523
+     },
+     {
+      "name": "Zeb Kyffin",
+      "id": 15121
+     }
+    ],
+    "Trinidad and Tobago Invitational": [
+     {
+      "name": "Fred Wright",
+      "id": 7088
+     },
+     {
+      "name": "Sam Watson",
+      "id": 14264
+     },
+     {
+      "name": "Ethan Vernon",
+      "id": 14256
+     },
+     {
+      "name": "Darren Rafferty",
+      "id": 15390
+     },
+     {
+      "name": "Bjoern Koerdt",
+      "id": 9934
+     },
+     {
+      "name": "Connor Swift",
+      "id": 6972
+     }
+    ],
+    "Milano San Remo": [
+     {
+      "name": "Ben Healy",
+      "id": 13438
+     },
+     {
+      "name": "Ben Tulett",
+      "id": 7065
+     },
+     {
+      "name": "Mark Donovan",
+      "id": 6494
+     },
+     {
+      "name": "Adam Yates",
+      "id": 3367
+     },
+     {
+      "name": "Darren Rafferty",
+      "id": 15390
+     },
+     {
+      "name": "Liam O'Brien",
+      "id": 9712
+     }
+    ]
+   }
+  },
+  {
+   "day": "3",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "Milka",
+   "by": "Ligue 1 > Eredivisie",
+   "posted": "2026-12-06T22:02Z",
+   "picture": false,
+   "races": {
+    "Daytona Classic": [
+     {
+      "name": "Hobbs N.",
+      "id": 15604
+     },
+     {
+      "name": "Rottmann J.M.",
+      "id": 8439
+     },
+     {
+      "name": "Agnoletto B.",
+      "id": 8658
+     },
+     {
+      "name": "Conforti L.",
+      "id": 8410
+     },
+     {
+      "name": "Hue A.",
+      "id": 9350
+     },
+     {
+      "name": "Lienhard F.",
+      "id": 6200
+     }
+    ],
+    "Maryland Cycling Classic": [
+     {
+      "name": "Hobbs N.",
+      "id": 15604
+     },
+     {
+      "name": "Rottmann J.M.",
+      "id": 8439
+     },
+     {
+      "name": "Agnoletto B.",
+      "id": 8658
+     },
+     {
+      "name": "Conforti L.",
+      "id": 8410
+     },
+     {
+      "name": "Hue A.",
+      "id": 9350
+     },
+     {
+      "name": "Lienhard F.",
+      "id": 6200
+     }
+    ],
+    "Trinidad and Tobago Invitational": [
+     {
+      "name": "Conforti L.",
+      "id": 8410
+     },
+     {
+      "name": "Tesfazion N.",
+      "id": 7372
+     },
+     {
+      "name": "Manzin L.",
+      "id": 3694
+     },
+     {
+      "name": "Marchand G.",
+      "id": 6566
+     },
+     {
+      "name": "Aebersold N.",
+      "id": 9891
+     },
+     {
+      "name": "Brun N.",
+      "id": 15341
+     }
+    ],
+    "Milano San Remo": [
+     {
+      "name": "Tesfazion N.",
+      "id": 7372
+     },
+     {
+      "name": "Manzin L.",
+      "id": 3694
+     },
+     {
+      "name": "Marchand G.",
+      "id": 6566
+     },
+     {
+      "name": "Finn L.",
+      "id": 9548
+     },
+     {
+      "name": "Adamietz J.",
+      "id": 11442
+     },
+     {
+      "name": "Leidert L.",
+      "id": 15810
+     }
+    ]
+   }
+  },
+  {
+   "day": "3",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "Talkwalker",
+   "by": "benjong",
+   "posted": "2026-12-06T22:14Z",
+   "picture": false,
+   "races": {
+    "Daytona Classic": [
+     {
+      "name": "Matteo Malucelli",
+      "id": 4038
+     },
+     {
+      "name": "Mathieu Kockelmann",
+      "id": 15418
+     },
+     {
+      "name": "Mads Landbo",
+      "id": 8501
+     },
+     {
+      "name": "Matîs Louvel",
+      "id": 7100
+     },
+     {
+      "name": "Matthias Schwarzbacher",
+      "id": 9390
+     },
+     {
+      "name": "Mats Vanden Eynde",
+      "id": 15901
+     }
+    ],
+    "Maryland Cycling Classic": [
+     {
+      "name": "Matteo Malucelli",
+      "id": 4038
+     },
+     {
+      "name": "Mathieu Kockelmann",
+      "id": 15418
+     },
+     {
+      "name": "Mads Landbo",
+      "id": 8501
+     },
+     {
+      "name": "Matîs Louvel",
+      "id": 7100
+     },
+     {
+      "name": "Matthias Schwarzbacher",
+      "id": 9390
+     },
+     {
+      "name": "Mats Vanden Eynde",
+      "id": 15901
+     }
+    ],
+    "Trinidad and Tobago Invitational": [
+     {
+      "name": "Matthew Brennan",
+      "id": 15556
+     },
+     {
+      "name": "Mathieu Kockelmann",
+      "id": 15418
+     },
+     {
+      "name": "Matîs Louvel",
+      "id": 7100
+     },
+     {
+      "name": "Matteo Malucelli",
+      "id": 4038
+     },
+     {
+      "name": "Matthias Schwarzbacher",
+      "id": 9390
+     },
+     {
+      "name": "Mats Vanden Eynde",
+      "id": 15901
+     }
+    ],
+    "Milano San Remo": [
+     {
+      "name": "Matthew Brennan",
+      "id": 15556
+     },
+     {
+      "name": "Mattia Cattaneo",
+      "id": 3048
+     },
+     {
+      "name": "Matteo Jorgenson",
+      "id": 7032
+     },
+     {
+      "name": "Mathys Rondel",
+      "id": 4969
+     },
+     {
+      "name": "Matteo Trentin",
+      "id": 2683
+     },
+     {
+      "name": "Matteo Vercher",
+      "id": 15345
+     }
+    ]
+   }
+  },
+  {
+   "day": "3",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "MTN Qhubeka",
+   "by": "Joewhiteley0711",
+   "posted": "2026-12-06T22:56Z",
+   "picture": false,
+   "races": {
+    "Daytona Classic": [
+     {
+      "name": "David Gonzalez",
+      "id": 6791
+     },
+     {
+      "name": "Rayan Boulahoite",
+      "id": 8702
+     },
+     {
+      "name": "Kelland O'Brien",
+      "id": 14302
+     },
+     {
+      "name": "Alexander Konychev",
+      "id": 7069
+     },
+     {
+      "name": "Albert Torres",
+      "id": 5844
+     },
+     {
+      "name": "Reinardt Janse Van Rensburg",
+      "id": 2658
+     }
+    ],
+    "Maryland Cycling Classic": [
+     {
+      "name": "Filippo Fiorelli",
+      "id": 7062
+     },
+     {
+      "name": "Ben Oliver",
+      "id": 4439
+     },
+     {
+      "name": "David Gonzalez",
+      "id": 6791
+     },
+     {
+      "name": "Rayan Boulahoite",
+      "id": 8702
+     },
+     {
+      "name": "Alexander Konychev",
+      "id": 7069
+     },
+     {
+      "name": "Reinardt Janse Van Rensburg",
+      "id": 2658
+     }
+    ],
+    "Trinidad and Tobago Invitational": [
+     {
+      "name": "Merhawi Kudus",
+      "id": 3466
+     },
+     {
+      "name": "Ben Swift",
+      "id": 797
+     },
+     {
+      "name": "Filippo Fiorelli",
+      "id": 7062
+     },
+     {
+      "name": "David Gonzalez",
+      "id": 6791
+     },
+     {
+      "name": "Rayan Boulahoite",
+      "id": 8702
+     },
+     {
+      "name": "Joe Pidcock",
+      "id": 7546
+     }
+    ],
+    "Milano San Remo": [
+     {
+      "name": "Tom Pidcock",
+      "id": 6501
+     },
+     {
+      "name": "Ramses Debruyne",
+      "id": 15206
+     },
+     {
+      "name": "Sean Quinn",
+      "id": 6809
+     },
+     {
+      "name": "Nahom Zerai",
+      "id": 15000
+     },
+     {
+      "name": "Ben Swift",
+      "id": 797
+     },
+     {
+      "name": "Marcel Camprubi",
+      "id": 4310
+     }
+    ]
+   }
+  },
+  {
+   "day": "3",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "Unibet Rose Rockets",
+   "by": "firejohn",
+   "posted": "2026-12-06T23:26Z",
+   "picture": false,
+   "races": {
+    "Daytona Classic": [
+     {
+      "name": "Silvan Dillier",
+      "id": 3392
+     },
+     {
+      "name": "Arthur Blaise",
+      "id": 15684
+     },
+     {
+      "name": "Tomas Kopecky",
+      "id": 11230
+     },
+     {
+      "name": "Owen Geleijn",
+      "id": 7301
+     },
+     {
+      "name": "Arvid de Kleijn",
+      "id": 3866
+     },
+     {
+      "name": "Martijn Rasenberg",
+      "id": 8462
+     }
+    ],
+    "Maryland Cycling Classic": [
+     {
+      "name": "Silvan Dillier",
+      "id": 3392
+     },
+     {
+      "name": "Arthur Blaise",
+      "id": 15684
+     },
+     {
+      "name": "Owen Geleijn",
+      "id": 7301
+     },
+     {
+      "name": "Henri Uhlig",
+      "id": 7206
+     },
+     {
+      "name": "Arvid de Kleijn",
+      "id": 3866
+     },
+     {
+      "name": "Martijn Rasenberg",
+      "id": 8462
+     }
+    ],
+    "Trinidad and Tobago Invitational": [
+     {
+      "name": "Wessel Mouris",
+      "id": 8135
+     },
+     {
+      "name": "Henri Uhlig",
+      "id": 7206
+     },
+     {
+      "name": "Moritz Kretschy",
+      "id": 7577
+     },
+     {
+      "name": "Max van der Meulen",
+      "id": 4945
+     },
+     {
+      "name": "Lukas Kubis",
+      "id": 12431
+     },
+     {
+      "name": "Victor Lafay",
+      "id": 5507
+     }
+    ],
+    "Milano San Remo": [
+     {
+      "name": "Julian Alaphilippe",
+      "id": 3365
+     },
+     {
+      "name": "Owen Geleijn",
+      "id": 7301
+     },
+     {
+      "name": "Tijmen Graat",
+      "id": 4261
+     },
+     {
+      "name": "Jardi van der Lee",
+      "id": 9457
+     },
+     {
+      "name": "Axel Mariault",
+      "id": 4276
+     },
+     {
+      "name": "Cian Uijtdebroeks",
+      "id": 13471
+     }
+    ]
+   }
+  },
+  {
+   "day": "3",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "7-Eleven",
+   "by": "chrisjanssen.",
+   "posted": "2026-12-06T21:53Z",
+   "picture": false,
+   "races": {
+    "Daytona Classic": [
+     {
+      "name": "Kanter M",
+      "id": 5744
+     },
+     {
+      "name": "Fedorov Y",
+      "id": 7465
+     },
+     {
+      "name": "Simmons C",
+      "id": 15266
+     },
+     {
+      "name": "Voltr M",
+      "id": 12876
+     },
+     {
+      "name": "Anastasia T",
+      "id": 15941
+     },
+     {
+      "name": "Kessler C",
+      "id": 15380
+     }
+    ],
+    "Maryland Cycling Classic": [
+     {
+      "name": "Ballerini D",
+      "id": 3931
+     },
+     {
+      "name": "Kanter M",
+      "id": 5744
+     },
+     {
+      "name": "Fedorov Y",
+      "id": 7465
+     },
+     {
+      "name": "Simmons C",
+      "id": 15266
+     },
+     {
+      "name": "Voltr M",
+      "id": 12876
+     },
+     {
+      "name": "Kessler C",
+      "id": 15380
+     }
+    ],
+    "Trinidad and Tobago Invitational": [
+     {
+      "name": "Kanter M",
+      "id": 5744
+     },
+     {
+      "name": "Schoofs J",
+      "id": 9237
+     },
+     {
+      "name": "Simmons C",
+      "id": 15266
+     },
+     {
+      "name": "Mackellar A",
+      "id": 7555
+     },
+     {
+      "name": "Anastasia T",
+      "id": 15941
+     },
+     {
+      "name": "Stites T",
+      "id": 10157
+     }
+    ],
+    "Milano San Remo": [
+     {
+      "name": "v Aert W",
+      "id": 5978
+     },
+     {
+      "name": "Lutsenko A",
+      "id": 3044
+     },
+     {
+      "name": "Mcnulty B",
+      "id": 6252
+     },
+     {
+      "name": "Vinokurov N",
+      "id": 14309
+     },
+     {
+      "name": "Kajamini F S",
+      "id": 4157
+     },
+     {
+      "name": "Schoofs J",
+      "id": 9237
+     }
+    ]
+   }
+  },
+  {
+   "day": "3",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "UnoX",
+   "by": "ivanes04",
+   "posted": "2026-12-06T23:52Z",
+   "picture": false,
+   "races": {
+    "Daytona Classic": [
+     {
+      "name": "Kasper Asgreen",
+      "id": 5750
+     },
+     {
+      "name": "Niklas Larsen",
+      "id": 5752
+     },
+     {
+      "name": "Miguel Heidemann",
+      "id": 7197
+     },
+     {
+      "name": "Kasper Haugland",
+      "id": 9397
+     },
+     {
+      "name": "Michael Hettegger",
+      "id": 17434
+     },
+     {
+      "name": "Martin Urianstad",
+      "id": 6924
+     }
+    ],
+    "Maryland Cycling Classic": [
+     {
+      "name": "Magnus Cort Nielsen",
+      "id": 3011
+     },
+     {
+      "name": "Edoardo Zambanini",
+      "id": 14276
+     },
+     {
+      "name": "Jelle Vermoote",
+      "id": 4961
+     },
+     {
+      "name": "Martin Urianstad",
+      "id": 6924
+     },
+     {
+      "name": "Max Bock",
+      "id": 8239
+     },
+     {
+      "name": "Georg Rydningen Martinsen",
+      "id": 5250
+     }
+    ],
+    "Trinidad and Tobago Invitational": [
+     {
+      "name": "Magnus Cort Nielsen",
+      "id": 3011
+     },
+     {
+      "name": "Edoardo Zambanini",
+      "id": 14276
+     },
+     {
+      "name": "Ådne Holter",
+      "id": 7219
+     },
+     {
+      "name": "Cedrik Christophersen",
+      "id": 8550
+     },
+     {
+      "name": "Michael Hettegger",
+      "id": 17434
+     },
+     {
+      "name": "Martin Urianstad",
+      "id": 6924
+     }
+    ],
+    "Milano San Remo": [
+     {
+      "name": "Tobias Halland Johannessen",
+      "id": 13452
+     },
+     {
+      "name": "Magnus Cort Nielsen",
+      "id": 3011
+     },
+     {
+      "name": "Mikkel Honoré",
+      "id": 6594
+     },
+     {
+      "name": "Odd Christian Eiking",
+      "id": 3586
+     },
+     {
+      "name": "Ådne Holter",
+      "id": 7219
+     },
+     {
+      "name": "Simon Dalby",
+      "id": 15284
      }
     ]
    }
