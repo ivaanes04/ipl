@@ -1,6 +1,6 @@
 {
  "source": "managers’ posts in #division-1/2/3 (group A/B/C) on the PCM UK Discord",
- "checked": "2026-12-06T23:55Z",
+ "checked": "2026-12-08T16:51Z",
  "posts": [
   {
    "day": "1",
@@ -4203,6 +4203,302 @@
      {
       "name": "Simon Dalby",
       "id": 15284
+     }
+    ]
+   }
+  },
+  {
+   "day": "4+5",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "Talkwalker",
+   "by": "benjong",
+   "posted": "2026-12-07T22:29Z",
+   "picture": false,
+   "races": {
+    "Tour de Suisse": [
+     {
+      "name": "Matvey Boldyrev",
+      "id": 12378
+     },
+     {
+      "name": "Mathias Bregnhøj",
+      "id": 6852
+     },
+     {
+      "name": "Mathys Rondel",
+      "id": 4969
+     },
+     {
+      "name": "Matteo Scalco",
+      "id": 8411
+     },
+     {
+      "name": "Mats Wenzel",
+      "id": 7431
+     },
+     {
+      "name": "Matthew Wilson",
+      "id": 15842
+     }
+    ]
+   }
+  },
+  {
+   "day": "4+5",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "Ukraine Cycling Team",
+   "by": "Riverside_ukr",
+   "posted": "2026-12-08T12:59Z",
+   "picture": true,
+   "races": {
+    "Tour de Suisse": [
+     {
+      "name": "Michael Storer",
+      "id": 6393
+     },
+     {
+      "name": "Rein Taaramäe",
+      "id": 178
+     },
+     {
+      "name": "Maksym Bilyi",
+      "id": 7594
+     },
+     {
+      "name": "Luca Vergallito",
+      "id": 8634
+     },
+     {
+      "name": "Sinuhé Fernández",
+      "id": 4841
+     },
+     {
+      "name": "Mark Lightfoot",
+      "id": 9430
+     }
+    ]
+   }
+  },
+  {
+   "day": "4+5",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "Deceuninck - Quick-Step",
+   "by": "Hillingz",
+   "posted": "2026-12-07T22:15Z",
+   "picture": false,
+   "races": {
+    "Tour de Suisse": [
+     {
+      "name": "Filippo Ganna",
+      "id": 5943
+     },
+     {
+      "name": "Louis Vervaeke",
+      "id": 3714
+     },
+     {
+      "name": "Tomasso Dati",
+      "id": 9221
+     },
+     {
+      "name": "Dylan Vandenstorme",
+      "id": 8059
+     },
+     {
+      "name": "Christopher Juul-Jensen",
+      "id": 2123
+     },
+     {
+      "name": "Maxence Place",
+      "id": 15437
+     }
+    ]
+   }
+  },
+  {
+   "day": "4+5",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "7-Eleven",
+   "by": "chrisjanssen.",
+   "posted": "2026-12-07T22:44Z",
+   "picture": false,
+   "races": {
+    "Tour de Suisse": [
+     {
+      "name": "McNulty B",
+      "id": 6252
+     },
+     {
+      "name": "Powless N",
+      "id": 5793
+     },
+     {
+      "name": "Vinokurov N",
+      "id": 14309
+     },
+     {
+      "name": "Stake Laengen V",
+      "id": 2800
+     },
+     {
+      "name": "Kajamini F S",
+      "id": 4157
+     },
+     {
+      "name": "Přidal T",
+      "id": 8499
+     }
+    ]
+   }
+  },
+  {
+   "day": "4+5",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "UnoX",
+   "by": "ivanes04",
+   "posted": "2026-12-08T10:35Z",
+   "picture": false,
+   "races": {
+    "Tour de Suisse": [
+     {
+      "name": "Thymen Arensman",
+      "id": 6569
+     },
+     {
+      "name": "Edoardo Zambanini",
+      "id": 14276
+     },
+     {
+      "name": "Filippo Zana",
+      "id": 6713
+     },
+     {
+      "name": "Anders Halland Johannessen",
+      "id": 13451
+     },
+     {
+      "name": "Simon Dalby",
+      "id": 15284
+     },
+     {
+      "name": "Georg Rydningen Martinsen",
+      "id": 5250
+     }
+    ]
+   }
+  },
+  {
+   "day": "4+5",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "Renova",
+   "by": "penaguevara2727",
+   "posted": "2026-12-07T22:18Z",
+   "picture": false,
+   "races": {
+    "Tour de Suisse": [
+     {
+      "name": "Joao ALMEIDA",
+      "id": 6088
+     },
+     {
+      "name": "Lenny MARTINEZ",
+      "id": 15354
+     },
+     {
+      "name": "Ruiz IBON",
+      "id": 7464
+     },
+     {
+      "name": "Lorenzo MASCIARELLI",
+      "id": 15410
+     },
+     {
+      "name": "Diogo GONCALVES",
+      "id": 9277
+     },
+     {
+      "name": "Ivan GARCIA CORTINA",
+      "id": 5106
+     }
+    ]
+   }
+  },
+  {
+   "day": "4+5",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "Milka",
+   "by": "Ligue 1 > Eredivisie",
+   "posted": "2026-12-07T22:19Z",
+   "picture": false,
+   "races": {
+    "Tour de Suisse": [
+     {
+      "name": "Finn L.",
+      "id": 9548
+     },
+     {
+      "name": "Marchand G.",
+      "id": 6566
+     },
+     {
+      "name": "Nespoli L.",
+      "id": 8433
+     },
+     {
+      "name": "Pogacar T. (To be confirmed)",
+      "id": null
+     },
+     {
+      "name": "Faure-Prost A.",
+      "id": 15749
+     },
+     {
+      "name": "Budzinski T.",
+      "id": 7332
+     }
+    ]
+   }
+  },
+  {
+   "day": "4+5",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "Modern Adventure",
+   "by": "SeanColl",
+   "posted": "2026-12-08T14:48Z",
+   "picture": false,
+   "races": {
+    "Tour de Suisse": [
+     {
+      "name": "Gregor Muhlberger",
+      "id": 3197
+     },
+     {
+      "name": "Rudy Molard",
+      "id": 2542
+     },
+     {
+      "name": "Milan Fretin",
+      "id": 7602
+     },
+     {
+      "name": "Joshua Kench",
+      "id": 15137
+     },
+     {
+      "name": "Zac Marriage",
+      "id": 4452
+     },
+     {
+      "name": "Josh Burnett",
+      "id": 4434
      }
     ]
    }
