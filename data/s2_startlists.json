@@ -1,6 +1,6 @@
 {
  "source": "managers’ posts in #division-1/2/3 (group A/B/C) on the PCM UK Discord",
- "checked": "2026-12-08T16:51Z",
+ "checked": "2026-12-08T17:56Z",
  "posts": [
   {
    "day": "1",
@@ -4499,6 +4499,80 @@
      {
       "name": "Josh Burnett",
       "id": 4434
+     }
+    ]
+   }
+  },
+  {
+   "day": "4+5",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "Discovery Channel",
+   "by": "Agap",
+   "posted": "2026-12-08T16:57Z",
+   "picture": true,
+   "races": {
+    "Tour de Suisse": [
+     {
+      "name": "Carapaz",
+      "id": 5957
+     },
+     {
+      "name": "Großschartner",
+      "id": 3140
+     },
+     {
+      "name": "Vermaerke",
+      "id": 6811
+     },
+     {
+      "name": "Affini",
+      "id": 6295
+     },
+     {
+      "name": "De Schuyteneer",
+      "id": 15511
+     },
+     {
+      "name": "Cepeda",
+      "id": 7095
+     }
+    ]
+   }
+  },
+  {
+   "day": "3",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "MEO (Benfica)",
+   "by": "Shawn Michaels Timms [GTAO]",
+   "posted": "2026-12-08T17:52Z",
+   "picture": false,
+   "races": {
+    "Daytona Classic": [
+     {
+      "name": "Orluis Aular",
+      "id": 7113
+     },
+     {
+      "name": "Sander de Pestel",
+      "id": 6309
+     },
+     {
+      "name": "Ed Planckaert",
+      "id": 5992
+     },
+     {
+      "name": "Louis Hardouin",
+      "id": 9730
+     },
+     {
+      "name": "Nicolas Milesi",
+      "id": 15526
+     },
+     {
+      "name": "Francisco Campos",
+      "id": 6862
      }
     ]
    }
