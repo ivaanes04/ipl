@@ -1,6 +1,6 @@
 {
  "source": "managers’ posts in #division-1/2/3 (group A/B/C) on the PCM UK Discord",
- "checked": "2026-12-08T17:56Z",
+ "checked": "2026-12-09T08:58Z",
  "posts": [
   {
    "day": "1",
@@ -4536,6 +4536,43 @@
      {
       "name": "Cepeda",
       "id": 7095
+     }
+    ]
+   }
+  },
+  {
+   "day": "4+5",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "Royal Bank of Scotland",
+   "by": "ChuppaSheeps",
+   "posted": "2026-12-08T23:40Z",
+   "picture": false,
+   "races": {
+    "Tour de Suisse": [
+     {
+      "name": "Adam Yates",
+      "id": 3367
+     },
+     {
+      "name": "Robert Donaldson",
+      "id": 15011
+     },
+     {
+      "name": "Max Poole",
+      "id": 14321
+     },
+     {
+      "name": "Sean Flynn",
+      "id": 7523
+     },
+     {
+      "name": "Liam O'Brien",
+      "id": 9712
+     },
+     {
+      "name": "Zeb Kyffin",
+      "id": 15121
      }
     ]
    }
