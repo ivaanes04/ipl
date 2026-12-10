@@ -1,6 +1,6 @@
 {
  "source": "managers’ posts in #division-1/2/3 (group A/B/C) on the PCM UK Discord",
- "checked": "2026-12-09T08:58Z",
+ "checked": "2026-12-10T11:47Z",
  "posts": [
   {
    "day": "1",
@@ -4573,6 +4573,80 @@
      {
       "name": "Zeb Kyffin",
       "id": 15121
+     }
+    ]
+   }
+  },
+  {
+   "day": "4+5",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "Portugal in 150 Seconds",
+   "by": "Bessa4delas",
+   "posted": "2026-12-09T23:38Z",
+   "picture": false,
+   "races": {
+    "Tour de Suisse": [
+     {
+      "name": "Prodhomme Nicolas",
+      "id": 7392
+     },
+     {
+      "name": "Teunissen Mike",
+      "id": 3699
+     },
+     {
+      "name": "Kwiatkowski Michal",
+      "id": 1981
+     },
+     {
+      "name": "Verona Carlos",
+      "id": 2853
+     },
+     {
+      "name": "Costa Gonçalo",
+      "id": 17503
+     },
+     {
+      "name": "Yemane Dawit",
+      "id": 13164
+     }
+    ]
+   }
+  },
+  {
+   "day": "4+5",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "MTN Qhubeka",
+   "by": "Joewhiteley0711",
+   "posted": "2026-12-10T11:23Z",
+   "picture": false,
+   "races": {
+    "Tour de Suisse": [
+     {
+      "name": "Tom Pidcock",
+      "id": 6501
+     },
+     {
+      "name": "DLC",
+      "id": 1978
+     },
+     {
+      "name": "Ramses Debruyne",
+      "id": 15206
+     },
+     {
+      "name": "Byron Munton",
+      "id": 13948
+     },
+     {
+      "name": "Merhawi Kudus",
+      "id": 3466
+     },
+     {
+      "name": "Nahom Zerai",
+      "id": 15000
      }
     ]
    }
