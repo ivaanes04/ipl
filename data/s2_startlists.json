@@ -1,6 +1,6 @@
 {
  "source": "managers’ posts in #division-1/2/3 (group A/B/C) on the PCM UK Discord",
- "checked": "2026-12-10T11:47Z",
+ "checked": "2026-12-11T19:45Z",
  "posts": [
   {
    "day": "1",
@@ -4647,6 +4647,265 @@
      {
       "name": "Nahom Zerai",
       "id": 15000
+     }
+    ]
+   }
+  },
+  {
+   "day": "4+5",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "GI Group Holding Simoldes UDO",
+   "by": "bandalhoquerido",
+   "posted": "2026-12-10T13:26Z",
+   "picture": false,
+   "races": {
+    "Tour de Suisse": [
+     {
+      "name": "Van Wilder",
+      "id": 7092
+     },
+     {
+      "name": "Junior Lecerf",
+      "id": 4885
+     },
+     {
+      "name": "Pozzovivo",
+      "id": 576
+     },
+     {
+      "name": "JF Parra",
+      "id": 7462
+     },
+     {
+      "name": "Jose Neves",
+      "id": 17727
+     },
+     {
+      "name": "Oscar Sevilla",
+      "id": 15067
+     }
+    ]
+   }
+  },
+  {
+   "day": "4+5",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "Unibet Rose Rockets",
+   "by": "firejohn",
+   "posted": "2026-12-11T18:16Z",
+   "picture": false,
+   "races": {
+    "Tour de Suisse": [
+     {
+      "name": "Cian Uijtdebroeks",
+      "id": 13471
+     },
+     {
+      "name": "Henri Uhlig",
+      "id": 7206
+     },
+     {
+      "name": "Eivind Fougner",
+      "id": 8367
+     },
+     {
+      "name": "Owen Geleijn",
+      "id": 7301
+     },
+     {
+      "name": "Ryan Gal",
+      "id": 9252
+     },
+     {
+      "name": "Moritz Kretschy",
+      "id": 7577
+     }
+    ]
+   }
+  },
+  {
+   "day": "4+5",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "Tudor",
+   "by": "Grandpa",
+   "posted": "2026-12-11T19:03Z",
+   "picture": true,
+   "races": {
+    "Tour de Suisse": [
+     {
+      "name": "Nerurkar Lukas",
+      "id": 4307
+     },
+     {
+      "name": "Donzé Robin",
+      "id": 15389
+     },
+     {
+      "name": "Leonard Michael",
+      "id": 15396
+     },
+     {
+      "name": "L'Hôte Antoine",
+      "id": 4934
+     },
+     {
+      "name": "Nordhagen Jørgen",
+      "id": 4918
+     },
+     {
+      "name": "Rodriguez Juan Felipe",
+      "id": 8673
+     }
+    ]
+   }
+  },
+  {
+   "day": "4+5",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "Biesse - Carrera - Premac",
+   "by": "Hubi",
+   "posted": "2026-12-10T12:17Z",
+   "picture": false,
+   "races": {
+    "Tour de Suisse": [
+     {
+      "name": "Yannis Voisard",
+      "id": 6618
+     },
+     {
+      "name": "Marco Frigo",
+      "id": 7126
+     },
+     {
+      "name": "Aubin Sparfel",
+      "id": 9427
+     },
+     {
+      "name": "Micro Maestri",
+      "id": 5676
+     },
+     {
+      "name": "Mattia Agostinaccio",
+      "id": 12368
+     },
+     {
+      "name": "Nicola Zumsteg",
+      "id": 11413
+     }
+    ]
+   }
+  },
+  {
+   "day": "4+5",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "Bahrain Victorious",
+   "by": "DaaGz",
+   "posted": "2026-12-10T16:05Z",
+   "picture": false,
+   "races": {
+    "Tour de Suisse": [
+     {
+      "name": "Widar",
+      "id": 15499
+     },
+     {
+      "name": "Soenens",
+      "id": 15557
+     },
+     {
+      "name": "Mernik",
+      "id": 11249
+     },
+     {
+      "name": "Mezgec",
+      "id": 3024
+     },
+     {
+      "name": "Govekar",
+      "id": 7469
+     },
+     {
+      "name": "Stannard",
+      "id": 6773
+     }
+    ]
+   }
+  },
+  {
+   "day": "4+5",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "FEIRENSE - BEECELER",
+   "by": "joaoluis0959",
+   "posted": "2026-12-10T20:58Z",
+   "picture": false,
+   "races": {
+    "Tour de Suisse": [
+     {
+      "name": "Afonso Eulálio",
+      "id": 7667
+     },
+     {
+      "name": "Finlay PIckering",
+      "id": 15355
+     },
+     {
+      "name": "Pau Miquel",
+      "id": 14953
+     },
+     {
+      "name": "Eddie Dunbar",
+      "id": 5789
+     },
+     {
+      "name": "Tomas Contte",
+      "id": 12276
+     },
+     {
+      "name": "Rui Carvalho",
+      "id": 14560
+     }
+    ]
+   }
+  },
+  {
+   "day": "3",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "CSC",
+   "by": "Mars",
+   "posted": "2026-12-08T16:06Z",
+   "picture": false,
+   "races": {
+    "Daytona Classic": [
+     {
+      "name": "Bevort",
+      "id": 15270
+     },
+     {
+      "name": "Hector Alvarez",
+      "id": null
+     },
+     {
+      "name": "Soderqvist",
+      "id": 8365
+     },
+     {
+      "name": "Hagenes",
+      "id": 15277
+     },
+     {
+      "name": "Teutenberg",
+      "id": 7441
+     },
+     {
+      "name": "Lund",
+      "id": 7494
      }
     ]
    }
