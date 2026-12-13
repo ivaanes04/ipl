@@ -896,7 +896,7 @@ const S = {};
 // site version and time of the last data/content update: tools/stamp.py bumps both before each publish.
 // The footer says whether you are looking at the live site (iplmulti.pages.dev) or the preview (Claude artifact).
 const PREVIEW = !/pages\.dev$|github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-const SITE = { version: '1.39.7', updated: '2026-12-13T19:44' };
+const SITE = { version: '1.39.9', updated: '2026-12-13T21:04' };
 const UI = { round: null, timer: null, race: {}, q: '', rankDiv: 0, nat: '' };
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -1986,7 +1986,8 @@ const S2_MONUMENTS = new Set(['Milano San Remo', 'Roubaix - Gent', 'Il Lombardia
 const S2_MINI = new Set(['Tour de Suisse', 'Tour of Britain', 'Deutschland Tour']);
 const S2_GT = new Set(["Giro d'Italia", 'Tour de France']);
 // Group factor: every group counts 100 % until the league says otherwise (Ivan, 6 Dec).
-// Yellow Jersey: paid on every stage to the rider wearing it, i.e. the GC leader after the previous stage (Ivan, 6 Dec).
+// Yellow Jersey: paid on every stage to the rider wearing it, i.e. the GC leader after the previous stage (Ivan, 6 Dec;
+// confirmed 13 Dec: "es quien sale", so no points on stage 1 nor for the leader after the last stage).
 // Replacements: a manager who races a team in place of its registered manager (75 % for the team's first 3 occasions,
 // then 50 % up to 10; always 50 % in a Grand Tour, which counts as 3; #rules, explained by Ivan 6 Dec).
 // TTT: each team scores once with its place among the teams, ordered by its first rider home (confirmed by Joe, 30 Nov).
