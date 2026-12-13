@@ -896,7 +896,7 @@ const S = {};
 // site version and time of the last data/content update: tools/stamp.py bumps both before each publish.
 // The footer says whether you are looking at the live site (iplmulti.pages.dev) or the preview (Claude artifact).
 const PREVIEW = !/pages\.dev$|github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-const SITE = { version: '1.39.10', updated: '2026-12-13T22:08' };
+const SITE = { version: '1.39.12', updated: '2026-12-13T22:18' };
 const UI = { round: null, timer: null, race: {}, q: '', rankDiv: 0, nat: '' };
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -1303,11 +1303,14 @@ function viewHome() {
       const grps = [...new Set(b.list.map((e) => e.group))].sort();
       const last = (g) => b.list.filter((e) => e.group === g).sort((x, y) => y.stage - x.stage)[0];
       const st = Math.max(...b.list.map((e) => e.stage));
+      // stage races: show the GC when the group has one; results sent only as screenshots have just the stage top 20, so say so
+      const hasGc = (g) => { const e = last(g); return n > 1 && !!(e.cls.gc && e.cls.gc.length); };
+      const allGc = grps.every(hasGc), sameSt = grps.every((g) => last(g).stage === st);
       return h('div', { class: 'result' },
         h('div', { class: 'result-h' }, h('span', { class: 'rh-n' }, ri >= 0 ? h('a', { href: '#s2race-' + ri }, b.race) : b.race, S2_MONUMENTS.has(b.race) ? monuBadge() : null, n === 1 && rr ? ptBadge(stageTypeOf(s2Key(rr.list[0])), { small: true }) : null),
-          h('span', { class: 'mute' }, fdate(b.posted.slice(0, 10)) + ' · day ' + b.day + ' · ' + (n === 1 ? 'one-day race' : st === n ? 'final GC' : 'GC after stage ' + st))),
+          h('span', { class: 'mute' }, fdate(b.posted.slice(0, 10)) + ' · day ' + b.day + ' · ' + (n === 1 ? 'one-day race' : allGc && sameSt ? (st === n ? 'final GC' : 'GC after stage ' + st) : 'latest stage of each group'))),
         h('div', { class: 'divs' }, grps.map((g) => { const e = last(g), rows = ((n > 1 ? e.cls.gc : null) || e.cls.stage || []).slice(0, 3);
-          return rows.length ? h('div', { class: 'divres' }, s2RiderHref({ id: rows[0][1] }) ? h('a', { href: s2RiderHref({ id: rows[0][1] }), class: 'sqwrap', 'aria-label': s2RiderName({ id: rows[0][1], name: rows[0][2] }) }, avatar(null, null, 64, s2RiderName({ id: rows[0][1], name: rows[0][2] }))) : avatar(null, null, 64, rows[0][2]), h('div', null, h('span', { class: 'flag' }, 'Group ' + g), s2Pod(rows))) : null; })));
+          return rows.length ? h('div', { class: 'divres' }, s2RiderHref({ id: rows[0][1] }) ? h('a', { href: s2RiderHref({ id: rows[0][1] }), class: 'sqwrap', 'aria-label': s2RiderName({ id: rows[0][1], name: rows[0][2] }) }, avatar(null, null, 64, s2RiderName({ id: rows[0][1], name: rows[0][2] }))) : avatar(null, null, 64, rows[0][2]), h('div', null, h('span', { class: 'flag' }, 'Group ' + g, n > 1 && !(allGc && sameSt) ? ' · ' + (hasGc(g) ? 'GC after stage ' : 'Stage ') + e.stage : ''), s2Pod(rows))) : null; })));
     })))));
   }
   const raced = s2raced.length ? [] : S.s1.races.map((r, i) => ({ r, i, date: (IX.dates.get(r.round) || []).slice(-1)[0] || '' })).filter((x) => [1, 2, 3].some((d) => podiumOf(x.i, d))).sort((a, b) => b.date.localeCompare(a.date) || b.i - a.i).slice(0, 5);
