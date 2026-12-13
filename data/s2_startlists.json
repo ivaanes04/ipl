@@ -1,6 +1,6 @@
 {
  "source": "managers’ posts in #division-1/2/3 (group A/B/C) on the PCM UK Discord",
- "checked": "2026-12-11T19:45Z",
+ "checked": "2026-12-13T09:47Z",
  "posts": [
   {
    "day": "1",
@@ -4435,7 +4435,7 @@
    "channel": "#division-3",
    "team": "Milka",
    "by": "Ligue 1 > Eredivisie",
-   "posted": "2026-12-07T22:19Z",
+   "posted": "2026-12-11T23:37Z",
    "picture": false,
    "races": {
     "Tour de Suisse": [
@@ -4452,8 +4452,8 @@
       "id": 8433
      },
      {
-      "name": "Pogacar T. (To be confirmed)",
-      "id": null
+      "name": "Bleddyn O.",
+      "id": 8657
      },
      {
       "name": "Faure-Prost A.",
@@ -4509,7 +4509,7 @@
    "channel": "#division-3",
    "team": "Discovery Channel",
    "by": "Agap",
-   "posted": "2026-12-08T16:57Z",
+   "posted": "2026-12-12T10:28Z",
    "picture": true,
    "races": {
     "Tour de Suisse": [
@@ -4518,24 +4518,61 @@
       "id": 5957
      },
      {
-      "name": "Großschartner",
-      "id": 3140
-     },
-     {
-      "name": "Vermaerke",
-      "id": 6811
-     },
-     {
-      "name": "Affini",
-      "id": 6295
-     },
-     {
-      "name": "De Schuyteneer",
-      "id": 15511
+      "name": "Kuss",
+      "id": 6253
      },
      {
       "name": "Cepeda",
       "id": 7095
+     },
+     {
+      "name": "Côté",
+      "id": 6806
+     },
+     {
+      "name": "McGill",
+      "id": 11801
+     },
+     {
+      "name": "Ugarte",
+      "id": 9827
+     }
+    ]
+   }
+  },
+  {
+   "day": "4+5",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "Rabobank",
+   "by": "Bouke",
+   "posted": "2026-12-10T21:55Z",
+   "picture": false,
+   "races": {
+    "Tour de Suisse": [
+     {
+      "name": "Bart Lemmen",
+      "id": 4268
+     },
+     {
+      "name": "Georg Zimmermann",
+      "id": 5798
+     },
+     {
+      "name": "Fabian Doubey",
+      "id": 1380
+     },
+     {
+      "name": "Giacomo Villa",
+      "id": 7535
+     },
+     {
+      "name": "Otto van Zanden",
+      "id": 8651
+     },
+     {
+      "name": "Sergio Henao",
+      "id": 16039
      }
     ]
    }
@@ -4666,8 +4703,8 @@
       "id": 7092
      },
      {
-      "name": "Junior Lecerf",
-      "id": 4885
+      "name": "Mick van Dijke",
+      "id": 7307
      },
      {
       "name": "Pozzovivo",
