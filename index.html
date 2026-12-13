@@ -896,7 +896,7 @@ const S = {};
 // site version and time of the last data/content update: tools/stamp.py bumps both before each publish.
 // The footer says whether you are looking at the live site (iplmulti.pages.dev) or the preview (Claude artifact).
 const PREVIEW = !/pages\.dev$|github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-const SITE = { version: '1.40.0', updated: '2026-12-13T23:16' };
+const SITE = { version: '1.40.2', updated: '2026-12-13T23:36' };
 const UI = { round: null, timer: null, race: {}, q: '', rankDiv: 0, nat: '' };
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -1474,7 +1474,7 @@ function standingsPage(L) {
     kpis.replaceChildren(kpi('Leader', L.name(rows[0].p), Math.round(rows[0].total).toLocaleString('en-GB') + ' pts'), kpi('Gap to 2nd', Math.round(rows[0].total - (rows[1]?.total || 0)).toLocaleString('en-GB'), 'over ' + (rows[1] ? L.name(rows[1].p) : '')), kpi('Top score this ' + W, Math.round(top.today), L.name(top.p)), two ? kpi('Not confirmed', Math.round(rows.reduce((a, r) => a + r.unsure, 0)), 'points, marked \u26a0') : kpi('Teams scoring', rows.length, 'so far'));
     drawPick();
     drawChart(chart, L, round);
-    tableBox.replaceChildren(table([{ label: '#' }, { label: '+/-', n: 1, hs: 1 }, { label: 'Manager' }, { label: 'Total', n: 1 }, { label: 'This ' + W, n: 1 }, { label: 'Race pts', n: 1, hs: 1 }, { label: 'Wins', n: 1 }, { label: two ? 'Objectives' : 'Penalties', n: 1, hs: 1 }, { label: Wc + 's', n: 1, hs: 1 }],
+    tableBox.replaceChildren(table([{ label: '#' }, { label: '+/-', n: 1, hs: 1 }, { label: 'Manager' }, { label: 'Total', n: 1 }, { label: Wc + ' pts', n: 1 }, { label: 'Race pts', n: 1, hs: 1 }, { label: 'Wins', n: 1 }, { label: two ? 'Objectives' : 'Penalties', n: 1, hs: 1 }, { label: Wc + 's', n: 1, hs: 1 }],
       rows.map((r) => h('tr', { class: r.rank === 1 ? 'p1' : null }, h('td', { class: 'rk' }, rankChip(r.rank)), h('td', { class: 'n ' + (r.move > 0 ? 'up' : r.move < 0 ? 'down' : 'mute') }, r.move ? (r.move > 0 ? '▲' : '▼') + Math.abs(r.move) : ''),
         h('td', { class: 'rider' }, two ? jsyMini(r.p) : null, L.href(r.p) ? h('a', { href: L.href(r.p), title: two ? r.p : null }, L.name(r.p)) : L.name(r.p), ' ', h('button', { type: 'button', class: 'follow' + (UI[FK].includes(r.p) ? ' on' : ''), style: UI[FK].includes(r.p) ? '--c:' + COLORS[UI[FK].indexOf(r.p)] : null, title: (UI[FK].includes(r.p) ? 'Stop following ' : 'Follow ') + L.name(r.p) + ' on the chart', 'aria-pressed': String(UI[FK].includes(r.p)), onclick: () => toggle(r.p) }, '〜')), h('td', { class: 'n' }, ptsBlock(r.total, rows[0].total), two && r.unsure ? h('span', { class: 's2warn', title: fmt(r.unsure) + ' of these points depend on something not confirmed' }, '\u26a0') : null), h('td', { class: 'n' + (r.today ? ' up' : ' mute') }, r.today ? '+' + Math.round(r.today).toLocaleString('en-GB') : r.today == null ? '' : '0'), h('td', { class: 'n mute' }, r.race == null ? '' : Math.round(r.race).toLocaleString('en-GB')),
         h('td', { class: 'n mute' }, r.wins == null ? '' : r.wins), two ? h('td', { class: 'n mute', title: r.inSheet ? null : 'Not in the official sheet' }, r.inSheet ? Math.round(r.bon) : '–') : h('td', { class: 'n ' + (r.pen < 0 ? 'down' : 'mute') }, r.pen ? Math.round(r.pen) : ''), h('td', { class: 'n mute' }, r.n)))),
