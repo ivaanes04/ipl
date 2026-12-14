@@ -896,7 +896,7 @@ const S = {};
 // site version and time of the last data/content update: tools/stamp.py bumps both before each publish.
 // The footer says whether you are looking at the live site (iplmulti.pages.dev) or the preview (Claude artifact).
 const PREVIEW = !/pages\.dev$|github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-const SITE = { version: '1.43.0', updated: '2026-12-14T23:41' };
+const SITE = { version: '1.43.2', updated: '2026-12-14T23:48' };
 const UI = { round: null, timer: null, race: {}, q: '', rankDiv: 0, nat: '' };
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -1975,7 +1975,7 @@ function s2Results(r) {
     avail.length > 1 ? h('div', { class: 'tabs', role: 'tablist' }, avail.map((c) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(UI.s2cls === c.key), onclick: () => { UI.s2cls = c.key; UI.keepScroll = true; route(); } }, h('span', { class: 'dot ' + c.j }), c.label))) : null,
     tbl,
     hasPtsAny(e) ? h('p', { class: 'src' }, 'Pts: league points worked out here with the scale in #rules (R = replacement, scored at 75 % or 50 %; ⚠ = depends on something not confirmed). ', h('a', { href: '#s2standings' }, 'Season 2 standings')) : null,
-    h('p', { class: 'src' }, (e.shot ? 'From the game’s screenshot posted on Discord (' + fdate(e.posted.slice(0, 10)) + '; the top ' + (e.cls.stage || []).length + ', typed in by hand). The screenshot does not say' : 'From the game’s export posted on Discord (' + fdate(e.posted.slice(0, 10)) + '). The export does not say') + ' which race or group it is: that comes from the startlists the managers posted' + (e.match < 1 ? ' (' + Math.round(e.match * 100) + '% of its riders match)' : '') + '.' + (miss.length ? ' Not matched to a Season 2 rider: ' + miss.join(', ') + '.' : '')));
+    h('p', { class: 'src' }, (e.shot ? 'From the game’s screenshot posted on Discord (' + fdate(e.posted.slice(0, 10)) + '; the top ' + (e.cls.stage || []).length + ', typed in by hand). The screenshot does not say' : 'From the game’s export posted on Discord (' + fdate(e.posted.slice(0, 10)) + '). The export does not say') + ' which race or group it is: that comes from the startlists the managers posted' + (e.match < 1 ? ' (' + Math.round(e.match * 100) + '% of its riders match)' : '') + '.' + (miss.length ? ' Not matched to a Season 2 rider: ' + miss.join(', ') + '.' : '') + (e.gcDeduced ? ' The GC after this stage only has its leader, worked out from the next stage’s export (that GC minus that stage’s times): no export of this stage was posted.' : '')));
 }
 // ---------- Season 2 league points, worked out live on this page ----------
 // Scale: the "Scoring System" tables of #rules (data/rules.json). Points go to the Season 2 team of the rider (auction
