@@ -344,6 +344,7 @@ th { font-family: var(--f-display); font-weight: 600; font-size: 13px; letter-sp
 .sl-rk.pod { color: var(--ink); font-weight: 700; }
 .sl-none { margin: 0; padding: 12px; font-size: 13px; color: var(--muted); font-style: italic; }
 .sl-team.wait { opacity: .7; }
+.sl-from { margin: 0; padding: 0 12px 10px; font-size: 11px; color: var(--muted); font-style: italic; }
 /* favourites (S2 race pages) */
 .fav .chips + .chips { margin-top: -4px; }
 .fav-tiers { display: flex; flex-direction: column; }
@@ -896,7 +897,7 @@ const S = {};
 // site version and time of the last data/content update: tools/stamp.py bumps both before each publish.
 // The footer says whether you are looking at the live site (iplmulti.pages.dev) or the preview (Claude artifact).
 const PREVIEW = !/pages\.dev$|github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-const SITE = { version: '1.43.2', updated: '2026-12-14T23:48' };
+const SITE = { version: '1.44.0', updated: '2026-12-14T23:53' };
 const UI = { round: null, timer: null, race: {}, q: '', rankDiv: 0, nat: '' };
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -2284,26 +2285,38 @@ function s2Startlist(r) {
   const T = (S.s2signups && S.s2signups.teams) || [], Q = S.s2squads;
   const posts = ((S.s2start && S.s2start.posts) || []).filter((p) => p.day === d.day && p.races[r.race]);
   const list = d.groups[UI.s2grp];
-  let sent = 0, riders = 0;
+  let sent = 0, riders = 0, fromRes = 0;
+  // no startlist posted: the riders of that team in this race's results (game exports or screenshots), first stage first
+  const ran = (team) => { const seen = new Map();
+    for (const e of ((S.s2res && S.s2res.results) || []).filter((x) => x.race === r.race && String(x.day) === String(d.day) && x.group === UI.s2grp).sort((a, b) => a.stage - b.stage))
+      for (const row of e.cls.stage || []) if (row[3] === team && !seen.has(row[1] ?? row[2])) seen.set(row[1] ?? row[2], { id: row[1], name: row[2] });
+    return [...seen.values()]; };
   const cards = list.map((e) => {
     const i = T.findIndex((x) => x.team === e.team), t = T[i];
     const post = posts.find((p) => p.team === e.team && p.group === UI.s2grp);
     const sq = new Map(((Q && Q.teams[e.team] && Q.teams[e.team].riders) || []).map((x) => [x.id, x]));
     let body;
-    if (post) {
+    const got = post ? null : ran(e.team);
+    if (got && got.length) {
+      fromRes++; riders += got.length;
+      body = [h('ol', { class: 'sl-riders' }, got.map((x, k) => {
+        const sr = x.id != null ? sq.get(x.id) : null, href = sr ? s2RiderHref(sr) : x.id != null ? s2RiderHref({ id: x.id }) : null, nm = sr ? s2RiderName(sr) : s2RiderName({ id: x.id, name: x.name });
+        return h('li', null, h('span', { class: 'sl-rk' }, k + 1), sr && sr.cc ? flag(sr.cc) : null, href ? h('a', { href }, nm) : h('span', null, nm));
+      })), h('p', { class: 'sl-from' }, 'Not posted: riders taken from the results' + (got.length < 6 ? ' (a rider who never finished a stage there is missing)' : ''))];
+    } else if (post) {
       sent++; riders += post.races[r.race].length;
       body = h('ol', { class: 'sl-riders' }, post.races[r.race].map((x, k) => {
         const sr = x.id != null ? sq.get(x.id) : null, href = sr ? s2RiderHref(sr) : null, nm = sr ? s2RiderName(sr) : x.name;
         return h('li', null, h('span', { class: 'sl-rk' }, k + 1), sr && sr.cc ? flag(sr.cc) : null, href ? h('a', { href }, nm) : h('span', { title: sr ? null : 'As written by the manager (not matched to a rider of the squad)' }, nm));
       }));
     } else body = h('p', { class: 'sl-none' }, 'Startlist not posted yet');
-    return h('div', { class: 'sl-team' + (post ? '' : ' wait') },
+    return h('div', { class: 'sl-team' + (post || (got && got.length) ? '' : ' wait') },
       h('div', { class: 'sl-head' }, t && t.jersey ? h('img', { class: 'sl-jsy', src: 'img/jerseys/' + t.jersey + '.png', alt: '' }) : null,
         h('div', null, t ? h('a', { href: '#s2team-' + i, class: 'sl-name' }, e.team) : h('span', { class: 'sl-name' }, e.team), h('small', null, t ? s2Name(t) : e.name))),
       body);
   });
   const ch = posts.find((p) => p.group === UI.s2grp)?.channel || { A: '#division-1', B: '#division-2', C: '#division-3' }[UI.s2grp];
-  return h('section', { class: 'card' }, h('div', { class: 'card-h' }, h('h2', null, 'Startlist · Day ' + d.day + ' · Group ' + UI.s2grp), h('span', { class: 'mute' }, sent + ' of ' + list.length + ' teams posted · ' + riders + ' riders')),
+  return h('section', { class: 'card' }, h('div', { class: 'card-h' }, h('h2', null, 'Startlist · Day ' + d.day + ' · Group ' + UI.s2grp), h('span', { class: 'mute' }, sent + ' of ' + list.length + ' teams posted' + (fromRes ? ' · ' + fromRes + ' from the results' : '') + ' · ' + riders + ' riders')),
     h('p', { class: 'src' }, 'Group draw for Day ' + d.day + (d.weeks.length > 1 ? ' (weeks ' + d.weeks.join('–') + ')' : '') + ' posted by Joe in #ipl_announcements on 20 November. Riders as each manager posted them in ' + ch + ' (checked ' + fdate((S.s2start && S.s2start.checked || '').slice(0, 10)) + ').' + (G.not_drawn && G.not_drawn.length ? ' Not in the draw: ' + G.not_drawn.join(', ') + '.' : '')),
     h('div', { class: 'chips', role: 'group', 'aria-label': 'Group' }, keys.map((g) => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(UI.s2grp === g), onclick: () => { UI.s2grp = g; UI.keepScroll = true; route(); } }, 'Group ' + g))),
     h('div', { class: 'sl-grid' }, cards));
