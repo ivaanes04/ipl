@@ -1,6 +1,6 @@
 {
  "source": "managers’ posts in #division-1/2/3 (group A/B/C) on the PCM UK Discord",
- "checked": "2026-12-13T18:44Z",
+ "checked": "2026-12-16T13:04Z",
  "posts": [
   {
    "day": "1",
@@ -5054,6 +5054,1041 @@
      {
       "name": "Paul Ourselin",
       "id": 5613
+     }
+    ]
+   }
+  },
+  {
+   "day": "6",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "Milka",
+   "by": "Ligue 1 > Eredivisie",
+   "posted": "2026-12-14T22:44Z",
+   "picture": false,
+   "races": {
+    "Suisse Cup": [
+     {
+      "name": "Tesfazion N.",
+      "id": 7372
+     },
+     {
+      "name": "Manzin L.",
+      "id": 3694
+     },
+     {
+      "name": "Conforti L.",
+      "id": 8410
+     },
+     {
+      "name": "Faure-Prost A.",
+      "id": 15749
+     },
+     {
+      "name": "Adamietz J.",
+      "id": 11442
+     },
+     {
+      "name": "Brun N.",
+      "id": 15341
+     }
+    ],
+    "Giro della Toscana": [
+     {
+      "name": "Brun N.",
+      "id": 15341
+     },
+     {
+      "name": "Finn L.",
+      "id": 9548
+     },
+     {
+      "name": "Jackowiak J.",
+      "id": 11022
+     },
+     {
+      "name": "Barhoumi I.",
+      "id": 15555
+     },
+     {
+      "name": "Tesfazion N.",
+      "id": 7372
+     },
+     {
+      "name": "Currie L.",
+      "id": 13854
+     }
+    ],
+    "Giro dell'Appennino": [
+     {
+      "name": "Brun N.",
+      "id": 15341
+     },
+     {
+      "name": "Finn L.",
+      "id": 9548
+     },
+     {
+      "name": "Jackowiak J.",
+      "id": 11022
+     },
+     {
+      "name": "Barhoumi I.",
+      "id": 15555
+     },
+     {
+      "name": "Faure-Prost A.",
+      "id": 15749
+     },
+     {
+      "name": "Adamietz J.",
+      "id": 11442
+     }
+    ],
+    "Pojnak Mountain Classic": [
+     {
+      "name": "Brun N.",
+      "id": 15341
+     },
+     {
+      "name": "Finn L.",
+      "id": 9548
+     },
+     {
+      "name": "Barhoumi I.",
+      "id": 15555
+     },
+     {
+      "name": "Faure-Prost A.",
+      "id": 15749
+     },
+     {
+      "name": "Pogacar T.",
+      "id": 6777
+     },
+     {
+      "name": "Marchand G.",
+      "id": 6566
+     }
+    ]
+   }
+  },
+  {
+   "day": "6",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "Talkwalker",
+   "by": "benjong",
+   "posted": "2026-12-14T22:59Z",
+   "picture": false,
+   "races": {
+    "Suisse Cup": [
+     {
+      "name": "Matthew Brennan",
+      "id": 15556
+     },
+     {
+      "name": "Mattia Gaffuri",
+      "id": 9882
+     },
+     {
+      "name": "Mathis Le Berre",
+      "id": 15301
+     },
+     {
+      "name": "Matteo Scalco",
+      "id": 8411
+     },
+     {
+      "name": "Matisse Van Kerckhove",
+      "id": 11282
+     },
+     {
+      "name": "Mats Wenzel",
+      "id": 7431
+     }
+    ],
+    "Giro della Toscana": [
+     {
+      "name": "Mathys Rondel",
+      "id": 4969
+     },
+     {
+      "name": "Mathias Bregnhøj",
+      "id": 6852
+     },
+     {
+      "name": "Mattia Gaffuri",
+      "id": 9882
+     },
+     {
+      "name": "Mads Landbo",
+      "id": 8501
+     },
+     {
+      "name": "Matthias Schwarzbacher",
+      "id": 9390
+     },
+     {
+      "name": "Matteo Vercher",
+      "id": 15345
+     }
+    ],
+    "Giro dell'Appennino": [
+     {
+      "name": "Matteo Jorgenson",
+      "id": 7032
+     },
+     {
+      "name": "Mathias Bregnhøj",
+      "id": 6852
+     },
+     {
+      "name": "Mattia Gaffuri",
+      "id": 9882
+     },
+     {
+      "name": "Mads Landbo",
+      "id": 8501
+     },
+     {
+      "name": "Matthias Schwarzbacher",
+      "id": 9390
+     },
+     {
+      "name": "Matteo Vercher",
+      "id": 15345
+     }
+    ],
+    "Pojnak Mountain Classic": [
+     {
+      "name": "Matteo Jorgenson",
+      "id": 7032
+     },
+     {
+      "name": "Matthew Dinham",
+      "id": 15140
+     },
+     {
+      "name": "Mattia Gaffuri",
+      "id": 9882
+     },
+     {
+      "name": "Mathis Le Berre",
+      "id": 15301
+     },
+     {
+      "name": "Mathys Rondel",
+      "id": 4969
+     },
+     {
+      "name": "Matthew Wilson",
+      "id": 15842
+     }
+    ]
+   }
+  },
+  {
+   "day": "6",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "Renova",
+   "by": "penaguevara2727",
+   "posted": "2026-12-14T22:23Z",
+   "picture": false,
+   "races": {
+    "Suisse Cup": [
+     {
+      "name": "Julien BERNARD",
+      "id": 5649
+     },
+     {
+      "name": "Guillaume MARTIN",
+      "id": 5633
+     },
+     {
+      "name": "Nolann MAHOUDO",
+      "id": 15471
+     },
+     {
+      "name": "VAN DE PUTTE",
+      "id": 9502
+     },
+     {
+      "name": "Axel ZINGLE",
+      "id": 7423
+     },
+     {
+      "name": "Christophe LAPORTE",
+      "id": 3404
+     }
+    ],
+    "Giro della Toscana": [
+     {
+      "name": "Bob JUNGLES",
+      "id": 3041
+     },
+     {
+      "name": "Julien BERNARD",
+      "id": 5649
+     },
+     {
+      "name": "Guillaume MARTIN",
+      "id": 5633
+     },
+     {
+      "name": "Joao MARTINS",
+      "id": 8405
+     },
+     {
+      "name": "André CARVALHO",
+      "id": null
+     },
+     {
+      "name": "VAN DE WYNKELE",
+      "id": 4125
+     }
+    ],
+    "Giro dell'Appennino": [
+     {
+      "name": "Lenny MARTINEZ",
+      "id": 15354
+     },
+     {
+      "name": "Julien BERNARD",
+      "id": 5649
+     },
+     {
+      "name": "Guillaume MARTIN",
+      "id": 5633
+     },
+     {
+      "name": "Joao MARTINS",
+      "id": 8405
+     },
+     {
+      "name": "André CARVALHO",
+      "id": null
+     },
+     {
+      "name": "VAN DE WYNKELE",
+      "id": 4125
+     }
+    ],
+    "Pojnak Mountain Classic": [
+     {
+      "name": "Joao ALMEIDA",
+      "id": 6088
+     },
+     {
+      "name": "Jordan JEGAT",
+      "id": 4275
+     },
+     {
+      "name": "Julien BERNARD",
+      "id": 5649
+     },
+     {
+      "name": "Guillaume MARTIN",
+      "id": 5633
+     },
+     {
+      "name": "Lorenzo MASCIARELLI",
+      "id": 15410
+     },
+     {
+      "name": "Diogo GONCALVES",
+      "id": 9277
+     }
+    ]
+   }
+  },
+  {
+   "day": "6",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "MEO (Benfica)",
+   "by": "Shawn Michaels Timms [GTAO]",
+   "posted": "2026-12-14T22:40Z",
+   "picture": false,
+   "races": {
+    "Suisse Cup": [
+     {
+      "name": "Pablo Castrillo",
+      "id": 4839
+     },
+     {
+      "name": "Orluis Aular",
+      "id": 7113
+     },
+     {
+      "name": "Lorenzo Milesi",
+      "id": 14247
+     },
+     {
+      "name": "Carlos Canal",
+      "id": 7161
+     },
+     {
+      "name": "Nicolas Milesi",
+      "id": 15526
+     },
+     {
+      "name": "Emmanuel Duarte",
+      "id": null
+     }
+    ],
+    "Giro della Toscana": [
+     {
+      "name": "Pablo Castrillo",
+      "id": 4839
+     },
+     {
+      "name": "Tobias Foss",
+      "id": 6181
+     },
+     {
+      "name": "Nicolas Breuillard",
+      "id": 8386
+     },
+     {
+      "name": "Pierre Thierry",
+      "id": 15398
+     },
+     {
+      "name": "Nicolas Milesi",
+      "id": 15526
+     },
+     {
+      "name": "Roberto Gonzalez",
+      "id": 6802
+     }
+    ],
+    "Giro dell'Appennino": [
+     {
+      "name": "Lord Christopher (Not hostage) Froome",
+      "id": 6440
+     },
+     {
+      "name": "Pablo Castrillo",
+      "id": 4839
+     },
+     {
+      "name": "Nicolas Breuillard",
+      "id": 8386
+     },
+     {
+      "name": "Pierre Thierry",
+      "id": 15398
+     },
+     {
+      "name": "Nicolas Milesi",
+      "id": 15526
+     },
+     {
+      "name": "Emmanuel Duarte",
+      "id": null
+     }
+    ],
+    "Pojnak Mountain Classic": [
+     {
+      "name": "Lord Christopher (Not hostage) Froome",
+      "id": 6440
+     },
+     {
+      "name": "Pablo Castrillo",
+      "id": 4839
+     },
+     {
+      "name": "Tobias Foss",
+      "id": 6181
+     },
+     {
+      "name": "Nicolas Breuillard",
+      "id": 8386
+     },
+     {
+      "name": "Txomin Juaristi",
+      "id": 6538
+     },
+     {
+      "name": "Pierre Thierry",
+      "id": 15398
+     }
+    ]
+   }
+  },
+  {
+   "day": "6",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "7-Eleven",
+   "by": "chrisjanssen.",
+   "posted": "2026-12-14T22:53Z",
+   "picture": false,
+   "races": {
+    "Suisse Cup": [
+     {
+      "name": "v Aert W",
+      "id": 5978
+     },
+     {
+      "name": "Fedorov Y",
+      "id": 7465
+     },
+     {
+      "name": "Velasco S",
+      "id": 5677
+     },
+     {
+      "name": "Mackellar A",
+      "id": 7555
+     },
+     {
+      "name": "Poulard A",
+      "id": 16469
+     },
+     {
+      "name": "Anastasia T",
+      "id": 15941
+     }
+    ],
+    "Giro della Toscana": [
+     {
+      "name": "Lutsenko A",
+      "id": 3044
+     },
+     {
+      "name": "Velasco S",
+      "id": 5677
+     },
+     {
+      "name": "Schoofs J",
+      "id": 9237
+     },
+     {
+      "name": "Přidal T",
+      "id": 8499
+     },
+     {
+      "name": "Mackellar A",
+      "id": 7555
+     },
+     {
+      "name": "Poulard A",
+      "id": 16469
+     }
+    ],
+    "Giro dell'Appennino": [
+     {
+      "name": "McNulty B",
+      "id": 6252
+     },
+     {
+      "name": "Velasco S",
+      "id": 5677
+     },
+     {
+      "name": "Kajamini F S",
+      "id": 4157
+     },
+     {
+      "name": "Schoofs J",
+      "id": 9237
+     },
+     {
+      "name": "Voltr M",
+      "id": 12876
+     },
+     {
+      "name": "Poulard A",
+      "id": 16469
+     }
+    ],
+    "Pojnak Mountain Classic": [
+     {
+      "name": "McNulty B",
+      "id": 6252
+     },
+     {
+      "name": "Geniets K",
+      "id": 6334
+     },
+     {
+      "name": "Vinokurov N",
+      "id": 14309
+     },
+     {
+      "name": "Schoofs J",
+      "id": 9237
+     },
+     {
+      "name": "Mackellar A",
+      "id": 7555
+     },
+     {
+      "name": "Poulard A",
+      "id": 16469
+     }
+    ]
+   }
+  },
+  {
+   "day": "6",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "Deceuninck - Quick-Step",
+   "by": "Hillingz",
+   "posted": "2026-12-14T22:31Z",
+   "picture": false,
+   "races": {
+    "Suisse Cup": [
+     {
+      "name": "Jasper Stuyven",
+      "id": 3388
+     },
+     {
+      "name": "Dorian Godon",
+      "id": 5958
+     },
+     {
+      "name": "Yves Lampaert",
+      "id": 3125
+     },
+     {
+      "name": "Theo Delacroix",
+      "id": 7097
+     },
+     {
+      "name": "Dylan Vandenstorme",
+      "id": 8059
+     },
+     {
+      "name": "Maxence Place",
+      "id": 15437
+     }
+    ],
+    "Giro della Toscana": [
+     {
+      "name": "Quinn Simmons",
+      "id": 7076
+     },
+     {
+      "name": "Florian Vermeersch",
+      "id": 7037
+     },
+     {
+      "name": "Theo Delacroix",
+      "id": 7097
+     },
+     {
+      "name": "Tom Lambert-Wetzel",
+      "id": 10041
+     },
+     {
+      "name": "Maxence Place",
+      "id": 15437
+     },
+     {
+      "name": "Josef Cerny",
+      "id": 3088
+     }
+    ],
+    "Giro dell'Appennino": [
+     {
+      "name": "Quinn Simmons",
+      "id": 7076
+     },
+     {
+      "name": "Georg Steinhauser",
+      "id": 7226
+     },
+     {
+      "name": "Theo Delacroix",
+      "id": 7097
+     },
+     {
+      "name": "Tom Lambert-Wetzel",
+      "id": 10041
+     },
+     {
+      "name": "Maxence Place",
+      "id": 15437
+     },
+     {
+      "name": "Josef Cerny",
+      "id": 3088
+     }
+    ],
+    "Pojnak Mountain Classic": [
+     {
+      "name": "Quinn Simmons",
+      "id": 7076
+     },
+     {
+      "name": "Georg Steinhauser",
+      "id": 7226
+     },
+     {
+      "name": "Theo Delacroix",
+      "id": 7097
+     },
+     {
+      "name": "Dylan Vandenstorme",
+      "id": 8059
+     },
+     {
+      "name": "Maxence Place",
+      "id": 15437
+     },
+     {
+      "name": "Josef Cerny",
+      "id": 3088
+     }
+    ]
+   }
+  },
+  {
+   "day": "6",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "UnoX",
+   "by": "ivanes04",
+   "posted": "2026-12-15T00:00Z",
+   "picture": false,
+   "races": {
+    "Suisse Cup": [
+     {
+      "name": "Magnus Cort Nielsen",
+      "id": 3011
+     },
+     {
+      "name": "Edoardo Zambanini",
+      "id": 14276
+     },
+     {
+      "name": "Dries De Bondt",
+      "id": 3820
+     },
+     {
+      "name": "Jelle Vermoote",
+      "id": 4961
+     },
+     {
+      "name": "Michael Hettegger",
+      "id": 17434
+     },
+     {
+      "name": "Georg Rydningen Martinsen",
+      "id": 5250
+     }
+    ],
+    "Giro della Toscana": [
+     {
+      "name": "Tobias Halland Johannessen",
+      "id": 13452
+     },
+     {
+      "name": "Magnus Cort Nielsen",
+      "id": 3011
+     },
+     {
+      "name": "Ådne Holter",
+      "id": 7219
+     },
+     {
+      "name": "Kasper Haugland",
+      "id": 9397
+     },
+     {
+      "name": "Martin Urianstad",
+      "id": 6924
+     },
+     {
+      "name": "Georg Rydningen Martinsen",
+      "id": 5250
+     }
+    ],
+    "Giro dell'Appennino": [
+     {
+      "name": "Magnus Cort Nielsen",
+      "id": 3011
+     },
+     {
+      "name": "Edoardo Zambanini",
+      "id": 14276
+     },
+     {
+      "name": "Ådne Holter",
+      "id": 7219
+     },
+     {
+      "name": "Jelle Vermoote",
+      "id": 4961
+     },
+     {
+      "name": "Martin Urianstad",
+      "id": 6924
+     },
+     {
+      "name": "Georg Rydningen Martinsen",
+      "id": 5250
+     }
+    ],
+    "Pojnak Mountain Classic": [
+     {
+      "name": "Thymen Arensman",
+      "id": 6569
+     },
+     {
+      "name": "Anders Halland Johannessen",
+      "id": 13451
+     },
+     {
+      "name": "Odd Christian Eiking",
+      "id": 3586
+     },
+     {
+      "name": "Ådne Holter",
+      "id": 7219
+     },
+     {
+      "name": "Simon Dalby",
+      "id": 15284
+     },
+     {
+      "name": "Cedrik Christophersen",
+      "id": 8550
+     }
+    ]
+   }
+  },
+  {
+   "day": "6",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "MTN Qhubeka",
+   "by": "Joewhiteley0711",
+   "posted": "2026-12-15T22:30Z",
+   "picture": false,
+   "races": {
+    "Suisse Cup": [
+     {
+      "name": "Sean Quinn",
+      "id": 6809
+     },
+     {
+      "name": "Merhawi Kudus",
+      "id": 3466
+     },
+     {
+      "name": "Nahom Zerai",
+      "id": 15000
+     },
+     {
+      "name": "Marcel Camprubi",
+      "id": 4310
+     },
+     {
+      "name": "Kelland O'Brien",
+      "id": 14302
+     },
+     {
+      "name": "Joe Pidcock",
+      "id": 7546
+     }
+    ],
+    "Giro della Toscana": [
+     {
+      "name": "Tom Pidcock",
+      "id": 6501
+     },
+     {
+      "name": "Ramses Debruyne",
+      "id": 15206
+     },
+     {
+      "name": "Sean Quinn",
+      "id": 6809
+     },
+     {
+      "name": "Marcel Camprubi",
+      "id": 4310
+     },
+     {
+      "name": "Kelland O'Brien",
+      "id": 14302
+     },
+     {
+      "name": "Reinardt Janse Van Rensburg",
+      "id": 2658
+     }
+    ],
+    "Giro dell'Appennino": [
+     {
+      "name": "Damien Howson",
+      "id": 3386
+     },
+     {
+      "name": "Sean Quinn",
+      "id": 6809
+     },
+     {
+      "name": "Ammanuel Ghebreigzabhier",
+      "id": 6357
+     },
+     {
+      "name": "Merhawi Kudus",
+      "id": 3466
+     },
+     {
+      "name": "Marcel Camprubi",
+      "id": 4310
+     },
+     {
+      "name": "Reinardt Janse Van Rensburg",
+      "id": 2658
+     }
+    ],
+    "Pojnak Mountain Classic": [
+     {
+      "name": "Tom Pidcock",
+      "id": 6501
+     },
+     {
+      "name": "DLC",
+      "id": 1978
+     },
+     {
+      "name": "Damien Howson",
+      "id": 3386
+     },
+     {
+      "name": "Sean Quinn",
+      "id": 6809
+     },
+     {
+      "name": "Nahom Zerai",
+      "id": 15000
+     },
+     {
+      "name": "Lorenzo Germani",
+      "id": 7548
+     }
+    ]
+   }
+  },
+  {
+   "day": "6",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "Royal Bank of Scotland",
+   "by": "ChuppaSheeps",
+   "posted": "2026-12-15T20:32Z",
+   "picture": false,
+   "races": {
+    "Suisse Cup": [
+     {
+      "name": "Ben Tulett",
+      "id": 7065
+     },
+     {
+      "name": "Mark Donovan",
+      "id": 6494
+     },
+     {
+      "name": "Sam Watson",
+      "id": 14264
+     },
+     {
+      "name": "Bjoern Koerdt",
+      "id": 9934
+     },
+     {
+      "name": "Ethan Hayter",
+      "id": 7089
+     },
+     {
+      "name": "Elliot Rowe",
+      "id": 9198
+     }
+    ],
+    "Giro della Toscana": [
+     {
+      "name": "Ben Tulett",
+      "id": 7065
+     },
+     {
+      "name": "Mark Donovan",
+      "id": 6494
+     },
+     {
+      "name": "Ethan Hayter",
+      "id": 7089
+     },
+     {
+      "name": "Elliot Rowe",
+      "id": 9198
+     },
+     {
+      "name": "Liam O'Brien",
+      "id": 9712
+     },
+     {
+      "name": "Zeb Kyffin",
+      "id": 15121
+     }
+    ],
+    "Giro dell'Appennino": [
+     {
+      "name": "Ben Healy",
+      "id": 13438
+     },
+     {
+      "name": "Ben Tulett",
+      "id": 7065
+     },
+     {
+      "name": "Mark Donovan",
+      "id": 6494
+     },
+     {
+      "name": "Adam Yates",
+      "id": 3367
+     },
+     {
+      "name": "Max Poole",
+      "id": 14321
+     },
+     {
+      "name": "Liam O'Brien",
+      "id": 9712
+     }
+    ],
+    "Pojnak Mountain Classic": [
+     {
+      "name": "Ben Healy",
+      "id": 13438
+     },
+     {
+      "name": "Adam Yates",
+      "id": 3367
+     },
+     {
+      "name": "Elliot Rowe",
+      "id": 9198
+     },
+     {
+      "name": "Sean Flynn",
+      "id": 7523
+     },
+     {
+      "name": "Liam O'Brien",
+      "id": 9712
+     },
+     {
+      "name": "Joshua Golliker",
+      "id": 8470
      }
     ]
    }
