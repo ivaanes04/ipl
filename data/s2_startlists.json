@@ -1,6 +1,6 @@
 {
  "source": "managers’ posts in #division-1/2/3 (group A/B/C) on the PCM UK Discord",
- "checked": "2026-12-16T13:04Z",
+ "checked": "2026-12-21T19:31Z",
  "posts": [
   {
    "day": "1",
@@ -5533,16 +5533,16 @@
       "id": 5978
      },
      {
-      "name": "Fedorov Y",
-      "id": 7465
+      "name": "Geniets K",
+      "id": 6334
      },
      {
       "name": "Velasco S",
       "id": 5677
      },
      {
-      "name": "Mackellar A",
-      "id": 7555
+      "name": "Stake Laengen V",
+      "id": 2800
      },
      {
       "name": "Poulard A",
@@ -5567,16 +5567,16 @@
       "id": 9237
      },
      {
-      "name": "Přidal T",
-      "id": 8499
-     },
-     {
       "name": "Mackellar A",
       "id": 7555
      },
      {
       "name": "Poulard A",
       "id": 16469
+     },
+     {
+      "name": "Kessler C",
+      "id": 15380
      }
     ],
     "Giro dell'Appennino": [
@@ -6089,6 +6089,351 @@
      {
       "name": "Joshua Golliker",
       "id": 8470
+     }
+    ]
+   }
+  },
+  {
+   "day": "6",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "FEIRENSE - BEECELER",
+   "by": "joaoluis0959",
+   "posted": "2026-12-20T01:02Z",
+   "picture": false,
+   "races": {
+    "Suisse Cup": [
+     {
+      "name": "Finn Fisher-Black",
+      "id": 7300
+     },
+     {
+      "name": "Menno Huising",
+      "id": 15513
+     },
+     {
+      "name": "Pau Miquel",
+      "id": 14953
+     },
+     {
+      "name": "Benjamin Prades",
+      "id": 6565
+     },
+     {
+      "name": "Xabier Isasa",
+      "id": 14922
+     },
+     {
+      "name": "Carlos Miguel Salgueiro",
+      "id": 12473
+     }
+    ],
+    "Giro della Toscana": [
+     {
+      "name": "Jhonatan Narváez",
+      "id": 6247
+     },
+     {
+      "name": "Juan Pedro López",
+      "id": 6971
+     },
+     {
+      "name": "Menno Huising",
+      "id": 15513
+     },
+     {
+      "name": "Tomas Contte",
+      "id": 12276
+     },
+     {
+      "name": "Harrison Wood",
+      "id": 7131
+     },
+     {
+      "name": "Alberto Carlo Monti",
+      "id": 9884
+     }
+    ],
+    "Giro dell'Appennino": [
+     {
+      "name": "Juan Pedro López",
+      "id": 6971
+     },
+     {
+      "name": "Menno Huising",
+      "id": 15513
+     },
+     {
+      "name": "Benjamin Prades",
+      "id": 6565
+     },
+     {
+      "name": "Alberto Carlo Monti",
+      "id": 9884
+     },
+     {
+      "name": "Finn Fisher-Black",
+      "id": 7300
+     },
+     {
+      "name": "Fergus Browning",
+      "id": 8226
+     }
+    ],
+    "Pojnak Mountain Classic": [
+     {
+      "name": "Afonso Eulálio",
+      "id": 7667
+     },
+     {
+      "name": "Tiesj Benoot",
+      "id": 3687
+     },
+     {
+      "name": "Juan Pedro López",
+      "id": 6971
+     },
+     {
+      "name": "Benjamin Prades",
+      "id": 6565
+     },
+     {
+      "name": "Harrison Wood",
+      "id": 7131
+     },
+     {
+      "name": "Alberto Carlo Monti",
+      "id": 9884
+     }
+    ]
+   }
+  },
+  {
+   "day": "6",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "Bahrain Victorious",
+   "by": "DaaGz",
+   "posted": "2026-12-21T17:38Z",
+   "picture": false,
+   "races": {
+    "Suisse Cup": [
+     {
+      "name": "Antonio Tiberi",
+      "id": 7394
+     },
+     {
+      "name": "Andrii Ponomar",
+      "id": 7561
+     },
+     {
+      "name": "Sven Mernik",
+      "id": 11249
+     },
+     {
+      "name": "Axel Huens",
+      "id": 4856
+     },
+     {
+      "name": "Alessandro Borgo",
+      "id": 10120
+     },
+     {
+      "name": "Mathijs Paasschens",
+      "id": 6792
+     }
+    ],
+    "Giro della Toscana": [
+     {
+      "name": "Antonio Tiberi",
+      "id": 7394
+     },
+     {
+      "name": "Fausto Masnada",
+      "id": 5999
+     },
+     {
+      "name": "Sven Mernik",
+      "id": 11249
+     },
+     {
+      "name": "Mathijs Paasschens",
+      "id": 6792
+     },
+     {
+      "name": "Oliver Stockwell",
+      "id": 14397
+     },
+     {
+      "name": "Big Mohammad",
+      "id": null
+     }
+    ],
+    "Giro dell'Appennino": [
+     {
+      "name": "Antonio Tiberi",
+      "id": 7394
+     },
+     {
+      "name": "Fausto Masnada",
+      "id": 5999
+     },
+     {
+      "name": "Sven Mernik",
+      "id": 11249
+     },
+     {
+      "name": "Mathijs Paasschens",
+      "id": 6792
+     },
+     {
+      "name": "Oliver Stockwell",
+      "id": 14397
+     },
+     {
+      "name": "Big Mohammad",
+      "id": null
+     }
+    ],
+    "Pojnak Mountain Classic": [
+     {
+      "name": "Paul Seixas",
+      "id": 9396
+     },
+     {
+      "name": "Jarno Widar",
+      "id": 15499
+     },
+     {
+      "name": "Andrii Ponomar",
+      "id": 7561
+     },
+     {
+      "name": "Sven Mernik",
+      "id": 11249
+     },
+     {
+      "name": "Mathijs Paasschens",
+      "id": 6792
+     },
+     {
+      "name": "Oliver Stockwell",
+      "id": 14397
+     }
+    ]
+   }
+  },
+  {
+   "day": "6",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "Ukraine Cycling Team",
+   "by": "Riverside_ukr",
+   "posted": "2026-12-16T10:46Z",
+   "picture": true,
+   "races": {
+    "Suisse Cup": [
+     {
+      "name": "Michael Matthews",
+      "id": 2319
+     },
+     {
+      "name": "Marceli Bogusławski",
+      "id": 7329
+     },
+     {
+      "name": "Serhii Sydor",
+      "id": 14383
+     },
+     {
+      "name": "Michał Pomorski",
+      "id": 4202
+     },
+     {
+      "name": "Julian Borresch",
+      "id": 14508
+     },
+     {
+      "name": "Patrick Konrad",
+      "id": 3001
+     }
+    ],
+    "Giro della Toscana": [
+     {
+      "name": "Michael Matthews",
+      "id": 2319
+     },
+     {
+      "name": "Marceli Bogusławski",
+      "id": 7329
+     },
+     {
+      "name": "Serhii Sydor",
+      "id": 14383
+     },
+     {
+      "name": "Michał Pomorski",
+      "id": 4202
+     },
+     {
+      "name": "Julian Borresch",
+      "id": 14508
+     },
+     {
+      "name": "Patrick Konrad",
+      "id": 3001
+     }
+    ],
+    "Giro dell'Appennino": [
+     {
+      "name": "Michael Storer",
+      "id": 6393
+     },
+     {
+      "name": "Rein Taaramäe",
+      "id": 178
+     },
+     {
+      "name": "Maksym Bilyi",
+      "id": 7594
+     },
+     {
+      "name": "Luca Vergallito",
+      "id": 8634
+     },
+     {
+      "name": "Sinuhé Fernández",
+      "id": 4841
+     },
+     {
+      "name": "Mark Lightfoot",
+      "id": 9430
+     }
+    ],
+    "Pojnak Mountain Classic": [
+     {
+      "name": "Chris Harper",
+      "id": 6230
+     },
+     {
+      "name": "Michael Storer",
+      "id": 6393
+     },
+     {
+      "name": "Maksym Bilyi",
+      "id": 7594
+     },
+     {
+      "name": "Luca Vergallito",
+      "id": 8634
+     },
+     {
+      "name": "Sinuhé Fernández",
+      "id": 4841
+     },
+     {
+      "name": "Mark Lightfoot",
+      "id": 9430
      }
     ]
    }
