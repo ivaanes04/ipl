@@ -1,6 +1,6 @@
 {
- "source": "#ipl_announcements, Joewhiteley0711's draw images (20 Nov 2026, 16:50-17:10 CET)",
- "checked": "2026-11-21T11:47Z",
+ "source": "Joewhiteley0711's draw images: days 1-6 in #ipl_announcements (20 Nov 2026), days 7-8 in #draw (15 Dec 2026)",
+ "checked": "2026-12-22T10:29Z",
  "format": "Days 1-6: seeded random groups; then fully random lobbies until the Tour de France; divisions from the Tour on.",
  "not_drawn": [
   "NsN"
@@ -11,6 +11,7 @@
    "weeks": [
     1
    ],
+   "drawn": "in #ipl_announcements on 20 November",
    "groups": {
     "A": [
      {
@@ -133,6 +134,7 @@
    "weeks": [
     2
    ],
+   "drawn": "in #ipl_announcements on 20 November",
    "groups": {
     "A": [
      {
@@ -255,6 +257,7 @@
    "weeks": [
     3
    ],
+   "drawn": "in #ipl_announcements on 20 November",
    "groups": {
     "A": [
      {
@@ -378,6 +381,7 @@
     4,
     5
    ],
+   "drawn": "in #ipl_announcements on 20 November",
    "groups": {
     "A": [
      {
@@ -500,6 +504,7 @@
    "weeks": [
     6
    ],
+   "drawn": "in #ipl_announcements on 20 November",
    "groups": {
     "A": [
      {
@@ -613,6 +618,252 @@
      {
       "name": "Leandro",
       "team": "Liberty Seguros"
+     }
+    ]
+   }
+  },
+  {
+   "day": "7",
+   "weeks": [
+    7
+   ],
+   "drawn": "in #draw on 15 December",
+   "groups": {
+    "A": [
+     {
+      "name": "Agap",
+      "team": "Discovery Channel"
+     },
+     {
+      "name": "Hübi",
+      "team": "Biesse - Carrera - Premac"
+     },
+     {
+      "name": "Ivan",
+      "team": "UnoX"
+     },
+     {
+      "name": "Bouke + Leo",
+      "team": "Rabobank"
+     },
+     {
+      "name": "Tom",
+      "team": "B&B Hotels"
+     },
+     {
+      "name": "JGCol (ElKaiser)",
+      "team": "Kelme Costa Blanca"
+     },
+     {
+      "name": "Mars",
+      "team": "CSC"
+     },
+     {
+      "name": "ChuppaSheeps",
+      "team": "Royal Bank of Scotland"
+     },
+     {
+      "name": "Leandro",
+      "team": "Liberty Seguros"
+     }
+    ],
+    "B": [
+     {
+      "name": "Firejohn",
+      "team": "Unibet Rose Rockets"
+     },
+     {
+      "name": "Chris",
+      "team": "7-Eleven"
+     },
+     {
+      "name": "Bessadelas + Sonecas",
+      "team": "Portugal in 150 Seconds"
+     },
+     {
+      "name": "Grandpa",
+      "team": "Tudor"
+     },
+     {
+      "name": "Daagz",
+      "team": "Bahrain Victorious"
+     },
+     {
+      "name": "Miko",
+      "team": "Milka"
+     },
+     {
+      "name": "TheBigDog",
+      "team": "MEO (Benfica)"
+     },
+     {
+      "name": "Benjong",
+      "team": "Talkwalker"
+     },
+     {
+      "name": "Riverside",
+      "team": "Ukraine Cycling Team"
+     }
+    ],
+    "C": [
+     {
+      "name": "Hillingz",
+      "team": "Deceuninck - Quick-Step"
+     },
+     {
+      "name": "Joe",
+      "team": "MTN Qhubeka"
+     },
+     {
+      "name": "Joaozinhoaac (Joaoluis)",
+      "team": "FEIRENSE - BEECELER"
+     },
+     {
+      "name": "Pena",
+      "team": "Renova"
+     },
+     {
+      "name": "Frabo",
+      "team": "Astana"
+     },
+     {
+      "name": "Seancoll",
+      "team": "Modern Adventure"
+     },
+     {
+      "name": "Sabu76",
+      "team": "Tavfer-Ovos Matinados-Mortágua"
+     },
+     {
+      "name": "Bandalhoquerido + DaniQR",
+      "team": "GI Group Holding Simoldes UDO"
+     },
+     {
+      "name": "Marcel Testier + Imposter",
+      "team": "Red Bull"
+     }
+    ]
+   }
+  },
+  {
+   "day": "8",
+   "weeks": [
+    8
+   ],
+   "drawn": "in #draw on 15 December",
+   "groups": {
+    "A": [
+     {
+      "name": "Miko",
+      "team": "Milka"
+     },
+     {
+      "name": "Joe",
+      "team": "MTN Qhubeka"
+     },
+     {
+      "name": "Bouke + Leo",
+      "team": "Rabobank"
+     },
+     {
+      "name": "Daagz",
+      "team": "Bahrain Victorious"
+     },
+     {
+      "name": "Sabu76",
+      "team": "Tavfer-Ovos Matinados-Mortágua"
+     },
+     {
+      "name": "Chris",
+      "team": "7-Eleven"
+     },
+     {
+      "name": "Marcel Testier + Imposter",
+      "team": "Red Bull"
+     },
+     {
+      "name": "Pena",
+      "team": "Renova"
+     },
+     {
+      "name": "Riverside",
+      "team": "Ukraine Cycling Team"
+     }
+    ],
+    "B": [
+     {
+      "name": "Firejohn",
+      "team": "Unibet Rose Rockets"
+     },
+     {
+      "name": "Hillingz",
+      "team": "Deceuninck - Quick-Step"
+     },
+     {
+      "name": "Grandpa",
+      "team": "Tudor"
+     },
+     {
+      "name": "Joaozinhoaac (Joaoluis)",
+      "team": "FEIRENSE - BEECELER"
+     },
+     {
+      "name": "Agap",
+      "team": "Discovery Channel"
+     },
+     {
+      "name": "TheBigDog",
+      "team": "MEO (Benfica)"
+     },
+     {
+      "name": "Seancoll",
+      "team": "Modern Adventure"
+     },
+     {
+      "name": "Leandro",
+      "team": "Liberty Seguros"
+     },
+     {
+      "name": "Bandalhoquerido + DaniQR",
+      "team": "GI Group Holding Simoldes UDO"
+     }
+    ],
+    "C": [
+     {
+      "name": "Ivan",
+      "team": "UnoX"
+     },
+     {
+      "name": "ChuppaSheeps",
+      "team": "Royal Bank of Scotland"
+     },
+     {
+      "name": "Hübi",
+      "team": "Biesse - Carrera - Premac"
+     },
+     {
+      "name": "Benjong",
+      "team": "Talkwalker"
+     },
+     {
+      "name": "JGCol (ElKaiser)",
+      "team": "Kelme Costa Blanca"
+     },
+     {
+      "name": "Frabo",
+      "team": "Astana"
+     },
+     {
+      "name": "Mars",
+      "team": "CSC"
+     },
+     {
+      "name": "Bessadelas + Sonecas",
+      "team": "Portugal in 150 Seconds"
+     },
+     {
+      "name": "Tom",
+      "team": "B&B Hotels"
      }
     ]
    }

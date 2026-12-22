@@ -1,6 +1,6 @@
 {
  "source": "managers’ posts in #division-1/2/3 (group A/B/C) on the PCM UK Discord",
- "checked": "2026-12-21T19:31Z",
+ "checked": "2026-12-22T10:30Z",
  "posts": [
   {
    "day": "1",
@@ -6434,6 +6434,302 @@
      {
       "name": "Mark Lightfoot",
       "id": 9430
+     }
+    ]
+   }
+  },
+  {
+   "day": "7",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "Royal Bank of Scotland",
+   "by": "ChuppaSheeps",
+   "posted": "2026-12-21T22:34Z",
+   "picture": false,
+   "races": {
+    "Tour of North America": [
+     {
+      "name": "Ben Tulett",
+      "id": 7065
+     },
+     {
+      "name": "Mark Donovan",
+      "id": 6494
+     },
+     {
+      "name": "Elliot Rowe",
+      "id": 9198
+     },
+     {
+      "name": "Liam O'Brien",
+      "id": 9712
+     },
+     {
+      "name": "Mattie Dodd",
+      "id": 4929
+     },
+     {
+      "name": "Joshua Golliker",
+      "id": 8470
+     }
+    ]
+   }
+  },
+  {
+   "day": "7",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "B&B Hotels",
+   "by": "Tom Bryant [RKTS]",
+   "posted": "2026-12-21T22:35Z",
+   "picture": false,
+   "races": {
+    "Tour of North America": [
+     {
+      "name": "Igor Arrieta",
+      "id": 14407
+     },
+     {
+      "name": "Clément Berthet",
+      "id": 7422
+     },
+     {
+      "name": "Gianmarco Garofoli",
+      "id": 7497
+     },
+     {
+      "name": "Louis Rouland",
+      "id": 15710
+     },
+     {
+      "name": "Timothée Coudière-Cantin",
+      "id": 17612
+     },
+     {
+      "name": "Edoardo Zamperini",
+      "id": 15265
+     }
+    ]
+   }
+  },
+  {
+   "day": "7",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "UnoX",
+   "by": "ivanes04",
+   "posted": "2026-12-22T00:00Z",
+   "picture": false,
+   "races": {
+    "Tour of North America": [
+     {
+      "name": "Thymen Arensman",
+      "id": 6569
+     },
+     {
+      "name": "Mikkel Honoré",
+      "id": 6594
+     },
+     {
+      "name": "Odd Christian Eiking",
+      "id": 3586
+     },
+     {
+      "name": "Ådne Holter",
+      "id": 7219
+     },
+     {
+      "name": "Jelle Vermoote",
+      "id": 4961
+     },
+     {
+      "name": "Martin Solhaug Hansen",
+      "id": 8366
+     }
+    ]
+   }
+  },
+  {
+   "day": "7",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "7-Eleven",
+   "by": "chrisjanssen.",
+   "posted": "2026-12-21T22:29Z",
+   "picture": false,
+   "races": {
+    "Tour of North America": [
+     {
+      "name": "Lutsenko A",
+      "id": 3044
+     },
+     {
+      "name": "Powless N",
+      "id": 5793
+     },
+     {
+      "name": "Kajamini F S",
+      "id": 4157
+     },
+     {
+      "name": "Schoofs J",
+      "id": 9237
+     },
+     {
+      "name": "Přidal T",
+      "id": 8499
+     },
+     {
+      "name": "Mackellar A",
+      "id": 7555
+     }
+    ]
+   }
+  },
+  {
+   "day": "7",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "Talkwalker",
+   "by": "benjong",
+   "posted": "2026-12-21T22:35Z",
+   "picture": false,
+   "races": {
+    "Tour of North America": [
+     {
+      "name": "Mathys Rondel",
+      "id": 4969
+     },
+     {
+      "name": "Matvey Boldyrev",
+      "id": 12378
+     },
+     {
+      "name": "Matthew Dinham",
+      "id": 15140
+     },
+     {
+      "name": "Mattia Gaffuri",
+      "id": 9882
+     },
+     {
+      "name": "Mats Vanden Eynde",
+      "id": 15901
+     },
+     {
+      "name": "Matteo Vercher",
+      "id": 15345
+     }
+    ]
+   }
+  },
+  {
+   "day": "7",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "Ukraine Cycling Team",
+   "by": "Riverside_ukr",
+   "posted": "2026-12-21T22:48Z",
+   "picture": true,
+   "races": {
+    "Tour of North America": [
+     {
+      "name": "Michael Matthews",
+      "id": 2319
+     },
+     {
+      "name": "Marceli Bogusławski",
+      "id": 7329
+     },
+     {
+      "name": "Serhii Sydor",
+      "id": 14383
+     },
+     {
+      "name": "Michał Pomorski",
+      "id": 4202
+     },
+     {
+      "name": "Julian Borresch",
+      "id": 14508
+     },
+     {
+      "name": "Patrick Konrad",
+      "id": 3001
+     }
+    ]
+   }
+  },
+  {
+   "day": "7",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "Deceuninck - Quick-Step",
+   "by": "Hillingz",
+   "posted": "2026-12-21T22:23Z",
+   "picture": false,
+   "races": {
+    "Tour of North America": [
+     {
+      "name": "Quinn \"CAPTAIN AMERICA\" Simmons",
+      "id": 7076
+     },
+     {
+      "name": "Louis Vervaeke",
+      "id": 3714
+     },
+     {
+      "name": "Vlad Van Mechelen",
+      "id": 15279
+     },
+     {
+      "name": "Theo Delacroix",
+      "id": 7097
+     },
+     {
+      "name": "Christopher Juul-Jensen",
+      "id": 2123
+     },
+     {
+      "name": "Maxence Place",
+      "id": 15437
+     }
+    ]
+   }
+  },
+  {
+   "day": "7",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "MTN Qhubeka",
+   "by": "Joewhiteley0711",
+   "posted": "2026-12-21T22:32Z",
+   "picture": false,
+   "races": {
+    "Tour of North America": [
+     {
+      "name": "Ben Oliver",
+      "id": 4439
+     },
+     {
+      "name": "David Gonzalez",
+      "id": 6791
+     },
+     {
+      "name": "Alexander Konychev",
+      "id": 7069
+     },
+     {
+      "name": "Joe Pidcock",
+      "id": 7546
+     },
+     {
+      "name": "Albert Torres",
+      "id": 5844
+     },
+     {
+      "name": "Reinardt Janse Van Rensburg",
+      "id": 2658
      }
     ]
    }
