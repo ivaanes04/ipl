@@ -897,9 +897,9 @@ const S = {};
 // site version and time of the last data/content update: tools/stamp.py bumps both before each publish.
 // The footer says whether you are looking at the live site (iplmulti.pages.dev) or the preview (Claude artifact).
 const PREVIEW = !/pages\.dev$|github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-const SITE = { version: '1.55.0', updated: '2026-12-28T23:15' };
+const SITE = { version: '1.56.0', updated: '2026-12-29T00:43' };
 const UI = { round: null, timer: null, race: {}, q: '', rankDiv: 0, nat: '' };
-const TODAY = new Date().toISOString().slice(0, 10);
+const TODAY = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Madrid' }); // league days are Spanish days: in UTC the day changed one or two hours late
 
 // in-game manager name -> league team name (clear matches only)
 const ALIAS = {
@@ -1253,10 +1253,10 @@ function heroType(r) {
     facts.length ? h('div', { class: 'h2-tf' }, facts.map(([v, l]) => h('div', null, h('b', null, v), h('span', null, l)))) : null);
 }
 // home hero: every race of the next race day (tabs), live countdown, big profile, stage thumbnails and what comes after
-function nextRaceHero(next) {
-  const day = next[0].date;
-  const today = next.filter((r) => r.date === day);
-  const later = next.filter((r) => r.date !== day).slice(0, 3);
+function nextRaceHero(next, dates) {
+  const day = dates.get(next[0]);
+  const today = next.filter((r) => dates.get(r) === day);
+  const later = next.filter((r) => dates.get(r) !== day).slice(0, 3);
   UI.hero = Math.min(UI.hero || 0, today.length - 1);
   const box = h('section', { class: 'hero2 c12' });
   const timer = h('div', { class: 'cd' });
@@ -1272,13 +1272,13 @@ function nextRaceHero(next) {
     tick();
     box.replaceChildren(
       h('div', { class: 'h2-main' },
-        h('div', { class: 'eyebrow' }, 'Next race day · Season 2 · Week ' + r.weeks.replace(/,/g, '–')),
+        h('div', { class: 'eyebrow' }, 'Next race day · Season 2 · Week ' + r.weeks.split(',')[Math.max(0, r.dates.indexOf(day))]),
         today.length > 1 ? h('div', { class: 'h2-tabs', role: 'tablist', 'aria-label': 'Races on ' + fdate(day) }, today.map((x, k) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(k === UI.hero), onclick: () => { UI.hero = k; draw(); } }, isMonument(x.race) ? '★ ' : '', x.race))) : null,
         h('h1', null, h('a', { href: '#s2race-' + idx }, r.race), isMonument(r.race) ? [' ', monuBadge()] : null),
         h('div', { class: 'h2-meta' }, h('span', { class: 'h2-date' }, fdate(day)), h('span', { class: 'h2-kind k-' + kind }, KIND_LABEL[kind]), stages > 1 ? h('span', null, stages + ' stages') : null, stages === 1 ? ptBadge(stageTypeOf(s2Key(r.list[0]))) : ptStrip(r.list.map((p) => stageTypeOf(s2Key(p)))), today.length > 1 ? h('span', null, today.length + ' races that day') : null),
         timer,
-        h('div', { class: 'h2-btns' }, h('a', { class: 'btn', href: '#s2race-' + idx }, stages > 1 ? 'Stage profiles' : 'Race profile'), h('a', { class: 'btn ghost', href: '#races' }, 'Full calendar')),
-        later.length ? h('div', { class: 'h2-later' }, h('span', { class: 'h2-l' }, 'After that'), later.map((x) => h('a', { href: '#s2race-' + IX.s2.indexOf(x) }, h('b', null, fshort(x.date)), h('span', null, isMonument(x.race) ? '★ ' : '', x.race), h('small', null, x.list.length > 1 ? x.list.length + ' stages' : 'One-day')))) : null),
+        h('div', { class: 'h2-btns' }, h('a', { class: 'btn', href: '#s2race-' + idx }, stages > 1 ? 'Stage profiles' : 'Race profile'), h('a', { class: 'btn ghost', href: `img/raceday/w${r.weeks.split(',')[0]}.png`, download: `IPL-week-${r.weeks.replace(/,/g, '-')}-profiles.png`, title: 'One image with every stage profile of this race day, ready to post' }, 'Download profiles'), h('a', { class: 'btn ghost', href: '#races' }, 'Full calendar')),
+        later.length ? h('div', { class: 'h2-later' }, h('span', { class: 'h2-l' }, 'After that'), later.map((x) => h('a', { href: '#s2race-' + IX.s2.indexOf(x) }, h('b', null, fshort(dates.get(x))), h('span', null, isMonument(x.race) ? '★ ' : '', x.race), h('small', null, x.list.length > 1 ? x.list.length + ' stages' : 'One-day')))) : null),
       h('div', { class: 'h2-side' }, h('a', { class: 'h2-prof', href: '#s2race-' + idx, 'aria-label': 'Open ' + r.race + ' profile' }, h('img', { src: r.list[0].img, alt: r.race + (stages > 1 ? ' stage 1' : '') + ' profile' }), stages > 1 ? h('span', null, 'Stage 1') : null), thumbs, heroType(r)));
   };
   draw();
@@ -1286,10 +1286,10 @@ function nextRaceHero(next) {
   return box;
 }
 function viewHome() {
-  const next = IX.s2.filter((r) => r.date >= TODAY).sort((a, b) => a.date.localeCompare(b.date));
+  const up = s2Upcoming(), next = up.map((x) => x.r), nextDate = new Map(up.map((x) => [x.r, x.date]));
   const nr = next[0];
   const homeGrid = h('div', { class: 'home' });
-  if (nr) homeGrid.append(nextRaceHero(next));
+  if (nr) homeGrid.append(nextRaceHero(next, nextDate));
   // latest results: Season 2 races as soon as there is one (newest first, a podium per group); Season 1 only before that
   const s2b = new Map();
   // one entry per stage (stage races) or per race (one-day), newest first: each with the podium of every group
@@ -1362,7 +1362,7 @@ function viewHome() {
       h('span', { class: 'lg-p', title: fmt(r.total) + ' pts' }, h('b', null, Math.round(r.total).toLocaleString('en-GB')), h('small', null, k ? '−' + Math.round(above).toLocaleString('en-GB') + ' to #' + fin[k - 1].rank : 'pts · leader')));
   })))));
   // next races
-  homeGrid.append(h('div', { class: 'c4 tone t-next' }, card('Next races', ['Calendar', '#races'], h('div', { class: 'feed' }, next.slice(0, 8).map((r) => h('a', { href: '#s2race-' + IX.s2.indexOf(r) }, h('span', { class: 'd' }, fshort(r.date)), h('span', { class: 't' }, h('b', null, r.race), h('span', null, r.list.length > 1 ? r.list.length + ' stages' : 'One-day race')), r.list.length === 1 && stageTypeOf(s2Key(r.list[0])) ? h('span', { title: ptTitle(stageTypeOf(s2Key(r.list[0]))) }, ptIcon(stageTypeOf(s2Key(r.list[0])).icon)) : ptStrip(r.list.slice(0, 5).map((p) => stageTypeOf(s2Key(p)))) || h('span', { class: 'mute' }, '›')))))));
+  homeGrid.append(h('div', { class: 'c4 tone t-next' }, card('Next races', ['Calendar', '#races'], h('div', { class: 'feed' }, next.slice(0, 8).map((r) => h('a', { href: '#s2race-' + IX.s2.indexOf(r) }, h('span', { class: 'd' }, fshort(nextDate.get(r))), h('span', { class: 't' }, h('b', null, r.race), h('span', null, r.list.length > 1 ? r.list.length + ' stages' : 'One-day race')), r.list.length === 1 && stageTypeOf(s2Key(r.list[0])) ? h('span', { title: ptTitle(stageTypeOf(s2Key(r.list[0]))) }, ptIcon(stageTypeOf(s2Key(r.list[0])).icon)) : ptStrip(r.list.slice(0, 5).map((p) => stageTypeOf(s2Key(p)))) || h('span', { class: 'mute' }, '›')))))));
   // top riders: Season 2 league points once there are any (s2Points), Season 1 ranking before that
   const s2rk = new Map(); for (const x of s2Points()) if (x.id != null) { const v = s2rk.get(x.id) || { id: x.id, name: x.name, team: x.team, pts: 0 }; v.pts += x.pts; s2rk.set(x.id, v); }
   const top2 = [...s2rk.values()].sort((a, b) => b.pts - a.pts || a.name.localeCompare(b.name)).slice(0, 10);
@@ -1859,11 +1859,12 @@ function viewRaces() {
     const ccOf = new Map(Object.values((S.s2squads && S.s2squads.teams) || {}).flatMap((t) => t.riders).map((q) => [q.id, q.cc]));
     const T2 = (S.s2signups && S.s2signups.teams) || [];
     const who = (team, player) => { const t = T2.find((x) => x.team === team); return t ? s2Name(t) : player || team; };
+    const up0 = IX.s2.map(s2Next).filter(Boolean).sort()[0];
     IX.s2.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach((r) => {
       const kind = raceKind(r.list.length, r.race);
       if (st.kind !== 'all' && st.kind !== kind) return;
       const res = s2ResOf(r.race), n = r.list.length;
-      const next = !res.length && r.date >= TODAY && !IX.s2.some((x) => x.date >= TODAY && x.date < r.date && !s2ResOf(x.race).length);
+      const next = up0 && s2Next(r) === up0;
       const day = S.s2groups && S.s2groups.days.find((x) => x.weeks.join(',') === r.weeks);
       const groups = [...new Set(Object.keys((day && day.groups) || {}).concat(res.map((x) => x.group)))].sort();
       const divs = groups.map((g) => {
@@ -1927,6 +1928,16 @@ function viewS2Race(i) {
 // Season 2 results (data/s2.json, tools/load_s2.py): one entry per race, stage and group, read from the game's exports.
 // Rows: stage/gc [rank, id, name, team, time, player] · points/kom [.., today, total, player] · young [.., stage, overall, player]
 // · teams [rank, team, time, overall, player]
+// a race is over when every stage has results in every group of its race day; until then its next date is the first one not yet gone
+// (a Grand Tour is raced over several days). '' = over.
+const s2Done = (r) => { const res = s2ResOf(r.race), d = S.s2groups && S.s2groups.days.find((x) => x.weeks.join(',') === r.weeks), gs = d && d.groups ? Object.keys(d.groups) : ['A', 'B', 'C'];
+  return res.length > 0 && r.list.every((p) => gs.every((g) => res.some((x) => x.group === g && x.stage === p.stage))); };
+const s2Next = (r) => (s2Done(r) ? '' : r.dates.find((d) => d >= TODAY) || '');
+// races still to come, by date; a race day stays whole until all its races are over
+function s2Upcoming() {
+  const open = new Set(IX.s2.map(s2Next).filter(Boolean));
+  return IX.s2.map((r) => ({ r, date: s2Next(r) || r.dates.find((d) => d >= TODAY && open.has(d)) || '' })).filter((x) => x.date).sort((a, b) => a.date.localeCompare(b.date));
+}
 const s2ResOf = (race) => ((S.s2res && S.s2res.results) || []).filter((x) => x.race === race);
 function s2Results(r) {
   const all = s2ResOf(r.race);
