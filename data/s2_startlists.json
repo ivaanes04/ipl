@@ -1,6 +1,6 @@
 {
  "source": "managers’ posts in #division-1/2/3 (group A/B/C) on the PCM UK Discord",
- "checked": "2026-12-22T10:30Z",
+ "checked": "2026-12-28T17:42Z",
  "posts": [
   {
    "day": "1",
@@ -6465,8 +6465,8 @@
       "id": 9712
      },
      {
-      "name": "Mattie Dodd",
-      "id": 4929
+      "name": "Adam Yates",
+      "id": 3367
      },
      {
       "name": "Joshua Golliker",
@@ -6730,6 +6730,302 @@
      {
       "name": "Reinardt Janse Van Rensburg",
       "id": 2658
+     }
+    ]
+   }
+  },
+  {
+   "day": "7",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "Discovery Channel",
+   "by": "Agap",
+   "posted": "2026-12-22T14:50Z",
+   "picture": true,
+   "races": {
+    "Tour of North America": [
+     {
+      "name": "Carapaz",
+      "id": 5957
+     },
+     {
+      "name": "Kuss",
+      "id": 6253
+     },
+     {
+      "name": "Vermaerke",
+      "id": 6811
+     },
+     {
+      "name": "Orins",
+      "id": 15228
+     },
+     {
+      "name": "Swirbul",
+      "id": 3930
+     },
+     {
+      "name": "McGill",
+      "id": 11801
+     }
+    ]
+   }
+  },
+  {
+   "day": "7",
+   "group": "A",
+   "channel": "#division-1",
+   "team": "Rabobank",
+   "by": "Bouke",
+   "posted": "2026-12-28T00:03Z",
+   "picture": true,
+   "races": {
+    "Tour of North America": [
+     {
+      "name": "Bauke Mollema",
+      "id": 16
+     },
+     {
+      "name": "Bart Lemmen",
+      "id": 4268
+     },
+     {
+      "name": "Milan Vader",
+      "id": 15475
+     },
+     {
+      "name": "Otto van Zanden",
+      "id": 8651
+     },
+     {
+      "name": "Jaakko Hänninen",
+      "id": 7072
+     },
+     {
+      "name": "Nils Sinschek",
+      "id": 7026
+     }
+    ]
+   }
+  },
+  {
+   "day": "7",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "Bahrain Victorious",
+   "by": "DaaGz",
+   "posted": "2026-12-22T11:15Z",
+   "picture": false,
+   "races": {
+    "Tour of North America": [
+     {
+      "name": "Axel Huens",
+      "id": 4856
+     },
+     {
+      "name": "Alessandro Borgo",
+      "id": 10120
+     },
+     {
+      "name": "Benjamin Thomas",
+      "id": 3984
+     },
+     {
+      "name": "Oliver Stockwell",
+      "id": 14397
+     },
+     {
+      "name": "Al-Ali Abdulla",
+      "id": 9050
+     },
+     {
+      "name": "Yukiya Arashiro",
+      "id": 1820
+     }
+    ]
+   }
+  },
+  {
+   "day": "7",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "Tudor",
+   "by": "Grandpa",
+   "posted": "2026-12-26T18:35Z",
+   "picture": true,
+   "races": {
+    "Tour of North America": [
+     {
+      "name": "Leonard Michael",
+      "id": 15396
+     },
+     {
+      "name": "Lipowitz Florian",
+      "id": 7224
+     },
+     {
+      "name": "Nerurkar Lukas",
+      "id": 4307
+     },
+     {
+      "name": "Nordhagen Jørgen",
+      "id": 4918
+     },
+     {
+      "name": "Donzé Robin",
+      "id": 15389
+     },
+     {
+      "name": "Artz Huub",
+      "id": 7572
+     }
+    ]
+   }
+  },
+  {
+   "day": "7",
+   "group": "B",
+   "channel": "#division-2",
+   "team": "Portugal in 150 Seconds",
+   "by": "Bessa4delas",
+   "posted": "2026-12-28T16:40Z",
+   "picture": false,
+   "races": {
+    "Tour of North America": [
+     {
+      "name": "Saava Novikov",
+      "id": 7378
+     },
+     {
+      "name": "Baptiste Huyet",
+      "id": 7759
+     },
+     {
+      "name": "Wout Poels",
+      "id": 754
+     },
+     {
+      "name": "Lucas Lopes",
+      "id": 15378
+     },
+     {
+      "name": "Federico Iacomoni",
+      "id": 14368
+     },
+     {
+      "name": "Jesus David Peña",
+      "id": 7086
+     }
+    ]
+   }
+  },
+  {
+   "day": "7",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "Modern Adventure",
+   "by": "SeanColl",
+   "posted": "2026-12-22T23:10Z",
+   "picture": false,
+   "races": {
+    "Tour of North America": [
+     {
+      "name": "Cristian Rodriguez",
+      "id": 5658
+     },
+     {
+      "name": "Magnus Sheffield",
+      "id": 15048
+     },
+     {
+      "name": "Gregor Muhlberger",
+      "id": 3197
+     },
+     {
+      "name": "Erlend Blikra",
+      "id": 6136
+     },
+     {
+      "name": "Joshua Kench",
+      "id": 15137
+     },
+     {
+      "name": "Jorge Arcas",
+      "id": 5630
+     }
+    ]
+   }
+  },
+  {
+   "day": "7",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "Renova",
+   "by": "penaguevara2727",
+   "posted": "2026-12-23T11:32Z",
+   "picture": false,
+   "races": {
+    "Tour of North America": [
+     {
+      "name": "Joao ALMEIDA",
+      "id": 6088
+     },
+     {
+      "name": "Julien BERNARD",
+      "id": 5649
+     },
+     {
+      "name": "Lorenzo MASCIARELLI",
+      "id": 15410
+     },
+     {
+      "name": "Diogo GONCALVES",
+      "id": 9277
+     },
+     {
+      "name": "Joao MARTINS",
+      "id": 8405
+     },
+     {
+      "name": "Louka LESUEUR",
+      "id": 4892
+     }
+    ]
+   }
+  },
+  {
+   "day": "7",
+   "group": "C",
+   "channel": "#division-3",
+   "team": "FEIRENSE - BEECELER",
+   "by": "joaoluis0959",
+   "posted": "2026-12-23T13:04Z",
+   "picture": false,
+   "races": {
+    "Tour of North America": [
+     {
+      "name": "Primoz Roglic",
+      "id": 3280
+     },
+     {
+      "name": "Finlay Pickering",
+      "id": 15355
+     },
+     {
+      "name": "Thibaud Gruel",
+      "id": 15510
+     },
+     {
+      "name": "Menno Huising",
+      "id": 15513
+     },
+     {
+      "name": "Fergus Browning",
+      "id": 8226
+     },
+     {
+      "name": "Diogo Barbosa",
+      "id": 7433
      }
     ]
    }
